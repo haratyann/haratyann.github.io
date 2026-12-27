@@ -80,6 +80,13 @@
       background-position: right 0.3rem center;
       background-size: 0.9rem 0.9rem;
     }
+    .owner-filter-active {
+      background-color: #eef2ff;
+      border-color: #818cf8;
+      color: #4338ca;
+      font-weight: 600;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%234f46e5'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E");
+    }
     .no-scrollbar {
       -webkit-overflow-scrolling: touch;
       -ms-overflow-style: none;
@@ -233,14 +240,24 @@
           <option value="西">西</option>
           <option value="南">南</option>
         </select>
-        <select id="owner-filter" aria-label="所有者で絞り込み" class="filter-select w-full min-w-0 rounded-lg border border-slate-200 bg-white text-slate-800 font-medium truncate focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20">
-          <option value="ALL">全所有者</option>
-        </select>
+        <button id="owner-filter-btn" type="button" aria-label="所有者で絞り込み" aria-haspopup="dialog"
+          class="filter-select w-full min-w-0 rounded-lg border border-slate-200 bg-white text-slate-800 font-medium text-left truncate focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20 transition">
+          全所有者
+        </button>
         <select id="status-filter" aria-label="状態で絞り込み" class="filter-select w-full min-w-0 rounded-lg border border-slate-200 bg-white text-slate-800 font-medium truncate focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20">
           <option value="ALL">全状態</option>
           <option value="TODO">未購入</option>
           <option value="DONE">購入完了</option>
         </select>
+      </div>
+
+      <!-- 選択中の所有者組み合わせ表示バー（絞り込み時のみ表示） -->
+      <div id="owner-active-bar" class="hidden flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-indigo-50/90 border border-indigo-200/80 text-[11px] text-indigo-900">
+        <div id="owner-active-summary" class="flex items-center gap-1 min-w-0 overflow-x-auto no-scrollbar"></div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="owner-active-edit-btn" type="button" class="px-1.5 py-0.5 rounded bg-white hover:bg-indigo-100 border border-indigo-200 text-[10px] font-semibold text-indigo-700 transition">変更</button>
+          <button id="owner-active-clear-btn" type="button" class="px-1.5 py-0.5 rounded bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-[10px] font-semibold text-slate-600 hover:text-rose-700 transition">解除</button>
+        </div>
       </div>
 
       <!-- 色区分フィルタ（複数選択・除外） -->
@@ -275,10 +292,10 @@
     <div class="modal-panel bg-white w-full max-w-md shadow-2xl overflow-hidden">
       <div class="sm:hidden w-9 h-1 rounded-full bg-slate-300 mx-auto mt-2 shrink-0"></div>
       <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between shrink-0">
-        <h2 class="font-bold text-sm">集計ダッシュボード</h2>
+        <h2 class="font-bold text-sm">予算・進捗の集計</h2>
         <button type="button" data-close="summary-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl leading-none" aria-label="閉じる">&times;</button>
       </div>
-      <div id="summary-body" class="modal-scroll p-4 space-y-3 text-sm overflow-y-auto"></div>
+      <div id="summary-body" class="modal-scroll p-4 space-y-3 overflow-y-auto"></div>
     </div>
   </div>
 
@@ -287,14 +304,18 @@
     <div class="modal-panel bg-white w-full max-w-md shadow-2xl overflow-hidden">
       <div class="sm:hidden w-9 h-1 rounded-full bg-slate-300 mx-auto mt-2 shrink-0"></div>
       <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between shrink-0">
-        <h2 class="font-bold text-sm">所有者（CSV）管理</h2>
+        <h2 class="font-bold text-sm">所有者管理・CSV出力</h2>
         <button type="button" data-close="owners-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl leading-none" aria-label="閉じる">&times;</button>
       </div>
       <div class="modal-scroll p-4 space-y-3 overflow-y-auto">
-        <div id="owners-list" class="space-y-2 max-h-72 overflow-y-auto modal-scroll"></div>
-        <div class="pt-2 border-t border-slate-100 flex justify-between gap-2">
-          <button id="export-csv-btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold">CSV出力</button>
-          <button id="reset-sample-btn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">サンプルに戻す</button>
+        <div id="owners-list" class="space-y-2"></div>
+        <div class="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
+          <button id="export-csv-btn" type="button" class="px-3 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 text-xs font-semibold transition">
+            統合CSVを出力
+          </button>
+          <button id="reset-sample-btn" type="button" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 text-xs font-semibold transition">
+            サンプルに戻す
+          </button>
         </div>
       </div>
     </div>
@@ -346,15 +367,15 @@
       </div>
       <div class="modal-scroll p-4 space-y-3 text-sm overflow-y-auto">
         <div>
-          <label for="sync-url-input" class="block text-xs font-semibold text-slate-600 mb-1">GASウェブアプリURL</label>
+          <label for="sync-url-input" class="block text-xs font-semibold text-slate-600 mb-1">Google Apps Script ウェブアプリURL</label>
           <input id="sync-url-input" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec"
-            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400" />
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400" />
         </div>
-        <label class="flex items-center gap-2 text-xs text-slate-700 py-1">
-          <input id="sync-auto-checkbox" type="checkbox" class="w-4 h-4 rounded accent-indigo-600" />
-          15秒ごとに自動受信する
+        <label class="flex items-center gap-2 text-xs text-slate-700 py-0.5">
+          <input id="sync-auto-checkbox" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600" />
+          15秒ごとに自動でクラウド同期（受信）する
         </label>
-        <div id="sync-info-text" class="text-[11px] text-slate-500 tabular-nums">未同期</div>
+        <div id="sync-info-text" class="text-[11px] text-slate-500 tabular-nums break-words">未同期</div>
         <div class="grid grid-cols-2 gap-2 pt-1">
           <button id="sync-pull-btn" type="button" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">
             今すぐ受信（読込）
@@ -366,6 +387,15 @@
         <button id="sync-save-btn" type="button" class="w-full px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">
           設定を保存
         </button>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-[11px] text-slate-600 leading-relaxed">
+          <div class="font-semibold text-slate-700">受信失敗時のチェック</div>
+          <div>・URL末尾は <code class="px-1 bg-white rounded">/exec</code>、公開設定は「実行：<b>自分</b>」「アクセス：<b>全員</b>」にしてください（組織アカウントでは選べない場合があります）。</div>
+          <a id="sync-test-link" href="#" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 text-indigo-700 font-semibold transition">
+            接続テストURLを別タブで開く ↗
+          </a>
+          <div class="text-[10px] text-slate-500">開いた画面が <code class="px-0.5 bg-white rounded">test({"ok":true,...})</code> なら正常です。</div>
+        </div>
       </div>
     </div>
   </div>
@@ -393,6 +423,61 @@
       <div id="diff-modal-body" class="modal-scroll p-4 space-y-3 text-xs overflow-y-auto"></div>
       <div class="px-4 py-3 border-t border-slate-100 shrink-0">
         <button type="button" data-close="diff-modal" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 所有者組み合わせ絞り込みモーダル -->
+  <div id="owner-filter-modal" class="hidden modal-backdrop fixed inset-0 z-40 bg-slate-900/40 flex">
+    <div class="modal-panel bg-white w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="sm:hidden w-9 h-1 rounded-full bg-slate-300 mx-auto mt-2 shrink-0"></div>
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <h2 class="font-bold text-sm">所有者で絞り込み（複数・組み合わせ）</h2>
+        <button type="button" data-close="owner-filter-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl leading-none" aria-label="閉じる">&times;</button>
+      </div>
+      <div class="modal-scroll p-4 space-y-3.5 text-xs overflow-y-auto">
+        <!-- 組み合わせ条件の切替 -->
+        <div class="space-y-1.5">
+          <div class="font-semibold text-slate-600 text-[11px]">組み合わせ条件</div>
+          <div class="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="組み合わせ条件">
+            <button type="button" data-owner-mode="OR" class="py-2 px-1.5 rounded-xl border text-[11px] font-bold transition active:scale-[0.98]">
+              いずれか (OR)
+            </button>
+            <button type="button" data-owner-mode="AND" class="py-2 px-1.5 rounded-xl border text-[11px] font-bold transition active:scale-[0.98]">
+              すべて (AND)
+            </button>
+            <button type="button" data-owner-mode="EXACT" class="py-2 px-1.5 rounded-xl border text-[11px] font-bold transition active:scale-[0.98]">
+              一致のみ
+            </button>
+          </div>
+          <p id="owner-mode-desc" class="text-[11px] text-slate-500 leading-relaxed"></p>
+        </div>
+
+        <!-- 2人以上の共通サークル限定トグル -->
+        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 cursor-pointer">
+          <input id="owner-require-multi" type="checkbox" class="w-4 h-4 rounded accent-indigo-600 shrink-0" />
+          <span class="font-medium">複数人の共通サークルのみ（2人以上）</span>
+        </label>
+
+        <!-- 所有者複数選択リスト -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-slate-600 text-[11px]">対象の所有者（複数選択可）</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="owner-select-all-btn" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-semibold transition">全員選択</button>
+              <button id="owner-clear-selection-btn" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-[10px] font-semibold transition">選択解除</button>
+            </div>
+          </div>
+          <div id="owner-filter-list" class="grid grid-cols-1 gap-1.5"></div>
+        </div>
+      </div>
+      <div class="px-4 py-3 border-t border-slate-100 flex items-center gap-2 shrink-0">
+        <button id="owner-filter-reset-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition shrink-0">
+          絞り込み解除
+        </button>
+        <button id="owner-filter-apply-btn" type="button" data-close="owner-filter-modal" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition tabular-nums">
+          表示する
+        </button>
       </div>
     </div>
   </div>
@@ -437,6 +522,10 @@
 
     // 表示フィルタ状態（クラウド同期には含めないローカルUI状態）
     let selectedColors = new Set(ALL_COLOR_KEYS);
+    let selectedOwnerIds = new Set(); // 空 = 指定なし（全所有者対象）
+    let ownerFilterMode = 'OR'; // 'OR' | 'AND' | 'EXACT'
+    let ownerRequireMulti = false;
+    let lastFilteredCount = 0;
     let autoSyncTimer = null;
     let pushDebounceTimer = null;
     let toastTimer = null;
@@ -470,962 +559,84 @@
     }
 
     /**
-     * URLだけを安全な <a> リンクに変換し、それ以外はHTMLエスケープして返す
+     * 全角英数・記号・全角スペースを半角へ正規化する
      */
-    function linkifyHtml(raw) {
-      const text = String(raw ?? '');
-      const urlRegex = /https?:\/\/[^\s\u3000<>"']+/gi;
-      let out = '';
-      let lastIdx = 0;
-      let match;
-      while ((match = urlRegex.exec(text)) !== null) {
-        out += escapeHtml(text.slice(lastIdx, match.index));
-        const href = safeHref(match[0]);
-        if (href) {
-          out += `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline break-all">${escapeHtml(match[0])}</a>`;
-        } else {
-          out += escapeHtml(match[0]);
-        }
-        lastIdx = match.index + match[0].length;
-      }
-      out += escapeHtml(text.slice(lastIdx));
-      return out;
-    }
-
-    /**
-     * 全角英数字を半角に変換（文字長1対1を維持）
-     */
-    function normalizeDigits(str) {
-      return String(str ?? '').replace(/[０-９Ａ-Ｚａ-ｚ]/g, ch =>
-        String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)
-      );
-    }
-
-    function normalizeItemNameKey(name) {
-      return normalizeDigits(String(name ?? ''))
-        .normalize('NFKC')
-        .replace(/[\s\u3000]+/g, '')
-        .toLowerCase();
-    }
-
-    function normalizeKeyToken(str) {
-      return normalizeDigits(String(str ?? ''))
-        .normalize('NFKC')
-        .replace(/[\s\u3000]+/g, '')
-        .toLowerCase();
-    }
-
-    function normalizeMemoText(memo) {
-      return String(memo ?? '')
-        .replace(/\r\n/g, '\n')
-        .replace(/\r/g, '\n')
-        .replace(/\\r\\n|\\n/g, '\n')
-        .trim();
+    function toHalfWidth(value) {
+      return String(value ?? '')
+        .replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/\u3000/g, ' ');
     }
 
     function formatYen(amount) {
-      return `¥${Number(amount || 0).toLocaleString('ja-JP')}`;
+      return `¥${Math.round(Number(amount || 0)).toLocaleString('ja-JP')}`;
     }
 
-    function colorMeta(code) {
-      const key = String(code ?? '8');
+    function colorMeta(color) {
+      const key = String(color ?? '8').trim();
       return COLOR_LABELS[key] || COLOR_LABELS['8'];
     }
 
-    function colorLabel(code) {
-      return colorMeta(code).label;
+    function colorLabel(color) {
+      return colorMeta(color).label;
     }
 
-    function hasPurchasedItems(row) {
-      return (row?.items || []).some(it => Number(it.bought || 0) > 0);
+    /**
+     * テキスト内の http/https URL を安全にリンク化する
+     */
+    function linkifyHtml(rawText) {
+      const escaped = escapeHtml(rawText ?? '');
+      return escaped.replace(/https?:\/\/[^\s<>"'）)」』】]+/gi, (match) => {
+        const clean = match.replace(/[.,;!?)]+$/, '');
+        const trailing = match.slice(clean.length);
+        const href = safeHref(clean);
+        if (!href) return match;
+        return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline break-all">${clean}</a>${trailing}`;
+      });
     }
 
-    function isSampleOwner(owner) {
-      return Boolean(owner && (owner.isSample || /^sample_/i.test(String(owner.fileName || ''))));
-    }
-
-    function hasSampleData() {
-      return (state.owners || []).some(isSampleOwner);
-    }
-
-    function showToast(msg, duration = 2600) {
+    function showToast(message) {
       const el = document.getElementById('toast');
       if (!el) return;
-      el.textContent = msg;
+      el.textContent = String(message ?? '');
       el.classList.remove('opacity-0');
       el.classList.add('opacity-100');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         el.classList.remove('opacity-100');
         el.classList.add('opacity-0');
-      }, duration);
-    }
-
-    function setSyncStatus(mode, message) {
-      const dot = document.getElementById('sync-status-dot');
-      if (dot) {
-        dot.classList.remove('bg-slate-300', 'bg-amber-400', 'bg-emerald-500', 'bg-rose-500');
-        if (mode === 'syncing') dot.classList.add('bg-amber-400');
-        else if (mode === 'ok') dot.classList.add('bg-emerald-500');
-        else if (mode === 'error') dot.classList.add('bg-rose-500');
-        else dot.classList.add('bg-slate-300');
-      }
-      const info = document.getElementById('sync-info-text');
-      if (info && message) {
-        info.textContent = message;
-      } else if (info && state.lastSyncedAt > 0) {
-        const dt = new Date(state.lastSyncedAt);
-        info.textContent = `最終同期: ${dt.toLocaleString('ja-JP')}`;
-      }
+      }, 2800);
     }
 
     function openModal(id) {
       const el = document.getElementById(id);
-      if (el) el.classList.remove('hidden');
+      if (!el) return;
+      el.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
 
     function closeModal(id) {
       const el = document.getElementById(id);
-      if (el) el.classList.add('hidden');
-      if (id === 'edit-modal') currentEditingGroupKey = null;
+      if (!el) return;
+      el.classList.add('hidden');
+      const hasOpen = document.querySelector('.modal-backdrop:not(.hidden)');
+      if (!hasOpen) {
+        document.body.style.overflow = '';
+      }
     }
 
     /* =====================================================================
-       日程（曜日→何日目）・地区ユーティリティ
+       サンプルデータ・状態保存・同期処理
        ===================================================================== */
 
-    function extractWeekdayChar(dayStr) {
-      const s = String(dayStr ?? '').trim();
-      const m = s.match(/[日月火水木金土]/);
-      return m ? m[0] : '';
+    function isSampleOwner(owner) {
+      if (!owner) return false;
+      if (owner.isSample === true) return true;
+      return owner.fileName === 'sample_me.csv' || owner.fileName === 'sample_friendA.csv';
     }
 
-    function parseExplicitDayNumber(dayStr) {
-      const s = normalizeDigits(String(dayStr ?? '')).trim();
-      const m = s.match(/^(\d+)\s*日目$/);
-      return m ? Number(m[1]) : 0;
+    function hasSampleData() {
+      return Array.isArray(state.owners) && state.owners.some(isSampleOwner);
     }
-
-    /**
-     * 読み込まれている曜日配列から「何日目」の対応表（例: 火=>1, 水=>2, 木=>3）を算出する
-     * ・C109（火・水・木）はデータが一部の曜日だけでも 火=1日目 / 水=2日目 / 木=3日目 として算出
-     * ・その他の曜日構成（土・日、日・月、金・土・日など）は最短の連続日程として算出
-     */
-    function getDayNumberMap(days) {
-      const map = {};
-      const wdSet = new Set();
-      (days || []).forEach(d => {
-        const w = extractWeekdayChar(d);
-        if (w) wdSet.add(w);
-      });
-      if (wdSet.size === 0) return map;
-
-      const wdArr = Array.from(wdSet);
-      const isC109Pattern = wdArr.every(w => w === '火' || w === '水' || w === '木');
-      if (isC109Pattern) {
-        map['火'] = 1;
-        map['水'] = 2;
-        map['木'] = 3;
-        return map;
-      }
-
-      const idxs = Array.from(new Set(wdArr.map(w => WEEKDAY_INDEX[w]))).sort((a, b) => a - b);
-      if (idxs.length === 1) {
-        map[wdArr[0]] = 1;
-        return map;
-      }
-
-      let bestStart = idxs[0];
-      let bestSpan = 7;
-      for (let i = 0; i < idxs.length; i++) {
-        const start = idxs[i];
-        const prev = idxs[(i - 1 + idxs.length) % idxs.length];
-        const span = (prev - start + 7) % 7;
-        if (span < bestSpan) {
-          bestSpan = span;
-          bestStart = start;
-        }
-      }
-
-      wdArr.forEach(w => {
-        map[w] = ((WEEKDAY_INDEX[w] - bestStart + 7) % 7) + 1;
-      });
-      return map;
-    }
-
-    function getAllDayStrings() {
-      const set = new Set();
-      state.owners.forEach(o => {
-        (o.rows || []).forEach(r => {
-          if (r.day) set.add(String(r.day).trim());
-        });
-      });
-      return Array.from(set);
-    }
-
-    function getDayNumber(dayStr, dayMap) {
-      const explicit = parseExplicitDayNumber(dayStr);
-      if (explicit > 0) return explicit;
-      const w = extractWeekdayChar(dayStr);
-      if (w && dayMap && dayMap[w]) return dayMap[w];
-      return 99;
-    }
-
-    function formatDayLabel(dayStr, dayMap) {
-      const explicit = parseExplicitDayNumber(dayStr);
-      if (explicit > 0) return `${explicit}日目`;
-      const w = extractWeekdayChar(dayStr);
-      if (w && dayMap && dayMap[w]) return `${dayMap[w]}日目`;
-      return String(dayStr ?? '').trim() || '日程未定';
-    }
-
-    function getAreaCategory(areaStr) {
-      const s = normalizeDigits(String(areaStr ?? '')).trim();
-      if (s.includes('東')) return '東';
-      if (s.includes('西')) return '西';
-      if (s.includes('南')) return '南';
-      return s || '他';
-    }
-
-    function compareSpaces(a, b) {
-      const na = normalizeDigits(String(a ?? '')).trim();
-      const nb = normalizeDigits(String(b ?? '')).trim();
-      const ma = na.match(/^(\d+)(.*)$/);
-      const mb = nb.match(/^(\d+)(.*)$/);
-      if (ma && mb) {
-        const diff = Number(ma[1]) - Number(mb[1]);
-        if (diff !== 0) return diff;
-        return ma[2].localeCompare(mb[2], 'ja');
-      }
-      return na.localeCompare(nb, 'ja');
-    }
-
-    /* =====================================================================
-       CSVパーサ＆メモ解析（複数行クォートCSV＋ジャンル：値段1,値段2）
-       ===================================================================== */
-
-    /**
-     * RFC 4180準拠のCSVパーサ（ダブルクォート内の改行・カンマ・エスケープ引用符に対応）
-     */
-    function parseCSVRows(text) {
-      const src = String(text ?? '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-      const rows = [];
-      let row = [];
-      let cur = '';
-      let inQuotes = false;
-
-      for (let i = 0; i < src.length; i++) {
-        const ch = src[i];
-        if (inQuotes) {
-          if (ch === '"') {
-            if (src[i + 1] === '"') {
-              cur += '"';
-              i++;
-            } else {
-              inQuotes = false;
-            }
-          } else {
-            cur += ch;
-          }
-        } else {
-          if (ch === '"' && cur === '') {
-            inQuotes = true;
-          } else if (ch === ',') {
-            row.push(cur);
-            cur = '';
-          } else if (ch === '\n') {
-            row.push(cur);
-            rows.push(row);
-            row = [];
-            cur = '';
-          } else {
-            cur += ch;
-          }
-        }
-      }
-      if (cur !== '' || row.length > 0) {
-        row.push(cur);
-        rows.push(row);
-      }
-      return rows;
-    }
-
-    /**
-     * 旧バージョンのメモ解析（既存データの自動再解析・3ウェイマージ判定用）
-     */
-    function parseMemoToItemsLegacy(memo) {
-      const text = String(memo || '').trim();
-      if (!text) return [];
-      const items = [];
-      const parts = text.split(/[\/\n;；]+/);
-      for (const p of parts) {
-        const s = p.trim();
-        if (!s) continue;
-        const m = normalizeDigits(s).match(/^(.+?)\s*[¥￥]?\s*(\d{2,6})\s*円?(?:\s*[×xX*]\s*(\d+))?$/);
-        if (m) {
-          items.push({ name: m[1].trim(), price: Number(m[2]), qty: Number(m[3] || 1), bought: 0 });
-        } else {
-          items.push({ name: s, price: 0, qty: 1, bought: 0 });
-        }
-      }
-      return items;
-    }
-
-    /**
-     * 括弧外かつURL・時刻ではない最初のコロン（: / ：）の位置を返す
-     */
-    function findFirstGenreColon(seg) {
-      let depth = 0;
-      for (let i = 0; i < seg.length; i++) {
-        const ch = seg[i];
-        if (ch === '(' || ch === '（' || ch === '[' || ch === '［' || ch === '【') {
-          depth++;
-        } else if (ch === ')' || ch === '）' || ch === ']' || ch === '］' || ch === '】') {
-          depth = Math.max(0, depth - 1);
-        } else if (depth === 0 && (ch === ':' || ch === '：')) {
-          const prefix = seg.slice(0, i + 1);
-          if (/https?:$/i.test(prefix) && seg.slice(i + 1, i + 3) === '//') {
-            continue;
-          }
-          // 時刻表記（例: 12:00）を誤ってジャンル区切りにしない
-          if (ch === ':' && i > 0 && /\d/.test(seg[i - 1]) && /^\d{2}(?!\d)/.test(seg.slice(i + 1))) {
-            continue;
-          }
-          return i;
-        }
-      }
-      return -1;
-    }
-
-    /**
-     * 1行内の補助区切り（; ； | ｜ や、ジャンル名内部ではない / ／）を分割する
-     */
-    function splitMemoLineSegments(line) {
-      const segs = [];
-      let cur = '';
-      let depth = 0;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '(' || ch === '（' || ch === '[' || ch === '［' || ch === '【') {
-          depth++;
-          cur += ch;
-        } else if (ch === ')' || ch === '）' || ch === ']' || ch === '］' || ch === '】') {
-          depth = Math.max(0, depth - 1);
-          cur += ch;
-        } else if (depth === 0 && (ch === ';' || ch === '；' || ch === '|' || ch === '｜')) {
-          segs.push(cur);
-          cur = '';
-        } else if (depth === 0 && (ch === '/' || ch === '／')) {
-          const prevChar = i > 0 ? line[i - 1] : '';
-          const nextChar = i + 1 < line.length ? line[i + 1] : '';
-          const hasSpaceAround = /[\s\u3000]/.test(prevChar) || /[\s\u3000]/.test(nextChar);
-          const leftHasColon = findFirstGenreColon(cur) >= 0;
-          const leftEndsWithPrice = /[¥￥円]\s*$/.test(cur);
-          if (hasSpaceAround || leftHasColon || leftEndsWithPrice) {
-            segs.push(cur);
-            cur = '';
-          } else {
-            cur += ch;
-          }
-        } else {
-          cur += ch;
-        }
-      }
-      segs.push(cur);
-      return segs.map(s => s.trim()).filter(Boolean);
-    }
-
-    /**
-     * カンマ区切り（, ， 、）で枠を分割する
-     * 括弧内のカンマと、1,000 / 2,500 / 10,000 のような桁区切り半角カンマは保護する
-     * （例: 500,1000 / 500,700 / 100,200,300 は別々の値段として分割）
-     */
-    function splitMemoCommas(text) {
-      const tokens = [];
-      let cur = '';
-      let depth = 0;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i];
-        if (ch === '(' || ch === '（' || ch === '[' || ch === '［' || ch === '【') {
-          depth++;
-          cur += ch;
-        } else if (ch === ')' || ch === '）' || ch === ']' || ch === '］' || ch === '】') {
-          depth = Math.max(0, depth - 1);
-          cur += ch;
-        } else if (depth === 0 && (ch === ',' || ch === '，' || ch === '、')) {
-          const normCur = normalizeDigits(cur);
-          const normAfter = normalizeDigits(text.slice(i + 1));
-          const beforeMatch = normCur.match(/(\d+)$/);
-          const afterMatch = normAfter.match(/^(\d+)/);
-          const isThousandsComma =
-            ch === ',' &&
-            beforeMatch &&
-            afterMatch &&
-            afterMatch[1].length === 3 &&
-            beforeMatch[1].length >= 1 &&
-            beforeMatch[1].length <= 2 &&
-            beforeMatch[1][0] !== '0' &&
-            !/(?:^|[^\d])\d+,\d+$/.test(normCur);
-          if (isThousandsComma) {
-            cur += ch;
-          } else {
-            tokens.push(cur);
-            cur = '';
-          }
-        } else {
-          cur += ch;
-        }
-      }
-      tokens.push(cur);
-      return tokens.map(t => t.trim()).filter(Boolean);
-    }
-
-    /**
-     * コロン後／カンマ後の値段トークンを解析する（例: 500, 1,000, ¥500, 500円, 500×2, 500(限定), 無料）
-     */
-    function parseMemoPriceToken(rawStr) {
-      const original = String(rawStr ?? '').trim();
-      const s = normalizeDigits(original);
-      if (!s) return null;
-      if (/^(?:無料|無配)$/.test(s)) {
-        return { price: 0, qty: 1, note: original };
-      }
-      const m = s.match(/^[¥￥]?\s*(\d{1,3}(?:,\d{3})*|\d{1,6})\s*円?(?:\s*[×xX✕✖*]\s*(\d{1,3}))?(?:\s*[（(]([^）)]+)[）)])?$/);
-      if (!m) return null;
-      const price = Number(m[1].replace(/,/g, ''));
-      const qty = Math.max(1, Number(m[2] || 1));
-      let note = '';
-      if (m[3]) {
-        const origNote = original.match(/[（(]([^）)]+)[）)]\s*$/);
-        note = (origNote ? origNote[1] : m[3]).trim();
-      }
-      return { price, qty, note };
-    }
-
-    /**
-     * メモ欄を品目配列へ変換する
-     * ・改行で複数品目を分割（Ver1の "\n" エスケープにも配慮）
-     * ・「（買うジャンル）：（１の値段）,（２の値段）」形式に対応し、カンマごとに別枠へ分割しつつ
-     *   直前コロン前のジャンル名を各値段の品目名として引き継ぐ
-     */
-    function parseMemoToItems(memo) {
-      const text = normalizeMemoText(memo);
-      if (!text) return [];
-
-      const items = [];
-      const lines = text.split('\n');
-
-      for (const rawLine of lines) {
-        const trimmedLine = rawLine.trim();
-        if (!trimmedLine) continue;
-
-        // URL内のコロン・スラッシュ・カンマを保護
-        const urls = [];
-        const maskedLine = trimmedLine.replace(/https?:\/\/[^\s\u3000,，、;；|｜]+/gi, (u) => {
-          urls.push(u);
-          return `__URL_${urls.length - 1}__`;
-        });
-        const restore = (str) => String(str).replace(/__URL_(\d+)__/g, (_, idx) => urls[Number(idx)] || '');
-
-        let currentGenre = '';
-        const segments = splitMemoLineSegments(maskedLine);
-
-        for (const seg of segments) {
-          const tokens = splitMemoCommas(seg);
-          for (const rawTok of tokens) {
-            const tok = rawTok.trim();
-            if (!tok) continue;
-
-            const colonIdx = findFirstGenreColon(tok);
-            if (colonIdx > 0) {
-              const genre = restore(tok.slice(0, colonIdx)).trim();
-              const rest = tok.slice(colonIdx + 1).trim();
-              if (genre) currentGenre = genre;
-              if (!rest) {
-                if (currentGenre) {
-                  items.push({ name: currentGenre, price: 0, qty: 1, bought: 0 });
-                }
-                continue;
-              }
-              const parsed = parseMemoPriceToken(rest);
-              if (parsed) {
-                const name = parsed.note ? `${currentGenre}（${parsed.note}）` : currentGenre;
-                items.push({ name, price: parsed.price, qty: parsed.qty, bought: 0 });
-              } else {
-                items.push({ name: `${currentGenre}：${restore(rest)}`, price: 0, qty: 1, bought: 0 });
-              }
-              continue;
-            }
-
-            // コロンなしのカンマ続きは、直前のコロン前のジャンル名を引き継ぐ
-            if (currentGenre) {
-              const parsed = parseMemoPriceToken(tok);
-              if (parsed) {
-                const name = parsed.note ? `${currentGenre}（${parsed.note}）` : currentGenre;
-                items.push({ name, price: parsed.price, qty: parsed.qty, bought: 0 });
-                continue;
-              }
-              if (/^(?:未定|\?|？|TBD|tbd)$/.test(tok)) {
-                items.push({ name: `${currentGenre}（${tok}）`, price: 0, qty: 1, bought: 0 });
-                continue;
-              }
-            }
-
-            // コロンがない行のフォールバック（例: "新刊 1000円", "新刊1000"）
-            const restoredTok = restore(tok);
-            const normTok = normalizeDigits(restoredTok);
-            const hasYen = /[¥￥円]/.test(normTok);
-            if (!/^https?:\/\//i.test(restoredTok) && (hasYen || !/^[A-Za-z]+\d+$/.test(normTok))) {
-              const m = normTok.match(/^(.+?)\s*[¥￥]?\s*(\d{1,3}(?:,\d{3})*|\d{2,6})\s*円?(?:\s*[×xX✕✖*]\s*(\d{1,3}))?$/);
-              if (m && m[1].trim()) {
-                const cleanPrice = Number(m[2].replace(/,/g, ''));
-                if (cleanPrice >= 100 || hasYen) {
-                  items.push({
-                    name: restoredTok.slice(0, m[1].length).trim(),
-                    price: cleanPrice,
-                    qty: Math.max(1, Number(m[3] || 1)),
-                    bought: 0
-                  });
-                  continue;
-                }
-              }
-            }
-            items.push({ name: restoredTok, price: 0, qty: 1, bought: 0 });
-          }
-        }
-      }
-      return items;
-    }
-
-    function itemsMatchList(a, b) {
-      const aa = Array.isArray(a) ? a : [];
-      const bb = Array.isArray(b) ? b : [];
-      if (aa.length !== bb.length) return false;
-      return aa.every((it, idx) =>
-        String(it.name ?? '') === String(bb[idx].name ?? '') &&
-        Number(it.price || 0) === Number(bb[idx].price || 0) &&
-        Math.max(1, Number(it.qty || 1)) === Math.max(1, Number(bb[idx].qty || 1))
-      );
-    }
-
-    function reparseRowItemsPreservingBought(row) {
-      const fresh = parseMemoToItems(row.rawMemo);
-      const oldItems = Array.isArray(row.items) ? row.items : [];
-      const used = new Array(oldItems.length).fill(false);
-
-      fresh.forEach(it => {
-        const k = normalizeItemNameKey(it.name);
-        const p = Number(it.price || 0);
-        const oi = oldItems.findIndex((o, idx) => !used[idx] && normalizeItemNameKey(o.name) === k && Number(o.price || 0) === p);
-        if (oi >= 0) {
-          used[oi] = true;
-          it.bought = Math.min(it.qty, Math.max(0, Number(oldItems[oi].bought || 0)));
-        }
-      });
-      return fresh;
-    }
-
-    /**
-     * コミケWebカタログ形式のCSVテキストをサークル行配列へ変換する
-     */
-    function parseComiketCSV(text) {
-      const csvRows = parseCSVRows(text);
-      const rows = [];
-      for (const cols of csvRows) {
-        if (String(cols[0] ?? '').trim() !== 'Circle') continue;
-        const rawColor = normalizeDigits(String(cols[2] ?? '').trim());
-        const color = (rawColor !== '' && Object.prototype.hasOwnProperty.call(COLOR_LABELS, rawColor)) ? rawColor : '8';
-        const day = String(cols[5] ?? '').trim();
-        const area = String(cols[6] ?? '').trim();
-        const block = String(cols[7] ?? '').trim();
-        let space = String(cols[8] ?? '').trim();
-        const spaceSub = String(cols[21] ?? '').trim();
-        if (space && /^\d+$/.test(normalizeDigits(space))) {
-          if (spaceSub === '0') space += 'a';
-          else if (spaceSub === '1') space += 'b';
-        }
-        const circle = String(cols[10] ?? '').trim();
-        const circleKana = String(cols[11] ?? '').trim();
-        const author = String(cols[12] ?? '').trim();
-        const bookTitle = String(cols[13] ?? '').trim();
-        const url = String(cols[14] ?? '').trim();
-        const description = String(cols[16] ?? '').trim();
-        const rawMemo = String(cols[17] ?? '').trim();
-        if (!circle) continue;
-
-        const rowObj = {
-          id: uid(),
-          circle,
-          author,
-          day,
-          area,
-          block,
-          space,
-          color,
-          items: parseMemoToItems(rawMemo),
-          rawMemo
-        };
-        if (circleKana) rowObj.circleKana = circleKana;
-        if (bookTitle) rowObj.bookTitle = bookTitle;
-        if (url) rowObj.url = url;
-        if (description) rowObj.description = description;
-        rows.push(rowObj);
-      }
-      return rows;
-    }
-
-    /* =====================================================================
-       3ウェイ差分マージ（購入数・手動編集を保護して変更点のみ反映）
-       ===================================================================== */
-
-    function mergeItemsThreeWay(oldItems, oldRawMemo, newItems) {
-      const safeOldItems = Array.isArray(oldItems) ? oldItems : [];
-      const legacyMemoItems = parseMemoToItemsLegacy(oldRawMemo);
-      const newMemoItemsFromOld = parseMemoToItems(oldRawMemo);
-      const isLegacySnapshot =
-        !itemsMatchList(legacyMemoItems, newMemoItemsFromOld) &&
-        itemsMatchList(safeOldItems, legacyMemoItems);
-      const oldMemoItems = isLegacySnapshot ? legacyMemoItems : newMemoItemsFromOld;
-      const oldMemoUsed = new Array(oldMemoItems.length).fill(false);
-
-      // 各既存品目に対応する「旧CSVメモ由来」のベース品目を特定
-      const oldMeta = safeOldItems.map(it => {
-        const k = normalizeItemNameKey(it.name);
-        const p = Number(it.price || 0);
-        const q = Math.max(1, Number(it.qty || 1));
-        const b = Math.max(0, Number(it.bought || 0));
-
-        // 完全一致（名前・価格・個数）
-        let baseIdx = oldMemoItems.findIndex((m, idx) =>
-          !oldMemoUsed[idx] &&
-          normalizeItemNameKey(m.name) === k &&
-          Number(m.price || 0) === p &&
-          Math.max(1, Number(m.qty || 1)) === q
-        );
-        let manuallyEdited = false;
-
-        if (baseIdx >= 0) {
-          oldMemoUsed[baseIdx] = true;
-        } else {
-          // 名前と価格のみ一致（ユーザーが個数を手動変更していた可能性）
-          baseIdx = oldMemoItems.findIndex((m, idx) =>
-            !oldMemoUsed[idx] &&
-            normalizeItemNameKey(m.name) === k &&
-            Number(m.price || 0) === p
-          );
-          if (baseIdx >= 0) {
-            oldMemoUsed[baseIdx] = true;
-            manuallyEdited = true;
-          }
-        }
-
-        return {
-          item: { name: it.name, price: p, qty: q, bought: Math.min(q, b) },
-          fromMemo: baseIdx >= 0,
-          manuallyEdited,
-          consumed: false
-        };
-      });
-
-      const merged = [];
-      let addedCount = 0;
-      let updatedCount = 0;
-      let removedCount = 0;
-      let protectedCount = 0;
-
-      // 新CSVの品目を順番に取り込みつつ既存品目を照合
-      for (const nIt of (newItems || [])) {
-        const nk = normalizeItemNameKey(nIt.name);
-        const np = Number(nIt.price || 0);
-        const nq = Math.max(1, Number(nIt.qty || 1));
-
-        // 1) 名前＋価格が一致する既存品目
-        let matchIdx = oldMeta.findIndex(m =>
-          !m.consumed &&
-          normalizeItemNameKey(m.item.name) === nk &&
-          m.item.price === np
-        );
-
-        // 2) 名前が一致し価格が変わった旧メモ由来品目
-        if (matchIdx < 0) {
-          matchIdx = oldMeta.findIndex(m =>
-            !m.consumed &&
-            m.fromMemo &&
-            !m.manuallyEdited &&
-            m.item.bought === 0 &&
-            normalizeItemNameKey(m.item.name) === nk
-          );
-        }
-
-        if (matchIdx >= 0) {
-          const entry = oldMeta[matchIdx];
-          entry.consumed = true;
-          const prev = entry.item;
-
-          if (prev.bought > 0 || entry.manuallyEdited || !entry.fromMemo) {
-            // 購入済・手動編集・手動追加は保護
-            const nextQty = Math.max(prev.qty, nq);
-            merged.push({
-              name: prev.name,
-              price: prev.price,
-              qty: entry.manuallyEdited ? prev.qty : nextQty,
-              bought: Math.min(entry.manuallyEdited ? prev.qty : nextQty, prev.bought)
-            });
-            protectedCount++;
-            if (!entry.manuallyEdited && nextQty !== prev.qty) {
-              updatedCount++;
-            }
-          } else {
-            const changedItem = (prev.price !== np || prev.qty !== nq || prev.name !== nIt.name);
-            merged.push({ name: nIt.name, price: np, qty: nq, bought: 0 });
-            if (changedItem) updatedCount++;
-          }
-        } else {
-          merged.push({ name: nIt.name, price: np, qty: nq, bought: 0 });
-          addedCount++;
-        }
-      }
-
-      // 新CSVに存在しなかった既存品目の扱い
-      for (const entry of oldMeta) {
-        if (entry.consumed) continue;
-        if (entry.item.bought > 0 || !entry.fromMemo || entry.manuallyEdited) {
-          merged.push(entry.item);
-          protectedCount++;
-        } else {
-          removedCount++;
-        }
-      }
-
-      return {
-        items: merged,
-        changed: (addedCount + updatedCount + removedCount) > 0,
-        addedCount,
-        updatedCount,
-        removedCount,
-        protectedCount
-      };
-    }
-
-    function mergeOwnerRows(oldRows, newRows, options = {}) {
-      const removeMissing = Boolean(options.removeMissing);
-      const dayMap = getDayNumberMap([
-        ...oldRows.map(r => r.day),
-        ...newRows.map(r => r.day)
-      ]);
-      const locText = (r) => `${formatDayLabel(r.day, dayMap)} ${getAreaCategory(r.area)}${r.block}${r.space}`;
-      const locKey = (r) => `${getDayNumber(r.day, dayMap)}|${getAreaCategory(r.area)}|${normalizeKeyToken(r.block)}|${normalizeKeyToken(r.space)}|${normalizeKeyToken(r.circle)}`;
-      const authorKey = (r) => `${normalizeKeyToken(r.circle)}|${normalizeKeyToken(r.author)}`;
-      const nameKey = (r) => normalizeKeyToken(r.circle);
-
-      const usedOld = new Array(oldRows.length).fill(false);
-      const resultRows = [];
-      const diff = {
-        added: [],
-        updated: [],
-        kept: [],
-        removed: [],
-        unchangedCount: 0,
-        protectedCount: 0
-      };
-
-      // 同名サークルが複数ないか確認（安全なフォールバック照合用）
-      const oldNameCounts = {};
-      oldRows.forEach(r => {
-        const k = nameKey(r);
-        oldNameCounts[k] = (oldNameCounts[k] || 0) + 1;
-      });
-      const newNameCounts = {};
-      newRows.forEach(r => {
-        const k = nameKey(r);
-        newNameCounts[k] = (newNameCounts[k] || 0) + 1;
-      });
-
-      for (const nRow of newRows) {
-        const lk = locKey(nRow);
-        const ak = authorKey(nRow);
-        const nk = nameKey(nRow);
-
-        let matchIdx = oldRows.findIndex((o, i) => !usedOld[i] && locKey(o) === lk);
-        if (matchIdx < 0 && nRow.author) {
-          matchIdx = oldRows.findIndex((o, i) => !usedOld[i] && authorKey(o) === ak);
-        }
-        if (matchIdx < 0 && oldNameCounts[nk] === 1 && newNameCounts[nk] === 1) {
-          matchIdx = oldRows.findIndex((o, i) => !usedOld[i] && nameKey(o) === nk);
-        }
-
-        if (matchIdx < 0) {
-          resultRows.push({ ...nRow, id: nRow.id || uid() });
-          diff.added.push({ circle: nRow.circle, loc: locText(nRow) });
-          continue;
-        }
-
-        usedOld[matchIdx] = true;
-        const oRow = oldRows[matchIdx];
-        const updated = { ...oRow };
-        const changes = [];
-        const oldLoc = locText(oRow);
-        const newLoc = locText(nRow);
-
-        if (oldLoc !== newLoc) {
-          changes.push(`配置: ${oldLoc} → ${newLoc}`);
-          updated.day = nRow.day;
-          updated.area = nRow.area;
-          updated.block = nRow.block;
-          updated.space = nRow.space;
-        }
-        if (String(oRow.circle || '') !== String(nRow.circle || '')) {
-          changes.push(`サークル名: ${oRow.circle} → ${nRow.circle}`);
-          updated.circle = nRow.circle;
-        }
-        if (String(oRow.author || '') !== String(nRow.author || '')) {
-          changes.push(`執筆者: ${oRow.author || '—'} → ${nRow.author || '—'}`);
-          updated.author = nRow.author;
-        }
-        if (String(oRow.color || '8') !== String(nRow.color || '8')) {
-          changes.push(`色区分: ${colorLabel(oRow.color)} → ${colorLabel(nRow.color)}`);
-          updated.color = nRow.color;
-        }
-        if (String(oRow.circleKana || '') !== String(nRow.circleKana || '')) {
-          updated.circleKana = nRow.circleKana || '';
-          changes.push('読み仮名を更新');
-        }
-        if (String(oRow.bookTitle || '') !== String(nRow.bookTitle || '')) {
-          updated.bookTitle = nRow.bookTitle || '';
-          changes.push(`発行誌名: ${oRow.bookTitle || '—'} → ${nRow.bookTitle || '—'}`);
-        }
-        if (String(oRow.url || '') !== String(nRow.url || '')) {
-          updated.url = nRow.url || '';
-          changes.push('URLを更新');
-        }
-        if (String(oRow.description || '') !== String(nRow.description || '')) {
-          updated.description = nRow.description || '';
-          changes.push('補足説明を更新');
-        }
-
-        // メモ欄が同一なら品目・購入数・手動編集をそのまま維持
-        // ただし旧パーサ由来の未購入データは自動的に新パーサ結果へ再解析する
-        const oldMemoNorm = normalizeMemoText(oRow.rawMemo);
-        const newMemoNorm = normalizeMemoText(nRow.rawMemo);
-        if (oldMemoNorm !== newMemoNorm) {
-          const itemMerge = mergeItemsThreeWay(oRow.items, oRow.rawMemo, nRow.items || []);
-          updated.items = itemMerge.items;
-          updated.rawMemo = nRow.rawMemo;
-          diff.protectedCount += itemMerge.protectedCount;
-
-          if (itemMerge.changed) {
-            const parts = [];
-            if (itemMerge.addedCount > 0) parts.push(`追加${itemMerge.addedCount}`);
-            if (itemMerge.updatedCount > 0) parts.push(`変更${itemMerge.updatedCount}`);
-            if (itemMerge.removedCount > 0) parts.push(`削除${itemMerge.removedCount}`);
-            if (itemMerge.protectedCount > 0) parts.push(`保護${itemMerge.protectedCount}`);
-            changes.push(`品目: ${parts.join(' / ')}`);
-          } else if (itemMerge.protectedCount > 0) {
-            diff.kept.push({ circle: updated.circle, loc: newLoc, reason: 'メモ変更あり（購入済・手動編集を保持）' });
-          }
-        } else if (
-          !hasPurchasedItems(oRow) &&
-          oRow.rawMemo &&
-          !itemsMatchList(nRow.items, parseMemoToItemsLegacy(oRow.rawMemo)) &&
-          itemsMatchList(oRow.items, parseMemoToItemsLegacy(oRow.rawMemo))
-        ) {
-          updated.items = (nRow.items || []).map(it => ({ ...it }));
-          changes.push('品目: メモ区切り・改行を再解析');
-        } else if (hasPurchasedItems(oRow)) {
-          diff.protectedCount++;
-        }
-
-        if (changes.length > 0) {
-          diff.updated.push({ circle: updated.circle, loc: newLoc, changes });
-        } else {
-          diff.unchangedCount++;
-        }
-        resultRows.push(updated);
-      }
-
-      // 新CSVに含まれない既存サークル
-      oldRows.forEach((oRow, i) => {
-        if (usedOld[i]) return;
-        const loc = locText(oRow);
-        if (removeMissing && !hasPurchasedItems(oRow)) {
-          diff.removed.push({ circle: oRow.circle, loc });
-        } else {
-          resultRows.push(oRow);
-          const reason = hasPurchasedItems(oRow) ? '購入済のため保護' : '新CSVに未掲載（保持）';
-          if (hasPurchasedItems(oRow)) diff.protectedCount++;
-          diff.kept.push({ circle: oRow.circle, loc, reason });
-        }
-      });
-
-      return { rows: resultRows, diff };
-    }
-
-    function openDiffModal(ownerName, diff) {
-      document.getElementById('diff-modal-title').textContent = `${ownerName} の差分更新結果`;
-      const body = document.getElementById('diff-modal-body');
-
-      const section = (title, colorCls, items, renderItem) => {
-        if (!items || items.length === 0) return '';
-        return `
-          <div class="space-y-1.5">
-            <div class="font-bold text-[11px] ${colorCls}">${title}（${items.length}件）</div>
-            <div class="space-y-1 max-h-40 overflow-y-auto modal-scroll pr-1">
-              ${items.map(renderItem).join('')}
-            </div>
-          </div>
-        `;
-      };
-
-      body.innerHTML = `
-        <div class="grid grid-cols-4 gap-1.5 text-center tabular-nums">
-          <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200/80">
-            <div class="text-[10px] text-emerald-700 font-semibold">追加</div>
-            <div class="text-base font-bold text-emerald-800">${diff.added.length}</div>
-          </div>
-          <div class="p-2 rounded-xl bg-indigo-50 border border-indigo-200/80">
-            <div class="text-[10px] text-indigo-700 font-semibold">変更</div>
-            <div class="text-base font-bold text-indigo-800">${diff.updated.length}</div>
-          </div>
-          <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/80">
-            <div class="text-[10px] text-slate-600 font-semibold">変更なし</div>
-            <div class="text-base font-bold text-slate-800">${diff.unchangedCount}</div>
-          </div>
-          <div class="p-2 rounded-xl bg-amber-50 border border-amber-200/80">
-            <div class="text-[10px] text-amber-700 font-semibold">保護</div>
-            <div class="text-base font-bold text-amber-800">${diff.protectedCount}</div>
-          </div>
-        </div>
-        ${section('追加されたサークル', 'text-emerald-700', diff.added, it => `
-          <div class="p-2 rounded-lg bg-emerald-50/60 border border-emerald-100">
-            <span class="font-semibold text-slate-800">${escapeHtml(it.circle)}</span>
-            <span class="text-[10px] text-slate-500 ml-1">${escapeHtml(it.loc)}</span>
-          </div>
-        `)}
-        ${section('変更されたサークル', 'text-indigo-700', diff.updated, it => `
-          <div class="p-2 rounded-lg bg-indigo-50/60 border border-indigo-100 space-y-0.5">
-            <div><span class="font-semibold text-slate-800">${escapeHtml(it.circle)}</span> <span class="text-[10px] text-slate-500">${escapeHtml(it.loc)}</span></div>
-            <div class="text-[10px] text-indigo-700">${it.changes.map(c => escapeHtml(c)).join(' / ')}</div>
-          </div>
-        `)}
-        ${section('保持されたサークル', 'text-amber-700', diff.kept, it => `
-          <div class="p-2 rounded-lg bg-amber-50/60 border border-amber-100 flex items-center justify-between gap-2">
-            <span class="font-semibold text-slate-800 truncate">${escapeHtml(it.circle)}</span>
-            <span class="text-[10px] text-amber-700 shrink-0">${escapeHtml(it.reason)}</span>
-          </div>
-        `)}
-        ${section('削除されたサークル', 'text-rose-700', diff.removed, it => `
-          <div class="p-2 rounded-lg bg-rose-50/60 border border-rose-100">
-            <span class="font-semibold text-slate-800 line-through">${escapeHtml(it.circle)}</span>
-            <span class="text-[10px] text-slate-500 ml-1">${escapeHtml(it.loc)}</span>
-          </div>
-        `)}
-      `;
-      openModal('diff-modal');
-    }
-
-    /* =====================================================================
-       サンプルデータ & ストレージ永続化
-       ===================================================================== */
 
     function createSampleOwners() {
       return [
@@ -1436,99 +647,105 @@
           isSample: true,
           rows: [
             {
-              id: 's_me_1',
-              circle: 'サンプルサークルA',
-              author: '山田太郎',
+              id: 'sample_r1',
               day: '火',
               area: '東',
-              block: 'A',
+              block: 'Ａ',
               space: '01a',
               color: '1',
-              rawMemo: '新刊セット：1000\n既刊：500,700',
-              items: parseMemoToItems('新刊セット：1000\n既刊：500,700'),
-              bookTitle: 'サンプル新刊1',
+              circle: 'サンプルサークルA',
+              circleKana: 'サンプルサークルエー',
+              author: '作家A',
+              bookTitle: 'サンプル新刊総集編',
               url: 'https://example.com/circle-a',
-              description: 'C109サンプルデータです（実CSVを読み込むと自動で置換されます）'
+              description: '会場限定ポストカード付き',
+              rawMemo: '新刊セット：1000\n既刊：500',
+              items: [
+                { name: '新刊セット', price: 1000, qty: 1, bought: 0 },
+                { name: '既刊', price: 500, qty: 1, bought: 0 }
+              ]
             },
             {
-              id: 's_me_2',
-              circle: 'サンプルサークルB',
-              author: '佐藤花子',
-              day: '火',
+              id: 'sample_r2',
+              day: '水',
               area: '西',
               block: 'Ｂ',
               space: '12b',
               color: '3',
-              rawMemo: 'アクスタ：800',
-              items: parseMemoToItems('アクスタ：800')
+              circle: 'サンプルサークルB',
+              circleKana: 'サンプルサークルビー',
+              author: '作家B',
+              bookTitle: '',
+              url: '',
+              description: '',
+              rawMemo: '新刊：700,1200',
+              items: [
+                { name: '新刊', price: 700, qty: 1, bought: 0 },
+                { name: '新刊', price: 1200, qty: 1, bought: 0 }
+              ]
             },
             {
-              id: 's_me_3',
-              circle: 'サンプルサークルC',
-              author: '鈴木一郎',
-              day: '水',
-              area: '東',
-              block: 'Ｍ',
-              space: '05a',
-              color: '5',
-              rawMemo: 'イラスト本：1000,1500',
-              items: parseMemoToItems('イラスト本：1000,1500')
-            },
-            {
-              id: 's_me_4',
-              circle: 'サンプルサークルD',
-              author: 'テスト不参加',
+              id: 'sample_r3',
               day: '木',
               area: '南',
-              block: 'あ',
-              space: '02a',
+              block: 'Ｃ',
+              space: '05a',
               color: '7',
-              rawMemo: '既刊：500',
-              items: parseMemoToItems('既刊：500')
+              circle: 'サンプルサークルC',
+              circleKana: 'サンプルサークルシー',
+              author: '作家C',
+              bookTitle: '',
+              url: '',
+              description: '今回は委託予定',
+              rawMemo: '挨拶のみ：0',
+              items: [
+                { name: '挨拶のみ', price: 0, qty: 1, bought: 0 }
+              ]
             }
           ]
         },
         {
-          id: 'sample_owner_friend',
+          id: 'sample_owner_friendA',
           name: '友人A',
           fileName: 'sample_friendA.csv',
           isSample: true,
           rows: [
             {
-              id: 's_fr_1',
-              circle: 'サンプルサークルA',
-              author: '山田太郎',
+              id: 'sample_r4',
               day: '火',
               area: '東',
-              block: 'A',
+              block: 'Ａ',
               space: '01a',
               color: '5',
-              rawMemo: '新刊セット：1000',
-              items: parseMemoToItems('新刊セット：1000')
+              circle: 'サンプルサークルA',
+              circleKana: 'サンプルサークルエー',
+              author: '作家A',
+              bookTitle: 'サンプル新刊総集編',
+              url: 'https://example.com/circle-a',
+              description: '',
+              rawMemo: '新刊セット：1000\nアクスタ：800',
+              items: [
+                { name: '新刊セット', price: 1000, qty: 1, bought: 0 },
+                { name: 'アクスタ', price: 800, qty: 1, bought: 0 }
+              ]
             },
             {
-              id: 's_fr_2',
-              circle: 'サンプルサークルE',
-              author: '高橋次郎',
+              id: 'sample_r5',
               day: '水',
-              area: '西',
-              block: 'あ',
-              space: '21b',
+              area: '東',
+              block: 'Ｄ',
+              space: '23a',
               color: '6',
-              rawMemo: '新刊：500,500',
-              items: parseMemoToItems('新刊：500,500')
-            },
-            {
-              id: 's_fr_3',
-              circle: 'サンプルサークルF',
-              author: '田中三郎',
-              day: '木',
-              area: '南',
-              block: 'Ａ',
-              space: '10a',
-              color: '0',
-              rawMemo: '挨拶のみ',
-              items: parseMemoToItems('挨拶のみ')
+              circle: 'サンプルサークルD',
+              circleKana: 'サンプルサークルディー',
+              author: '作家D',
+              bookTitle: '',
+              url: '',
+              description: '',
+              rawMemo: 'イラスト本：1500',
+              items: [
+                { name: 'イラスト本', price: 1500, qty: 1, bought: 0 }
+              ]
             }
           ]
         }
@@ -1540,26 +757,39 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object') {
-          state.owners = Array.isArray(parsed.owners) ? parsed.owners : [];
-          state.syncUrl = typeof parsed.syncUrl === 'string' ? parsed.syncUrl : DEFAULT_SYNC_URL;
-          state.autoSync = typeof parsed.autoSync === 'boolean' ? parsed.autoSync : true;
-          state.lastSyncedAt = Number(parsed.lastSyncedAt || 0);
+        if (!parsed || typeof parsed !== 'object') return;
+        if (Array.isArray(parsed.owners)) {
+          state.owners = parsed.owners;
+        }
+        if (typeof parsed.syncUrl === 'string' && parsed.syncUrl.trim()) {
+          state.syncUrl = parsed.syncUrl.trim();
+        } else {
+          state.syncUrl = DEFAULT_SYNC_URL;
+        }
+        if (typeof parsed.autoSync === 'boolean') {
+          state.autoSync = parsed.autoSync;
+        }
+        if (typeof parsed.lastSyncedAt === 'number' && Number.isFinite(parsed.lastSyncedAt)) {
+          state.lastSyncedAt = parsed.lastSyncedAt;
         }
       } catch (err) {
         console.warn('loadState failed:', err);
       }
     }
 
-    function saveState(options = {}) {
-      const shouldPush = options.push !== false;
+    function saveState(opts = {}) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          owners: state.owners,
+          syncUrl: state.syncUrl,
+          autoSync: state.autoSync,
+          lastSyncedAt: state.lastSyncedAt
+        }));
       } catch (err) {
         console.warn('saveState failed:', err);
-        showToast('ローカル保存に失敗しました（容量上限の可能性）');
       }
-      if (shouldPush && state.syncUrl && !hasSampleData() && state.owners.length > 0) {
+
+      if (opts.push !== false && state.syncUrl && !hasSampleData() && state.owners.length > 0) {
         clearTimeout(pushDebounceTimer);
         pushDebounceTimer = setTimeout(() => {
           pushToCloud({ silent: true });
@@ -1567,9 +797,61 @@
       }
     }
 
-    /* =====================================================================
-       Google Apps Script (GAS) 同期（JSONP受信＋no-cors送信）
-       ===================================================================== */
+    function normalizeSyncUrl(rawUrl) {
+      const s = String(rawUrl ?? '').trim();
+      if (!s) return '';
+      try {
+        const u = new URL(s);
+        if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
+        u.search = '';
+        u.hash = '';
+        return u.toString();
+      } catch (_) {
+        return s.split('?')[0].split('#')[0].trim();
+      }
+    }
+
+    function updateSyncTestLink() {
+      const link = document.getElementById('sync-test-link');
+      const inp = document.getElementById('sync-url-input');
+      if (!link) return;
+      const url = normalizeSyncUrl(inp ? inp.value : state.syncUrl);
+      if (url && /^https?:\/\//i.test(url)) {
+        link.href = `${url}?callback=test&_=${Date.now()}`;
+        link.classList.remove('pointer-events-none', 'opacity-50');
+      } else {
+        link.href = '#';
+        link.classList.add('pointer-events-none', 'opacity-50');
+      }
+    }
+
+    function formatTimestamp(ts) {
+      const d = new Date(ts);
+      if (Number.isNaN(d.getTime())) return '';
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function setSyncStatus(status, customText) {
+      const dot = document.getElementById('sync-status-dot');
+      const info = document.getElementById('sync-info-text');
+      if (dot) {
+        dot.className = 'w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full shrink-0 ring-2 ring-white ';
+        if (status === 'syncing') dot.className += 'bg-amber-400 animate-pulse';
+        else if (status === 'ok') dot.className += 'bg-emerald-500';
+        else if (status === 'error') dot.className += 'bg-rose-500';
+        else dot.className += 'bg-slate-300';
+      }
+      if (info) {
+        if (customText) {
+          info.textContent = customText;
+        } else if (state.lastSyncedAt > 0) {
+          info.textContent = `最終同期: ${formatTimestamp(state.lastSyncedAt)}`;
+        } else {
+          info.textContent = '未同期';
+        }
+      }
+    }
 
     function restartAutoSyncTimer() {
       if (autoSyncTimer) {
@@ -1583,13 +865,11 @@
       }
     }
 
-    function jsonpGet(url, timeoutMs = 12000) {
+    function jsonpRequest(baseUrl, timeoutMs = 12000) {
       return new Promise((resolve, reject) => {
-        const cbName = `__comiket_cb_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-        const sep = url.includes('?') ? '&' : '?';
-        const src = `${url}${sep}action=get&callback=${encodeURIComponent(cbName)}&_=${Date.now()}`;
+        const cbName = `__comiketJsonp_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
         const script = document.createElement('script');
-        let finished = false;
+        let done = false;
 
         const cleanup = () => {
           if (script.parentNode) script.parentNode.removeChild(script);
@@ -1601,76 +881,73 @@
         };
 
         const timer = setTimeout(() => {
-          if (finished) return;
-          finished = true;
+          if (done) return;
+          done = true;
           cleanup();
-          reject(new Error('タイムアウト'));
+          reject(new Error('タイムアウト（GASの公開設定または通信状況を確認）'));
         }, timeoutMs);
 
         window[cbName] = (payload) => {
-          if (finished) return;
-          finished = true;
+          if (done) return;
+          done = true;
           clearTimeout(timer);
           cleanup();
           resolve(payload);
         };
 
         script.onerror = () => {
-          if (finished) return;
-          finished = true;
+          if (done) return;
+          done = true;
           clearTimeout(timer);
           cleanup();
-          reject(new Error('スクリプト読込エラー（GAS再デプロイ・公開設定を確認）'));
+          reject(new Error('スクリプト読込エラー（アクセス権限「全員」＆新バージョン再デプロイを確認）'));
         };
 
-        script.src = src;
-        script.async = true;
+        const sep = baseUrl.includes('?') ? '&' : '?';
+        script.src = `${baseUrl}${sep}action=get&callback=${encodeURIComponent(cbName)}&_=${Date.now()}`;
         document.head.appendChild(script);
       });
     }
 
-    async function pullFromCloud(options = {}) {
-      const silent = Boolean(options.silent);
-      const isInit = Boolean(options.isInit);
-      if (!state.syncUrl) {
-        if (!silent) showToast('同期URLが設定されていません');
+    async function pullFromCloud(opts = {}) {
+      const silent = Boolean(opts.silent);
+      const isInit = Boolean(opts.isInit);
+      const url = normalizeSyncUrl(state.syncUrl);
+
+      if (!url) {
+        if (!silent) showToast('同期URLを入力してください');
         return false;
       }
+      if (/\/dev$/i.test(url) && !silent) {
+        showToast('注意: /dev ではなく /exec のURLを使用してください');
+      }
 
-      if (!silent) setSyncStatus('syncing', '受信中...');
+      if (!silent || isInit) setSyncStatus('syncing', '受信中...');
       try {
-        const res = await jsonpGet(state.syncUrl);
-        if (!res || !res.ok) {
-          throw new Error(res?.error || '不正なレスポンス');
-        }
-        const remoteUpdatedAt = Number(res.updatedAt || 0);
-        const remoteOwners = (res.data && Array.isArray(res.data.owners)) ? res.data.owners : null;
-
-        if (!remoteOwners || remoteOwners.length === 0) {
-          setSyncStatus('ok', 'クラウドにデータがありません');
-          if (!silent) showToast('クラウドに保存データがありません');
-          return false;
+        const res = await jsonpRequest(url);
+        if (!res || res.ok !== true) {
+          throw new Error(res && res.error ? res.error : 'サーバーから不正な応答が返りました');
         }
 
-        const shouldApply =
-          !silent ||
-          isInit ||
-          state.owners.length === 0 ||
-          hasSampleData() ||
-          remoteUpdatedAt > state.lastSyncedAt;
-
-        if (shouldApply) {
-          state.owners = remoteOwners;
-          state.lastSyncedAt = remoteUpdatedAt || Date.now();
-          saveState({ push: false });
-          refreshFilterOptions();
-          renderGrid();
+        if (res.data && Array.isArray(res.data.owners)) {
+          const remoteTs = Number(res.updatedAt || 0);
+          const shouldApply = isInit || !silent || remoteTs > state.lastSyncedAt || state.owners.length === 0 || hasSampleData();
+          if (shouldApply) {
+            state.owners = res.data.owners;
+            state.lastSyncedAt = remoteTs || Date.now();
+            repairAllOwnersBrokenItems();
+            saveState({ push: false });
+            refreshFilterOptions();
+            renderGrid();
+            if (!silent) showToast('クラウドから受信しました');
+          }
           setSyncStatus('ok');
-          if (!silent) showToast('クラウドからデータを受信しました');
-        } else {
-          setSyncStatus('ok');
+          return true;
         }
-        return true;
+
+        setSyncStatus('ok', 'クラウドにデータはまだありません');
+        if (!silent) showToast('クラウドに保存データがありません');
+        return !isInit;
       } catch (err) {
         console.warn('pullFromCloud failed:', err);
         setSyncStatus('error', `受信失敗: ${err.message}`);
@@ -1679,15 +956,16 @@
       }
     }
 
-    async function pushToCloud(options = {}) {
-      const silent = Boolean(options.silent);
-      if (!state.syncUrl) {
-        if (!silent) showToast('同期URLが設定されていません');
+    async function pushToCloud(opts = {}) {
+      const silent = Boolean(opts.silent);
+      const url = normalizeSyncUrl(state.syncUrl);
+
+      if (!url) {
+        if (!silent) showToast('同期URLを入力してください');
         return false;
       }
       if (hasSampleData()) {
-        setSyncStatus('error', 'サンプルデータは送信不可');
-        showToast('サンプルデータが含まれているため送信をブロックしました');
+        if (!silent) showToast('サンプルデータが含まれているため送信を中止しました（実CSVを読み込んでください）');
         return false;
       }
       if (state.owners.length === 0) {
@@ -1697,37 +975,37 @@
 
       setSyncStatus('syncing', '送信中...');
       try {
-        const payload = JSON.stringify({
-          data: {
-            owners: state.owners,
-            exportedAt: Date.now()
-          }
-        });
-        await fetch(state.syncUrl, {
+        const prevSyncedAt = state.lastSyncedAt;
+        await fetch(url, {
           method: 'POST',
           mode: 'no-cors',
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: payload
+          body: JSON.stringify({ data: { owners: state.owners } })
         });
+
+        // no-cors 送信後に JSONP で保存反映を確認
+        await new Promise(r => setTimeout(r, 700));
+        try {
+          const check = await jsonpRequest(url, 8000);
+          if (check && check.ok === true) {
+            const remoteTs = Number(check.updatedAt || 0);
+            if (remoteTs > prevSyncedAt) {
+              state.lastSyncedAt = remoteTs;
+              saveState({ push: false });
+              setSyncStatus('ok');
+              if (!silent) showToast('クラウドへ送信・反映しました');
+              return true;
+            }
+          }
+        } catch (_) {
+          // 確認通信だけ失敗した場合は送信完了ステータスを控えめに更新
+        }
 
         state.lastSyncedAt = Date.now();
         saveState({ push: false });
-        setSyncStatus('ok');
-        if (!silent) showToast('クラウドへ送信しました');
-
-        // 念のため1.5秒後にサーバー側のタイムスタンプを確認
-        setTimeout(() => {
-          jsonpGet(state.syncUrl, 8000)
-            .then(res => {
-              if (res && res.ok && Number(res.updatedAt || 0) > 0) {
-                state.lastSyncedAt = Number(res.updatedAt);
-                saveState({ push: false });
-                setSyncStatus('ok');
-              }
-            })
-            .catch(() => {});
-        }, 1500);
+        setSyncStatus('ok', `送信要求完了: ${formatTimestamp(state.lastSyncedAt)}`);
+        if (!silent) showToast('送信要求を送りました（反映を「今すぐ受信」で確認できます）');
         return true;
       } catch (err) {
         console.warn('pushToCloud failed:', err);
@@ -1738,36 +1016,156 @@
     }
 
     /* =====================================================================
-       共通サークル統合・商品合算ロジック
+       日程（何日目）・地区・スペース整列・グループ化
        ===================================================================== */
 
-    function buildGroups(dayMap) {
+    function getAllDayStrings() {
+      const set = new Set();
+      (state.owners || []).forEach(o => {
+        (o.rows || []).forEach(r => {
+          const d = String(r.day ?? '').trim();
+          if (d) set.add(d);
+        });
+      });
+      return Array.from(set);
+    }
+
+    function getDayNumberMap(dayStrings) {
       const map = new Map();
-      const ownerIndexMap = new Map();
-      state.owners.forEach((o, idx) => ownerIndexMap.set(o.id, idx));
+      const weekdayChars = new Set();
 
-      state.owners.forEach(owner => {
-        const ownerIdx = ownerIndexMap.get(owner.id) ?? 0;
+      (dayStrings || []).forEach(raw => {
+        const s = toHalfWidth(raw).trim();
+        const m = s.match(/(\d+)\s*日目/);
+        if (m) {
+          map.set(raw, Number(m[1]));
+          return;
+        }
+        const first = s.charAt(0);
+        if (WEEKDAY_INDEX[first] !== undefined) {
+          weekdayChars.add(first);
+        }
+      });
+
+      if (weekdayChars.size === 0) return map;
+
+      // C109（火・水・木）の構成なら一部欠落時でも 火=1日目 / 水=2日目 / 木=3日目 に固定
+      const c109Days = ['火', '水', '木'];
+      const allInC109 = Array.from(weekdayChars).every(w => c109Days.includes(w));
+      if (allInC109) {
+        map.set('火', 1);
+        map.set('水', 2);
+        map.set('木', 3);
+        return map;
+      }
+
+      // その他の開催回は最短の連続日程として先頭曜日から 1日目 に算出
+      const indices = Array.from(weekdayChars).map(w => WEEKDAY_INDEX[w]);
+      const tieOrder = [5, 6, 0, 1, 2, 3, 4]; // 金・土・日・月・火・水・木
+      let bestStart = indices[0];
+      let bestSpan = 99;
+
+      for (const start of indices) {
+        const span = Math.max(...indices.map(idx => (idx - start + 7) % 7));
+        if (span < bestSpan || (span === bestSpan && tieOrder.indexOf(start) < tieOrder.indexOf(bestStart))) {
+          bestSpan = span;
+          bestStart = start;
+        }
+      }
+
+      weekdayChars.forEach(w => {
+        const diff = (WEEKDAY_INDEX[w] - bestStart + 7) % 7;
+        map.set(w, diff + 1);
+      });
+      return map;
+    }
+
+    function getDayNumber(dayStr, dayMap) {
+      const s = toHalfWidth(dayStr ?? '').trim();
+      if (!s) return 99;
+      const m = s.match(/(\d+)\s*日目/);
+      if (m) return Number(m[1]);
+      if (dayMap && dayMap.has(s)) return dayMap.get(s);
+      const first = s.charAt(0);
+      if (dayMap && dayMap.has(first)) return dayMap.get(first);
+      return 99;
+    }
+
+    function formatDayLabel(dayStr, dayMap) {
+      const n = getDayNumber(dayStr, dayMap);
+      if (n >= 1 && n < 99) return `${n}日目`;
+      const s = String(dayStr ?? '').trim();
+      return s || '日程未定';
+    }
+
+    function getAreaCategory(rawArea) {
+      const s = toHalfWidth(rawArea ?? '').trim();
+      if (!s) return '他';
+      if (s.includes('東')) return '東';
+      if (s.includes('西')) return '西';
+      if (s.includes('南')) return '南';
+      return s;
+    }
+
+    function normalizeCircleKey(name) {
+      return toHalfWidth(name ?? '').toLowerCase().replace(/[\s\u3000]+/g, '').trim();
+    }
+
+    function normalizeItemNameKey(name) {
+      return toHalfWidth(name ?? '').toLowerCase().replace(/[\s\u3000]+/g, '').trim();
+    }
+
+    function compareSpaces(a, b) {
+      const blockA = toHalfWidth(a.block ?? '').trim();
+      const blockB = toHalfWidth(b.block ?? '').trim();
+      const bc = blockA.localeCompare(blockB, 'ja');
+      if (bc !== 0) return bc;
+
+      const spA = toHalfWidth(a.space ?? '').trim();
+      const spB = toHalfWidth(b.space ?? '').trim();
+      const mA = spA.match(/^(\d+)([a-zA-Z]*)/);
+      const mB = spB.match(/^(\d+)([a-zA-Z]*)/);
+      if (mA && mB) {
+        const numDiff = Number(mA[1]) - Number(mB[1]);
+        if (numDiff !== 0) return numDiff;
+        const sfxDiff = mA[2].toLowerCase().localeCompare(mB[2].toLowerCase());
+        if (sfxDiff !== 0) return sfxDiff;
+      }
+      return spA.localeCompare(spB, 'ja');
+    }
+
+    function buildGroups(dayMap) {
+      const activeDayMap = dayMap || getDayNumberMap(getAllDayStrings());
+      const map = new Map();
+
+      (state.owners || []).forEach((owner, ownerIdx) => {
         (owner.rows || []).forEach(row => {
-          const dayNum = getDayNumber(row.day, dayMap);
-          const areaCat = getAreaCategory(row.area);
-          const groupKey = `${dayNum}|${areaCat}|${normalizeKeyToken(row.block)}|${normalizeKeyToken(row.space)}|${normalizeKeyToken(row.circle)}`;
+          const day = String(row.day ?? '').trim();
+          const dayNum = getDayNumber(day, activeDayMap);
+          const area = getAreaCategory(row.area);
+          const block = String(row.block ?? '').trim();
+          const space = String(row.space ?? '').trim();
+          const circle = String(row.circle ?? '').trim() || '（名称未設定）';
+          const normBlock = toHalfWidth(block).toUpperCase().replace(/[\s\u3000]+/g, '');
+          const normSpace = toHalfWidth(space).toLowerCase().replace(/[\s\u3000]+/g, '');
+          const normCircle = normalizeCircleKey(circle);
 
-          if (!map.has(groupKey)) {
-            map.set(groupKey, {
-              key: groupKey,
-              circle: row.circle,
-              author: row.author || '',
-              day: row.day || '',
+          const key = `${dayNum}|${area}|${normBlock}|${normSpace}|${normCircle}`;
+          if (!map.has(key)) {
+            map.set(key, {
+              key,
+              day,
               dayNum,
-              area: areaCat,
-              block: row.block || '',
-              space: row.space || '',
+              area,
+              block,
+              space,
+              circle,
+              author: String(row.author ?? '').trim(),
               entries: []
             });
           }
-          const g = map.get(groupKey);
-          if (!g.author && row.author) g.author = row.author;
+          const g = map.get(key);
+          if (!g.author && row.author) g.author = String(row.author).trim();
           g.entries.push({
             ownerId: owner.id,
             ownerName: owner.name,
@@ -1777,122 +1175,145 @@
         });
       });
 
-      const groups = Array.from(map.values());
-      groups.sort((a, b) => {
+      return Array.from(map.values()).sort((a, b) => {
         if (a.dayNum !== b.dayNum) return a.dayNum - b.dayNum;
-        const ao = AREA_ORDER[a.area] ?? 3;
-        const bo = AREA_ORDER[b.area] ?? 3;
-        if (ao !== bo) return ao - bo;
-        const blk = normalizeDigits(a.block).localeCompare(normalizeDigits(b.block), 'ja');
-        if (blk !== 0) return blk;
-        const sp = compareSpaces(a.space, b.space);
-        if (sp !== 0) return sp;
+        const aoA = AREA_ORDER[a.area] !== undefined ? AREA_ORDER[a.area] : 99;
+        const aoB = AREA_ORDER[b.area] !== undefined ? AREA_ORDER[b.area] : 99;
+        if (aoA !== aoB) return aoA - aoB;
+        const ac = a.area.localeCompare(b.area, 'ja');
+        if (ac !== 0) return ac;
+        const sc = compareSpaces(a, b);
+        if (sc !== 0) return sc;
         return a.circle.localeCompare(b.circle, 'ja');
       });
-      return groups;
     }
 
-    /**
-     * 同一サークル内で品目名と価格が一致する商品を1枠に合算する
-     */
     function buildMergedItems(entries) {
-      const map = new Map();
-      (entries || []).forEach(entry => {
-        (entry.row.items || []).forEach((it, itemIdx) => {
-          const price = Number(it.price || 0);
+      const mergedMap = new Map();
+      (entries || []).forEach(e => {
+        (e.row.items || []).forEach((it, itemIdx) => {
+          const price = Math.max(0, Math.round(Number(it.price || 0)));
           const qty = Math.max(1, Number(it.qty || 1));
           const bought = Math.min(qty, Math.max(0, Number(it.bought || 0)));
-          const mergeKey = `${normalizeItemNameKey(it.name)}__${price}`;
+          const mKey = `${normalizeItemNameKey(it.name)}__${price}`;
 
-          if (!map.has(mergeKey)) {
-            map.set(mergeKey, {
-              key: mergeKey,
-              name: it.name || '（品目名なし）',
+          if (!mergedMap.has(mKey)) {
+            mergedMap.set(mKey, {
+              key: mKey,
+              name: String(it.name ?? '').trim() || '品目',
               price,
               totalQty: 0,
               totalBought: 0,
               refs: []
             });
           }
-          const m = map.get(mergeKey);
+          const m = mergedMap.get(mKey);
           m.totalQty += qty;
           m.totalBought += bought;
           m.refs.push({
-            ownerId: entry.ownerId,
-            ownerName: entry.ownerName,
-            ownerIdx: entry.ownerIdx,
-            rowId: entry.row.id,
+            ownerId: e.ownerId,
+            ownerName: e.ownerName,
+            ownerIdx: e.ownerIdx,
+            rowId: e.row.id,
             itemIdx,
             qty,
             bought
           });
         });
       });
-      return Array.from(map.values());
+      return Array.from(mergedMap.values());
     }
 
-    function getGroupTotals(mergedItems) {
+    function getGroupTotals(merged) {
       let totalQty = 0;
       let totalBought = 0;
       let totalBudget = 0;
       let spentBudget = 0;
-      mergedItems.forEach(m => {
+      (merged || []).forEach(m => {
         totalQty += m.totalQty;
         totalBought += m.totalBought;
         totalBudget += m.price * m.totalQty;
         spentBudget += m.price * m.totalBought;
       });
-      const isDone = totalQty > 0 && totalBought >= totalQty;
-      return { totalQty, totalBought, totalBudget, spentBudget, isDone };
+      return {
+        totalQty,
+        totalBought,
+        totalBudget,
+        spentBudget,
+        isDone: totalQty > 0 && totalBought >= totalQty
+      };
     }
 
     function adjustMergedItem(groupKey, mergeKey, action) {
       const group = cachedGroups.find(g => g.key === groupKey);
       if (!group) return;
-      const merged = buildMergedItems(group.entries).find(m => m.key === mergeKey);
-      if (!merged) return;
+      const merged = buildMergedItems(group.entries);
+      const target = merged.find(m => m.key === mergeKey);
+      if (!target) return;
 
-      const findItemRef = (ref) => {
+      const getItem = (ref) => {
         const owner = state.owners.find(o => o.id === ref.ownerId);
         const row = owner?.rows.find(r => r.id === ref.rowId);
-        return row?.items?.[ref.itemIdx] || null;
+        return row?.items?.[ref.itemIdx];
       };
 
+      let changed = false;
       if (action === 'inc') {
-        const target = merged.refs.find(r => r.bought < r.qty);
-        if (!target) return;
-        const item = findItemRef(target);
-        if (!item) return;
-        item.bought = Math.min(Math.max(1, Number(item.qty || 1)), Number(item.bought || 0) + 1);
+        for (const ref of target.refs) {
+          const item = getItem(ref);
+          if (!item) continue;
+          const q = Math.max(1, Number(item.qty || 1));
+          const b = Math.max(0, Number(item.bought || 0));
+          if (b < q) {
+            item.bought = b + 1;
+            changed = true;
+            break;
+          }
+        }
       } else if (action === 'dec') {
-        const target = [...merged.refs].reverse().find(r => r.bought > 0);
-        if (!target) return;
-        const item = findItemRef(target);
-        if (!item) return;
-        item.bought = Math.max(0, Number(item.bought || 0) - 1);
+        for (let i = target.refs.length - 1; i >= 0; i--) {
+          const item = getItem(target.refs[i]);
+          if (!item) continue;
+          const b = Math.max(0, Number(item.bought || 0));
+          if (b > 0) {
+            item.bought = b - 1;
+            changed = true;
+            break;
+          }
+        }
       } else if (action === 'toggle') {
-        if (merged.totalBought < merged.totalQty) {
-          const target = merged.refs.find(r => r.bought < r.qty);
-          if (!target) return;
-          const item = findItemRef(target);
-          if (!item) return;
-          item.bought = Math.min(Math.max(1, Number(item.qty || 1)), Number(item.bought || 0) + 1);
+        if (target.totalBought < target.totalQty) {
+          for (const ref of target.refs) {
+            const item = getItem(ref);
+            if (!item) continue;
+            const q = Math.max(1, Number(item.qty || 1));
+            const b = Math.max(0, Number(item.bought || 0));
+            if (b < q) {
+              item.bought = b + 1;
+              changed = true;
+              break;
+            }
+          }
         } else {
-          merged.refs.forEach(ref => {
-            const item = findItemRef(ref);
-            if (item) item.bought = 0;
+          target.refs.forEach(ref => {
+            const item = getItem(ref);
+            if (!item) return;
+            if (Number(item.bought || 0) !== 0) {
+              item.bought = 0;
+              changed = true;
+            }
           });
         }
-      } else {
-        return;
       }
 
-      saveState();
-      renderGrid();
+      if (changed) {
+        saveState();
+        renderGrid();
+      }
     }
 
     /* =====================================================================
-       フィルタUI・カード描画
+       色区分フィルタチップ描画
        ===================================================================== */
 
     function renderColorFilterChips() {
@@ -1902,8 +1323,8 @@
         const meta = COLOR_LABELS[key];
         const active = selectedColors.has(key);
         return `
-          <button type="button" data-color-chip="${key}"
-            class="shrink-0 min-h-[30px] px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition active:scale-[0.97] ${active ? `${meta.bg} ${meta.text} ${meta.border} shadow-sm` : 'bg-white border-slate-200 text-slate-400 line-through opacity-70'}">
+          <button type="button" data-color-chip="${escapeHtml(key)}" aria-pressed="${active}"
+            class="shrink-0 min-h-[30px] px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition active:scale-[0.97] ${active ? `${meta.bg} ${meta.text} ${meta.border}` : 'bg-white text-slate-400 border-slate-200 opacity-50 line-through'}">
             ${escapeHtml(meta.label)}
           </button>
         `;
@@ -1911,20 +1332,810 @@
 
       container.querySelectorAll('[data-color-chip]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const k = btn.dataset.colorChip;
-          if (selectedColors.has(k)) selectedColors.delete(k);
-          else selectedColors.add(k);
+          const key = btn.dataset.colorChip;
+          if (selectedColors.has(key)) selectedColors.delete(key);
+          else selectedColors.add(key);
           renderColorFilterChips();
           renderGrid();
         });
       });
     }
 
+    /* =====================================================================
+       CSVパース（RFC 4180 複数行クォート対応）＆メモ解析
+       ===================================================================== */
+
+    function parseCSVRows(text) {
+      const src = String(text ?? '').replace(/^\uFEFF/, '');
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < src.length; i++) {
+        const ch = src[i];
+        const next = src[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(field);
+            field = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += ch;
+          }
+        }
+      }
+
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+
+      return rows.filter(r => r.some(c => String(c ?? '').trim() !== ''));
+    }
+
+    const COMMA_PLACEHOLDER = '\uE000';
+
+    function protectThousandsCommas(str) {
+      return String(str ?? '').replace(/(^|[^\d])([1-9]\d?),(000|500|[1-9]\d0)(?!\d)/g, `$1$2${COMMA_PLACEHOLDER}$3`);
+    }
+
+    function restoreThousandsCommas(str) {
+      return String(str ?? '').replace(new RegExp(COMMA_PLACEHOLDER, 'g'), ',');
+    }
+
+    function unwrapOuterParens(str) {
+      let s = String(str ?? '').trim();
+      while (s.length >= 2) {
+        const pair = (s.startsWith('(') && s.endsWith(')')) || (s.startsWith('（') && s.endsWith('）'));
+        if (!pair) break;
+        let depth = 0;
+        let wrapsWhole = true;
+        for (let i = 0; i < s.length; i++) {
+          const c = s[i];
+          if (c === '(' || c === '（') depth++;
+          else if (c === ')' || c === '）') depth--;
+          if (depth === 0 && i < s.length - 1) {
+            wrapsWhole = false;
+            break;
+          }
+        }
+        if (!wrapsWhole) break;
+        s = s.slice(1, -1).trim();
+      }
+      return s;
+    }
+
+    function splitByTopLevelCommas(rawStr) {
+      const protectedStr = protectThousandsCommas(rawStr);
+      const parts = [];
+      let buf = '';
+      let depth = 0;
+
+      for (let i = 0; i < protectedStr.length; i++) {
+        const ch = protectedStr[i];
+        if (ch === '(' || ch === '（' || ch === '[' || ch === '【') {
+          depth++;
+          buf += ch;
+        } else if (ch === ')' || ch === '）' || ch === ']' || ch === '】') {
+          depth = Math.max(0, depth - 1);
+          buf += ch;
+        } else if (depth === 0 && (ch === ',' || ch === '，' || ch === '、')) {
+          parts.push(restoreThousandsCommas(buf).trim());
+          buf = '';
+        } else {
+          buf += ch;
+        }
+      }
+      parts.push(restoreThousandsCommas(buf).trim());
+      return parts;
+    }
+
+    function parseMemoPriceToken(rawToken) {
+      let s = unwrapOuterParens(toHalfWidth(rawToken ?? '').trim());
+      if (!s) return { price: 0, qty: 1, isPriceToken: false };
+      if (/^(無料|タダ|0円?|未定)$/.test(s)) {
+        return { price: 0, qty: 1, isPriceToken: true };
+      }
+
+      let qty = 1;
+      const multMatch = s.match(/[×x✕*]\s*(\d+)/i);
+      if (multMatch) {
+        qty = Math.max(1, Number(multMatch[1]));
+        s = s.replace(multMatch[0], ' ');
+      }
+      const unitMatch = s.match(/(?:^|\s)(\d+)\s*(?:冊|個|点|部|枚|本|つ)(?=$|\s)/);
+      if (unitMatch) {
+        qty = Math.max(1, Number(unitMatch[1]));
+        s = s.replace(unitMatch[0], ' ');
+      }
+
+      // 価格後の短い括弧注記（例: 500(限定)）を除去
+      s = s.replace(/\([^)]*\)/g, ' ').trim();
+      // 先頭・末尾の通貨記号やあいまい表現を除去
+      s = s.replace(/^[約¥\\￥~〜\s]+/, '');
+      s = s.replace(/[円?？。.~〜\s]*(?:予定|程度|くらい|ぐらい|位)?[円?？。.~〜\s]*$/, '');
+      s = s.replace(/^[,.\s]+|[,.\s]+$/g, '');
+
+      if (/^\d+(?:,\d{3})*$/.test(s)) {
+        const price = Number(s.replace(/,/g, ''));
+        if (Number.isFinite(price) && price >= 0 && price < 1000000) {
+          return { price, qty, isPriceToken: true };
+        }
+      }
+      return { price: 0, qty, isPriceToken: false };
+    }
+
+    function normalizeMemoNewlines(rawMemo) {
+      return String(rawMemo ?? '')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/\r\n|\r/g, '\n')
+        .replace(/\\n/g, '\n');
+    }
+
+    function splitMemoIntoLogicalLines(rawMemo) {
+      const normalized = normalizeMemoNewlines(rawMemo);
+      const rawLines = normalized.split('\n').map(l => l.trim()).filter(Boolean);
+      const logical = [];
+
+      rawLines.forEach(line => {
+        if (logical.length > 0) {
+          const prev = logical[logical.length - 1];
+          const prevEndsComma = /[,，、]$/.test(prev);
+          const curStartsComma = /^[,，、]/.test(line);
+          if (prevEndsComma || curStartsComma) {
+            logical[logical.length - 1] = `${prev}${line}`;
+            return;
+          }
+        }
+        logical.push(line);
+      });
+      return logical;
+    }
+
+    function parseMemoToItems(rawMemo) {
+      const lines = splitMemoIntoLogicalLines(rawMemo);
+      const items = [];
+
+      lines.forEach(origLine => {
+        // 先頭の箇条書き記号を除去
+        const line = origLine.replace(/^[・•■□●○◆◇①-⑩]\s*/, '').trim();
+        if (!line) return;
+        // URLだけの行は品目化しない
+        if (/^https?:\/\/\S+$/i.test(line)) return;
+
+        // Unicodeコロン類や誤入力のセミコロンを正規化して「ラベル：右側」を判定
+        const normalizedSepLine = line.replace(/[：∶﹕︰]/g, '：');
+        let label = '';
+        let rhs = '';
+        let hasSep = false;
+
+        // http:// 等のコロンを避けつつ最初のセパレータ位置を探す
+        const sepMatch = normalizedSepLine.match(/^([^：:;；]+)[：:](.+)$/);
+        if (sepMatch && !/^https?$/i.test(sepMatch[1].trim())) {
+          label = sepMatch[1].trim();
+          rhs = sepMatch[2].trim();
+          hasSep = true;
+        } else {
+          const semiMatch = normalizedSepLine.match(/^([^；;]+)[；;](.+)$/);
+          if (semiMatch) {
+            const firstTok = splitByTopLevelCommas(unwrapOuterParens(semiMatch[2].trim())).find(Boolean) || '';
+            if (parseMemoPriceToken(firstTok).isPriceToken) {
+              label = semiMatch[1].trim();
+              rhs = semiMatch[2].trim();
+              hasSep = true;
+            }
+          }
+        }
+
+        if (hasSep) {
+          const cleanRhs = unwrapOuterParens(rhs);
+          const tokens = splitByTopLevelCommas(cleanRhs).filter(Boolean);
+          if (tokens.length === 0) {
+            items.push({ name: label, price: 0, qty: 1, bought: 0 });
+            return;
+          }
+          tokens.forEach(tok => {
+            const p = parseMemoPriceToken(tok);
+            if (p.isPriceToken) {
+              items.push({ name: label, price: p.price, qty: p.qty, bought: 0 });
+            } else {
+              // 「既刊 500」のようにカンマ内に別ラベルがある場合にも対応
+              const subMatch = tok.match(/^(.+?)[\s\u3000]+([¥\\￥約(（]?\d[\d,円?？。.~〜×x✕*冊個点部枚本つ()（）]*)$/);
+              if (subMatch) {
+                const subP = parseMemoPriceToken(subMatch[2]);
+                if (subP.isPriceToken) {
+                  items.push({ name: subMatch[1].trim(), price: subP.price, qty: subP.qty, bought: 0 });
+                  return;
+                }
+              }
+              items.push({ name: tok, price: 0, qty: 1, bought: 0 });
+            }
+          });
+          return;
+        }
+
+        // コロンなし「新刊 500,1000」形式
+        const spaceSep = line.match(/^([^\d¥\\￥]+?)[\s\u3000]+([¥\\￥約(（]?\d[\d,，、円?？。.~〜×x✕*冊個点部枚本つ()（）\s]*)$/);
+        if (spaceSep) {
+          const sLabel = spaceSep[1].trim();
+          const sTokens = splitByTopLevelCommas(unwrapOuterParens(spaceSep[2].trim())).filter(Boolean);
+          if (sTokens.length > 0 && sTokens.every(t => parseMemoPriceToken(t).isPriceToken)) {
+            sTokens.forEach(tok => {
+              const p = parseMemoPriceToken(tok);
+              items.push({ name: sLabel, price: p.price, qty: p.qty, bought: 0 });
+            });
+            return;
+          }
+        }
+
+        // 単体数値のみの場合（誤分割を防止）
+        const standalone = parseMemoPriceToken(line);
+        if (standalone.isPriceToken && !/^(未定)$/.test(toHalfWidth(line).trim())) {
+          items.push({ name: '品目', price: standalone.price, qty: standalone.qty, bought: 0 });
+          return;
+        }
+
+        // その他：トップレベルカンマで分割し、直前の品目名を値段のみトークンへ引き継ぐ
+        const tokens = splitByTopLevelCommas(line).filter(Boolean);
+        let prevName = '';
+        tokens.forEach(tok => {
+          const p = parseMemoPriceToken(tok);
+          if (p.isPriceToken && prevName) {
+            items.push({ name: prevName, price: p.price, qty: p.qty, bought: 0 });
+            return;
+          }
+          const inlineMatch = tok.match(/^(.+?)[\s\u3000]+([¥\\￥約(（]?\d[\d,円?？。.~〜×x✕*冊個点部枚本つ()（）]*)$/);
+          if (inlineMatch) {
+            const ip = parseMemoPriceToken(inlineMatch[2]);
+            if (ip.isPriceToken) {
+              prevName = inlineMatch[1].trim();
+              items.push({ name: prevName, price: ip.price, qty: ip.qty, bought: 0 });
+              return;
+            }
+          }
+          prevName = tok;
+          items.push({ name: tok, price: 0, qty: 1, bought: 0 });
+        });
+      });
+
+      return items;
+    }
+
+    function parseComiketCSV(text) {
+      const rows = parseCSVRows(text);
+      const parsed = [];
+
+      rows.forEach(cols => {
+        const recType = String(cols[0] ?? '').trim();
+        if (recType !== 'Circle') return;
+
+        const rawColor = String(cols[2] ?? '').trim();
+        const color = COLOR_LABELS[rawColor] ? rawColor : '8';
+        const day = String(cols[5] ?? '').trim();
+        const area = getAreaCategory(cols[6]);
+        const block = String(cols[7] ?? '').trim();
+        let space = String(cols[8] ?? '').trim();
+        const abFlag = String(cols[21] ?? '').trim();
+        if (/^\d+$/.test(toHalfWidth(space))) {
+          if (abFlag === '0') space += 'a';
+          else if (abFlag === '1') space += 'b';
+        }
+
+        const circle = String(cols[10] ?? '').trim();
+        const circleKana = String(cols[11] ?? '').trim();
+        const author = String(cols[12] ?? '').trim();
+        const bookTitle = String(cols[13] ?? '').trim();
+        const url = String(cols[14] ?? '').trim();
+        const description = normalizeMemoNewlines(cols[16] ?? '').trim();
+        const rawMemo = normalizeMemoNewlines(cols[17] ?? '').trim();
+
+        parsed.push({
+          id: uid(),
+          day,
+          area,
+          block,
+          space,
+          color,
+          circle,
+          circleKana,
+          author,
+          bookTitle,
+          url,
+          description,
+          rawMemo,
+          items: parseMemoToItems(rawMemo)
+        });
+      });
+
+      return parsed;
+    }
+
+    /* =====================================================================
+       既存データの再解析・0円価格トークン自動修復・3ウェイ差分更新
+       ===================================================================== */
+
+    function itemsMatchList(a, b) {
+      const la = Array.isArray(a) ? a : [];
+      const lb = Array.isArray(b) ? b : [];
+      if (la.length !== lb.length) return false;
+      for (let i = 0; i < la.length; i++) {
+        if (normalizeItemNameKey(la[i].name) !== normalizeItemNameKey(lb[i].name)) return false;
+        if (Math.round(Number(la[i].price || 0)) !== Math.round(Number(lb[i].price || 0))) return false;
+        if (Math.max(1, Number(la[i].qty || 1)) !== Math.max(1, Number(lb[i].qty || 1))) return false;
+      }
+      return true;
+    }
+
+    function isBrokenParsedArtifactItem(item) {
+      if (!item || Number(item.price || 0) !== 0) return false;
+      const name = String(item.name ?? '').trim();
+      if (!name) return false;
+      if (parseMemoPriceToken(name).isPriceToken && !/^無料$|^未定$|^0$/.test(toHalfWidth(name).trim())) {
+        return true;
+      }
+      if (/[：:;；]\s*[¥\\￥]?\d+/.test(name) && /[,，、]/.test(name)) {
+        return true;
+      }
+      return false;
+    }
+
+    function reparseRowItemsPreservingBought(row) {
+      const fresh = parseMemoToItems(row.rawMemo || '');
+      const oldItems = Array.isArray(row.items) ? row.items : [];
+      const usedOld = new Set();
+
+      // 1パス目：品目名＋価格が一致する項目の購入済数を引き継ぎ
+      fresh.forEach(fi => {
+        const idx = oldItems.findIndex((oi, i) =>
+          !usedOld.has(i) &&
+          normalizeItemNameKey(oi.name) === normalizeItemNameKey(fi.name) &&
+          Math.round(Number(oi.price || 0)) === Math.round(Number(fi.price || 0))
+        );
+        if (idx >= 0) {
+          usedOld.add(idx);
+          fi.bought = Math.min(fi.qty, Math.max(0, Number(oldItems[idx].bought || 0)));
+        }
+      });
+
+      // 2パス目：壊れていた旧項目（価格0円・商品名が数値）の購入済数を同金額へ救済
+      fresh.forEach(fi => {
+        if (fi.bought > 0) return;
+        const idx = oldItems.findIndex((oi, i) => {
+          if (usedOld.has(i)) return false;
+          if (Number(oi.bought || 0) <= 0) return false;
+          if (!isBrokenParsedArtifactItem(oi)) return false;
+          return parseMemoPriceToken(oi.name).price === Math.round(Number(fi.price || 0));
+        });
+        if (idx >= 0) {
+          usedOld.add(idx);
+          fi.bought = Math.min(fi.qty, Math.max(0, Number(oldItems[idx].bought || 0)));
+        }
+      });
+
+      return fresh;
+    }
+
+    function repairBrokenItemsFromMemo(row) {
+      if (!row || !row.rawMemo || !Array.isArray(row.items) || row.items.length === 0) return false;
+      const hasBroken = row.items.some(isBrokenParsedArtifactItem);
+      if (!hasBroken) return false;
+      const next = reparseRowItemsPreservingBought(row);
+      if (next.length === 0) return false;
+      if (itemsMatchList(row.items, next)) return false;
+      row.items = next;
+      return true;
+    }
+
+    function repairAllOwnersBrokenItems() {
+      let count = 0;
+      (state.owners || []).forEach(o => {
+        (o.rows || []).forEach(r => {
+          if (repairBrokenItemsFromMemo(r)) count++;
+        });
+      });
+      return count;
+    }
+
+    function makeRowPrimaryKey(row) {
+      return [
+        toHalfWidth(row.day ?? '').trim(),
+        getAreaCategory(row.area),
+        toHalfWidth(row.block ?? '').toUpperCase().replace(/[\s\u3000]+/g, ''),
+        toHalfWidth(row.space ?? '').toLowerCase().replace(/[\s\u3000]+/g, ''),
+        normalizeCircleKey(row.circle)
+      ].join('|');
+    }
+
+    function mergeOwnerRows(oldRows, newRows, opts = {}) {
+      const removeMissing = Boolean(opts.removeMissing);
+      const oldList = Array.isArray(oldRows) ? oldRows : [];
+      const newList = Array.isArray(newRows) ? newRows : [];
+      const usedOld = new Set();
+
+      const diff = { added: [], updated: [], unchanged: [], protected: [], removed: [] };
+      const mergedRows = [];
+
+      newList.forEach(nr => {
+        const primaryKey = makeRowPrimaryKey(nr);
+        let oldIdx = oldList.findIndex((or, i) => !usedOld.has(i) && makeRowPrimaryKey(or) === primaryKey);
+
+        // 配置が少し変わったサークルをサークル名＋作家名で照合
+        if (oldIdx < 0 && nr.circle && nr.author) {
+          const nc = normalizeCircleKey(nr.circle);
+          const na = normalizeCircleKey(nr.author);
+          oldIdx = oldList.findIndex((or, i) =>
+            !usedOld.has(i) &&
+            normalizeCircleKey(or.circle) === nc &&
+            normalizeCircleKey(or.author) === na
+          );
+        }
+
+        if (oldIdx < 0) {
+          mergedRows.push(nr);
+          diff.added.push(nr.circle || `${nr.area}${nr.block}${nr.space}`);
+          return;
+        }
+
+        usedOld.add(oldIdx);
+        const or = oldList[oldIdx];
+        const changes = [];
+        const merged = { ...or };
+
+        const metaFields = [
+          ['day', '日程'],
+          ['area', '地区'],
+          ['block', 'ブロック'],
+          ['space', 'スペース'],
+          ['color', '色区分'],
+          ['circle', 'サークル名'],
+          ['circleKana', '読み仮名'],
+          ['author', '執筆者'],
+          ['bookTitle', '発行誌名'],
+          ['url', 'URL'],
+          ['description', '補足']
+        ];
+        metaFields.forEach(([f, label]) => {
+          const ov = String(or[f] ?? '').trim();
+          const nv = String(nr[f] ?? '').trim();
+          if (ov !== nv) {
+            merged[f] = nr[f];
+            changes.push(label);
+          }
+        });
+
+        const oldMemo = String(or.rawMemo ?? '').trim();
+        const newMemo = String(nr.rawMemo ?? '').trim();
+        if (oldMemo === newMemo) {
+          if (repairBrokenItemsFromMemo(merged)) {
+            changes.push('メモ再解析');
+          }
+        } else {
+          // 3ウェイマージ：既存の購入済数・手動追加品を保護して差分だけ反映
+          const oldParsedKeys = new Set(
+            parseMemoToItems(oldMemo).map(it => `${normalizeItemNameKey(it.name)}__${Math.round(Number(it.price || 0))}`)
+          );
+          const newParsed = parseMemoToItems(newMemo);
+          const curItems = Array.isArray(or.items) ? or.items : [];
+          const usedCur = new Set();
+
+          const nextItems = newParsed.map(np => {
+            const npKey = `${normalizeItemNameKey(np.name)}__${Math.round(Number(np.price || 0))}`;
+            const cIdx = curItems.findIndex((ci, i) =>
+              !usedCur.has(i) &&
+              `${normalizeItemNameKey(ci.name)}__${Math.round(Number(ci.price || 0))}` === npKey
+            );
+            if (cIdx >= 0) {
+              usedCur.add(cIdx);
+              return {
+                name: np.name,
+                price: np.price,
+                qty: np.qty,
+                bought: Math.min(np.qty, Math.max(0, Number(curItems[cIdx].bought || 0)))
+              };
+            }
+            return np;
+          });
+
+          // 手動追加・購入済の旧品目を保護
+          curItems.forEach((ci, i) => {
+            if (usedCur.has(i)) return;
+            if (isBrokenParsedArtifactItem(ci)) return;
+            const ciKey = `${normalizeItemNameKey(ci.name)}__${Math.round(Number(ci.price || 0))}`;
+            const wasFromOldMemo = oldParsedKeys.has(ciKey);
+            if (!wasFromOldMemo || Number(ci.bought || 0) > 0) {
+              nextItems.push({ ...ci });
+            }
+          });
+
+          merged.rawMemo = nr.rawMemo;
+          merged.items = nextItems;
+          changes.push('メモ・品目');
+        }
+
+        mergedRows.push(merged);
+        if (changes.length > 0) {
+          diff.updated.push(`${merged.circle || `${merged.area}${merged.block}${merged.space}`}（${changes.join(' / ')}）`);
+        } else {
+          diff.unchanged.push(merged.circle || `${merged.area}${merged.block}${merged.space}`);
+        }
+      });
+
+      // 新CSVに存在しない旧サークル
+      oldList.forEach((or, i) => {
+        if (usedOld.has(i)) return;
+        const hasBought = (or.items || []).some(it => Number(it.bought || 0) > 0);
+        const label = or.circle || `${or.area}${or.block}${or.space}`;
+        if (removeMissing && !hasBought) {
+          diff.removed.push(label);
+        } else {
+          mergedRows.push(or);
+          diff.protected.push(hasBought ? `${label}（購入済のため保護）` : label);
+        }
+      });
+
+      return { rows: mergedRows, diff };
+    }
+
+    function openDiffModal(ownerName, diff) {
+      const title = document.getElementById('diff-modal-title');
+      const body = document.getElementById('diff-modal-body');
+      if (!title || !body) return;
+
+      title.textContent = `${ownerName} の差分更新結果`;
+      const section = (heading, items, colorCls) => {
+        if (!items || items.length === 0) return '';
+        return `
+          <div class="p-2.5 rounded-xl border ${colorCls} space-y-1">
+            <div class="font-bold text-[11px]">${escapeHtml(heading)}（${items.length}件）</div>
+            <ul class="text-[11px] space-y-0.5 max-h-32 overflow-y-auto modal-scroll">
+              ${items.slice(0, 50).map(t => `<li class="truncate">・${escapeHtml(t)}</li>`).join('')}
+              ${items.length > 50 ? `<li class="opacity-70">…ほか ${items.length - 50}件</li>` : ''}
+            </ul>
+          </div>
+        `;
+      };
+
+      body.innerHTML = `
+        <div class="grid grid-cols-3 gap-1.5 text-center tabular-nums">
+          <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">
+            <div class="text-[10px] font-semibold">追加</div>
+            <div class="text-base font-bold">${diff.added.length}</div>
+          </div>
+          <div class="p-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800">
+            <div class="text-[10px] font-semibold">変更</div>
+            <div class="text-base font-bold">${diff.updated.length}</div>
+          </div>
+          <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">
+            <div class="text-[10px] font-semibold">変更なし</div>
+            <div class="text-base font-bold">${diff.unchanged.length}</div>
+          </div>
+        </div>
+        ${section('追加されたサークル', diff.added, 'bg-emerald-50/70 border-emerald-200 text-emerald-900')}
+        ${section('変更されたサークル', diff.updated, 'bg-indigo-50/70 border-indigo-200 text-indigo-900')}
+        ${section('保護・維持された旧サークル', diff.protected, 'bg-amber-50/70 border-amber-200 text-amber-900')}
+        ${section('削除された未購入サークル', diff.removed, 'bg-rose-50/70 border-rose-200 text-rose-900')}
+      `;
+      openModal('diff-modal');
+    }
+
+    /**
+     * サークルグループが現在の所有者組み合わせ条件に一致するか判定する
+     */
+    function matchesOwnerFilter(group) {
+      const entryOwnerSet = new Set((group?.entries || []).map(e => e.ownerId));
+      if (ownerRequireMulti && entryOwnerSet.size < 2) return false;
+      if (selectedOwnerIds.size === 0) return true;
+
+      if (ownerFilterMode === 'OR') {
+        for (const id of selectedOwnerIds) {
+          if (entryOwnerSet.has(id)) return true;
+        }
+        return false;
+      }
+      if (ownerFilterMode === 'AND') {
+        for (const id of selectedOwnerIds) {
+          if (!entryOwnerSet.has(id)) return false;
+        }
+        return true;
+      }
+      if (ownerFilterMode === 'EXACT') {
+        if (entryOwnerSet.size !== selectedOwnerIds.size) return false;
+        for (const id of selectedOwnerIds) {
+          if (!entryOwnerSet.has(id)) return false;
+        }
+        return true;
+      }
+      return true;
+    }
+
+    /**
+     * 所有者フィルタボタンと選択中条件サマリーバーを更新する
+     */
+    function updateOwnerFilterUI() {
+      const btn = document.getElementById('owner-filter-btn');
+      const activeBar = document.getElementById('owner-active-bar');
+      const summary = document.getElementById('owner-active-summary');
+      if (!btn) return;
+
+      const selectedOwners = state.owners.filter(o => selectedOwnerIds.has(o.id));
+      const count = selectedOwners.length;
+      const isActive = count > 0 || ownerRequireMulti;
+
+      // 360px幅（Galaxy S26）でも文字切れしにくい短縮ラベル
+      let label = '全所有者';
+      if (count === 0 && ownerRequireMulti) {
+        label = '共通2人+';
+      } else if (count === 1) {
+        const name = selectedOwners[0].name;
+        if (ownerFilterMode === 'EXACT') label = `${name}のみ`;
+        else if (ownerRequireMulti) label = `${name}+他`;
+        else label = name;
+      } else if (count >= 2) {
+        if (ownerFilterMode === 'OR') label = ownerRequireMulti ? `${count}人OR+` : `${count}人OR`;
+        else if (ownerFilterMode === 'AND') label = `${count}人AND`;
+        else if (ownerFilterMode === 'EXACT') label = `${count}人一致`;
+      }
+
+      btn.textContent = label;
+      btn.classList.toggle('owner-filter-active', isActive);
+      btn.classList.toggle('bg-white', !isActive);
+      btn.classList.toggle('border-slate-200', !isActive);
+      btn.classList.toggle('text-slate-800', !isActive);
+      btn.classList.toggle('font-medium', !isActive);
+
+      if (activeBar && summary) {
+        if (!isActive) {
+          activeBar.classList.add('hidden');
+          summary.innerHTML = '';
+        } else {
+          activeBar.classList.remove('hidden');
+          const ownerIndexMap = new Map();
+          state.owners.forEach((o, idx) => ownerIndexMap.set(o.id, idx));
+
+          const sepLabel = ownerFilterMode === 'AND' ? 'AND' : (ownerFilterMode === 'EXACT' ? '+' : 'OR');
+          const chips = selectedOwners.map(o => {
+            const idx = ownerIndexMap.get(o.id) ?? 0;
+            return `<span class="shrink-0 px-1.5 py-0.5 rounded border text-[10px] font-bold ${OWNER_PALETTE[idx % OWNER_PALETTE.length]}">${escapeHtml(o.name)}</span>`;
+          });
+
+          const parts = [];
+          if (count > 0) {
+            parts.push(chips.join(`<span class="shrink-0 text-[9px] font-bold text-indigo-600 px-0.5">${sepLabel}</span>`));
+            if (ownerFilterMode === 'EXACT') {
+              parts.push(`<span class="shrink-0 text-[10px] font-semibold text-indigo-700">のみ</span>`);
+            }
+          }
+          if (ownerRequireMulti) {
+            parts.push(`<span class="shrink-0 px-1.5 py-0.5 rounded bg-white border border-indigo-200 text-[10px] font-semibold text-indigo-700">2人以上</span>`);
+          }
+          summary.innerHTML = `<span class="shrink-0 text-[10px] font-semibold text-indigo-600 mr-0.5">所有者:</span>` + parts.join('');
+        }
+      }
+    }
+
+    /**
+     * 所有者組み合わせ絞り込みモーダル内を描画する
+     */
+    function renderOwnerFilterModal(matchCount = lastFilteredCount) {
+      const modeDesc = document.getElementById('owner-mode-desc');
+      const multiChk = document.getElementById('owner-require-multi');
+      const list = document.getElementById('owner-filter-list');
+      const applyBtn = document.getElementById('owner-filter-apply-btn');
+
+      document.querySelectorAll('[data-owner-mode]').forEach(btn => {
+        const active = btn.dataset.ownerMode === ownerFilterMode;
+        btn.setAttribute('aria-checked', String(active));
+        btn.className = `py-2 px-1.5 rounded-xl border text-[11px] font-bold transition active:scale-[0.98] ${active ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}`;
+      });
+
+      if (modeDesc) {
+        if (ownerFilterMode === 'EXACT' && ownerRequireMulti && selectedOwnerIds.size === 1) {
+          modeDesc.textContent = '※1人のみの「一致のみ」と「2人以上」を併用中のため該当なしになります';
+          modeDesc.className = 'text-[11px] text-rose-600 leading-relaxed font-medium';
+        } else {
+          const descs = {
+            OR: '選択した所有者のうち、1人以上が希望しているサークルを表示します。',
+            AND: '選択した所有者全員が共通して希望しているサークルを表示します（他の所有者が含まれていても表示）。',
+            EXACT: '選択した所有者の組み合わせだけが希望しているサークルを表示します（他の所有者が含まれるサークルは除外）。'
+          };
+          modeDesc.textContent = descs[ownerFilterMode] || '';
+          modeDesc.className = 'text-[11px] text-slate-500 leading-relaxed';
+        }
+      }
+
+      if (multiChk) multiChk.checked = ownerRequireMulti;
+
+      if (list) {
+        if (state.owners.length === 0) {
+          list.innerHTML = `<div class="text-center py-4 text-slate-400">読み込まれた所有者がありません</div>`;
+        } else {
+          const groups = (cachedGroups.length > 0) ? cachedGroups : buildGroups(getDayNumberMap(getAllDayStrings()));
+          const ownerCircleCounts = {};
+          groups.forEach(g => {
+            const seen = new Set(g.entries.map(e => e.ownerId));
+            seen.forEach(id => {
+              ownerCircleCounts[id] = (ownerCircleCounts[id] || 0) + 1;
+            });
+          });
+
+          list.innerHTML = state.owners.map((o, idx) => {
+            const checked = selectedOwnerIds.has(o.id);
+            const cls = OWNER_PALETTE[idx % OWNER_PALETTE.length];
+            const cCount = ownerCircleCounts[o.id] || 0;
+            return `
+              <button type="button" data-toggle-owner-filter="${escapeHtml(o.id)}"
+                class="w-full p-2.5 rounded-xl border flex items-center justify-between gap-2 text-left transition active:scale-[0.99] ${checked ? 'bg-indigo-50/90 border-indigo-400 shadow-sm' : 'bg-white border-slate-200 hover:bg-slate-50'}">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-5 h-5 rounded-md border flex items-center justify-center text-[11px] font-bold shrink-0 ${checked ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-300 text-transparent'}">✓</span>
+                  <span class="px-1.5 py-0.5 rounded border text-[11px] font-bold ${cls} truncate max-w-[160px]">${escapeHtml(o.name)}</span>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-500 tabular-nums shrink-0">${cCount}サークル</span>
+              </button>
+            `;
+          }).join('');
+
+          list.querySelectorAll('[data-toggle-owner-filter]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.toggleOwnerFilter;
+              if (selectedOwnerIds.has(id)) selectedOwnerIds.delete(id);
+              else selectedOwnerIds.add(id);
+              applyOwnerFilterAndRefreshModal();
+            });
+          });
+        }
+      }
+
+      if (applyBtn) {
+        applyBtn.textContent = `${matchCount}件を表示`;
+      }
+    }
+
+    function applyOwnerFilterAndRefreshModal() {
+      updateOwnerFilterUI();
+      const count = renderGrid();
+      renderOwnerFilterModal(count);
+    }
+
+    function resetOwnerFilter() {
+      selectedOwnerIds.clear();
+      ownerFilterMode = 'OR';
+      ownerRequireMulti = false;
+      updateOwnerFilterUI();
+      const count = renderGrid();
+      renderOwnerFilterModal(count);
+    }
+
+    function openOwnerFilterModal() {
+      renderOwnerFilterModal(lastFilteredCount);
+      openModal('owner-filter-modal');
+    }
+
     function refreshFilterOptions() {
       const daySel = document.getElementById('day-filter');
-      const ownerSel = document.getElementById('owner-filter');
       const prevDay = daySel.value || 'ALL';
-      const prevOwner = ownerSel.value || 'ALL';
 
       const allDays = getAllDayStrings();
       const dayMap = getDayNumberMap(allDays);
@@ -1938,13 +2149,12 @@
         daySel.value = 'ALL';
       }
 
-      ownerSel.innerHTML = `<option value="ALL">全所有者</option>` +
-        state.owners.map(o => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.name)}</option>`).join('');
-      if (prevOwner !== 'ALL' && state.owners.some(o => o.id === prevOwner)) {
-        ownerSel.value = prevOwner;
-      } else {
-        ownerSel.value = 'ALL';
-      }
+      // 削除・同期後に存在しなくなった所有者IDをフィルタ選択状態から除外
+      const validOwnerIds = new Set(state.owners.map(o => o.id));
+      Array.from(selectedOwnerIds).forEach(id => {
+        if (!validOwnerIds.has(id)) selectedOwnerIds.delete(id);
+      });
+      updateOwnerFilterUI();
     }
 
     function renderGrid() {
@@ -1956,13 +2166,12 @@
       const q = document.getElementById('search-input').value.trim().toLowerCase();
       const dayFilter = document.getElementById('day-filter').value;
       const areaFilter = document.getElementById('area-filter').value;
-      const ownerFilter = document.getElementById('owner-filter').value;
       const statusFilter = document.getElementById('status-filter').value;
 
       const filtered = cachedGroups.filter(g => {
         if (dayFilter !== 'ALL' && String(g.dayNum) !== dayFilter) return false;
         if (areaFilter !== 'ALL' && g.area !== areaFilter) return false;
-        if (ownerFilter !== 'ALL' && !g.entries.some(e => e.ownerId === ownerFilter)) return false;
+        if (!matchesOwnerFilter(g)) return false;
 
         // 色区分フィルタ：グループのどれかのエントリーが選択色に含まれれば表示
         const hasSelectedColor = g.entries.some(e => selectedColors.has(String(e.row.color || '8')));
@@ -1974,16 +2183,18 @@
         if (statusFilter === 'DONE' && !totals.isDone) return false;
 
         if (q) {
-          const hay = `${g.circle} ${g.author} ${formatDayLabel(g.day, dayMap)} ${g.day} ${g.area}${g.block}${g.space} ${g.entries.map(e => [e.row.circleKana || '', e.row.bookTitle || '', e.row.description || '', (e.row.items || []).map(i => i.name).join(' '), e.row.rawMemo || ''].join(' ')).join(' ')}`.toLowerCase();
-          if (!hay.includes(q)) return false;
+          const hay = `${g.circle} ${g.author} ${formatDayLabel(g.day, dayMap)} ${g.day} ${g.area}${g.block}${g.space} ${g.entries.map(e => [e.ownerName || '', e.row.circleKana || '', e.row.bookTitle || '', e.row.description || '', (e.row.items || []).map(i => i.name).join(' '), e.row.rawMemo || ''].join(' ')).join(' ')}`.toLowerCase();
+          const terms = q.split(/[\s\u3000]+/).filter(Boolean);
+          if (!terms.every(t => hay.includes(t))) return false;
         }
         return true;
       });
 
+      lastFilteredCount = filtered.length;
       if (filtered.length === 0) {
         grid.innerHTML = '';
         emptyState.classList.remove('hidden');
-        return;
+        return 0;
       }
       emptyState.classList.add('hidden');
 
@@ -2094,6 +2305,7 @@
           openEditModal(btn.dataset.editGroup);
         });
       });
+      return filtered.length;
     }
 
     /* =====================================================================
@@ -2581,6 +2793,7 @@
       document.getElementById('open-sync-btn').addEventListener('click', () => {
         document.getElementById('sync-url-input').value = state.syncUrl || '';
         document.getElementById('sync-auto-checkbox').checked = Boolean(state.autoSync);
+        updateSyncTestLink();
         setSyncStatus(state.lastSyncedAt > 0 ? 'ok' : 'idle');
         openModal('sync-modal');
       });
@@ -2593,10 +2806,36 @@
       document.getElementById('search-input').addEventListener('input', renderGrid);
       document.getElementById('day-filter').addEventListener('change', renderGrid);
       document.getElementById('area-filter').addEventListener('change', renderGrid);
-      document.getElementById('owner-filter').addEventListener('change', renderGrid);
+      document.getElementById('owner-filter-btn').addEventListener('click', openOwnerFilterModal);
       document.getElementById('status-filter').addEventListener('change', renderGrid);
 
-      // 色区分クイックボタン
+      // 所有者組み合わせフィルタモーダル＆サマリーバー
+      document.getElementById('owner-active-edit-btn').addEventListener('click', openOwnerFilterModal);
+      document.getElementById('owner-active-clear-btn').addEventListener('click', () => {
+        resetOwnerFilter();
+        showToast('所有者の絞り込みを解除しました');
+      });
+      document.querySelectorAll('[data-owner-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ownerFilterMode = btn.dataset.ownerMode;
+          applyOwnerFilterAndRefreshModal();
+        });
+      });
+      document.getElementById('owner-require-multi').addEventListener('change', (e) => {
+        ownerRequireMulti = e.target.checked;
+        applyOwnerFilterAndRefreshModal();
+      });
+      document.getElementById('owner-select-all-btn').addEventListener('click', () => {
+        selectedOwnerIds = new Set(state.owners.map(o => o.id));
+        applyOwnerFilterAndRefreshModal();
+      });
+      document.getElementById('owner-clear-selection-btn').addEventListener('click', () => {
+        selectedOwnerIds.clear();
+        applyOwnerFilterAndRefreshModal();
+      });
+      document.getElementById('owner-filter-reset-btn').addEventListener('click', resetOwnerFilter);
+
+      // 色区分フィルタ一括操作
       document.getElementById('color-all-btn').addEventListener('click', () => {
         selectedColors = new Set(ALL_COLOR_KEYS);
         renderColorFilterChips();
@@ -2612,14 +2851,14 @@
       const replaceChk = document.getElementById('import-replace-same');
       const removeMissingChk = document.getElementById('import-remove-missing');
       const removeMissingWrap = document.getElementById('import-remove-missing-wrap');
-      const syncRemoveWrap = () => {
+      const syncRemoveMissingOption = () => {
         const enabled = replaceChk.checked;
         removeMissingChk.disabled = !enabled;
         removeMissingWrap.classList.toggle('opacity-40', !enabled);
         if (!enabled) removeMissingChk.checked = false;
       };
-      replaceChk.addEventListener('change', syncRemoveWrap);
-      syncRemoveWrap();
+      replaceChk.addEventListener('change', syncRemoveMissingOption);
+      syncRemoveMissingOption();
 
       // CSV読み込み確定
       document.getElementById('confirm-import-btn').addEventListener('click', async () => {
@@ -2722,20 +2961,27 @@
       });
 
       // クラウド同期モーダル操作
+      document.getElementById('sync-url-input').addEventListener('input', updateSyncTestLink);
       document.getElementById('sync-save-btn').addEventListener('click', () => {
-        state.syncUrl = document.getElementById('sync-url-input').value.trim();
+        state.syncUrl = normalizeSyncUrl(document.getElementById('sync-url-input').value);
+        document.getElementById('sync-url-input').value = state.syncUrl;
         state.autoSync = document.getElementById('sync-auto-checkbox').checked;
+        updateSyncTestLink();
         saveState({ push: false });
         restartAutoSyncTimer();
         showToast('同期設定を保存しました');
       });
       document.getElementById('sync-pull-btn').addEventListener('click', () => {
-        state.syncUrl = document.getElementById('sync-url-input').value.trim();
+        state.syncUrl = normalizeSyncUrl(document.getElementById('sync-url-input').value);
+        document.getElementById('sync-url-input').value = state.syncUrl;
+        updateSyncTestLink();
         saveState({ push: false });
         pullFromCloud({ silent: false });
       });
       document.getElementById('sync-push-btn').addEventListener('click', () => {
-        state.syncUrl = document.getElementById('sync-url-input').value.trim();
+        state.syncUrl = normalizeSyncUrl(document.getElementById('sync-url-input').value);
+        document.getElementById('sync-url-input').value = state.syncUrl;
+        updateSyncTestLink();
         saveState({ push: false });
         pushToCloud({ silent: false });
       });
@@ -2747,6 +2993,11 @@
       renderColorFilterChips();
 
       if (state.owners.length > 0) {
+        const repairedCount = repairAllOwnersBrokenItems();
+        if (repairedCount > 0) {
+          saveState({ push: false });
+          showToast(`${repairedCount}件のカンマ後0円金額を自動修復しました`);
+        }
         refreshFilterOptions();
         renderGrid();
         if (state.syncUrl && state.autoSync) {
