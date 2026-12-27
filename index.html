@@ -199,16 +199,16 @@
       </div>
 
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <button id="open-summary-btn" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:scale-[0.97] text-slate-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition">
+        <button id="open-summary-btn" type="button" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:scale-[0.97] text-slate-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition">
           集計
         </button>
-        <button id="open-owners-btn" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:scale-[0.97] text-slate-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition">
+        <button id="open-owners-btn" type="button" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:scale-[0.97] text-slate-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition">
           所有者
         </button>
-        <button id="open-sync-btn" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 active:scale-[0.97] text-emerald-700 border border-emerald-200 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition">
+        <button id="open-sync-btn" type="button" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 active:scale-[0.97] text-emerald-700 border border-emerald-200 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition">
           同期
         </button>
-        <button id="open-import-btn" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 active:scale-[0.97] text-white text-[11px] sm:text-xs font-semibold whitespace-nowrap shadow-sm transition">
+        <button id="open-import-btn" type="button" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 active:scale-[0.97] text-white text-[11px] sm:text-xs font-semibold whitespace-nowrap shadow-sm transition">
           CSV読込
         </button>
       </div>
@@ -246,10 +246,10 @@
       <!-- 色区分フィルタ（複数選択・除外） -->
       <div class="chip-scroll-wrap">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pr-5 pb-0.5">
-          <button id="color-all-btn" class="shrink-0 min-h-[30px] px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 active:scale-[0.97] text-[11px] font-semibold text-slate-700 transition">
+          <button id="color-all-btn" type="button" class="shrink-0 min-h-[30px] px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 active:scale-[0.97] text-[11px] font-semibold text-slate-700 transition">
             全表示
           </button>
-          <button id="color-exclude-7-btn" class="shrink-0 min-h-[30px] px-2.5 py-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 active:scale-[0.97] text-[11px] font-semibold text-rose-700 transition">
+          <button id="color-exclude-7-btn" type="button" class="shrink-0 min-h-[30px] px-2.5 py-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 active:scale-[0.97] text-[11px] font-semibold text-rose-700 transition">
             不参加を除外
           </button>
           <div id="color-filter-chips" class="flex items-center gap-1.5"></div>
@@ -276,7 +276,7 @@
       <div class="sm:hidden w-9 h-1 rounded-full bg-slate-300 mx-auto mt-2 shrink-0"></div>
       <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between shrink-0">
         <h2 class="font-bold text-sm">集計ダッシュボード</h2>
-        <button data-close="summary-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl leading-none" aria-label="閉じる">&times;</button>
+        <button type="button" data-close="summary-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl leading-none" aria-label="閉じる">&times;</button>
       </div>
       <div id="summary-body" class="modal-scroll p-4 space-y-3 text-sm overflow-y-auto"></div>
     </div>
@@ -288,13 +288,13 @@
       <div class="sm:hidden w-9 h-1 rounded-full bg-slate-300 mx-auto mt-2 shrink-0"></div>
       <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between shrink-0">
         <h2 class="font-bold text-sm">所有者（CSV）管理</h2>
-        <button data-close="owners-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl leading-none" aria-label="閉じる">&times;</button>
+        <button type="button" data-close="owners-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl leading-none" aria-label="閉じる">&times;</button>
       </div>
       <div class="modal-scroll p-4 space-y-3 overflow-y-auto">
         <div id="owners-list" class="space-y-2 max-h-72 overflow-y-auto modal-scroll"></div>
         <div class="pt-2 border-t border-slate-100 flex justify-between gap-2">
-          <button id="export-csv-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold">CSV出力</button>
-          <button id="reset-sample-btn" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">サンプルに戻す</button>
+          <button id="export-csv-btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold">CSV出力</button>
+          <button id="reset-sample-btn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">サンプルに戻す</button>
         </div>
       </div>
     </div>
@@ -306,16 +306,19 @@
       <div class="sm:hidden w-9 h-1 rounded-full bg-slate-300 mx-auto mt-2 shrink-0"></div>
       <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between shrink-0">
         <h2 class="font-bold text-sm">CSV読み込み</h2>
-        <button data-close="import-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl leading-none" aria-label="閉じる">&times;</button>
+        <button type="button" data-close="import-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl leading-none" aria-label="閉じる">&times;</button>
       </div>
       <div class="modal-scroll p-4 space-y-3 text-sm overflow-y-auto">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">所有者名</label>
+          <label for="import-owner-name" class="block text-xs font-semibold text-slate-600 mb-1">所有者名</label>
           <input id="import-owner-name" type="text" placeholder="例: 自分, 友人A" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">CSVファイル（UTF-8 / Shift_JIS）</label>
+          <label for="import-file-input" class="block text-xs font-semibold text-slate-600 mb-1">CSVファイル（UTF-8 / Shift_JIS）</label>
           <input id="import-file-input" type="file" accept=".csv,text/csv" class="w-full text-sm sm:text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-700 file:text-xs file:font-semibold" />
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 leading-relaxed">
+          メモ欄は <span class="font-semibold text-slate-800">「ジャンル：値段1,値段2」</span> 形式と改行（複数行CSV対応）を自動分割し、カンマ後の数値へ直前のジャンル名を引き継ぎます。桁区切り（<code class="px-0.5 bg-white rounded">1,000</code>）やURL内の <code class="px-0.5 bg-white rounded">/</code>・括弧内は保護されます。
         </div>
         <label class="flex items-center gap-2 text-xs text-slate-700 py-1">
           <input id="import-replace-same" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600" />
@@ -326,8 +329,8 @@
           新CSVにない未購入サークルを削除する（購入済は常に保護）
         </label>
         <div class="pt-2 flex justify-end gap-2">
-          <button data-close="import-modal" class="px-3.5 py-2 rounded-xl bg-slate-100 text-xs font-semibold">キャンセル</button>
-          <button id="confirm-import-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">読み込む</button>
+          <button type="button" data-close="import-modal" class="px-3.5 py-2 rounded-xl bg-slate-100 text-xs font-semibold">キャンセル</button>
+          <button id="confirm-import-btn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">読み込む</button>
         </div>
       </div>
     </div>
@@ -339,11 +342,11 @@
       <div class="sm:hidden w-9 h-1 rounded-full bg-slate-300 mx-auto mt-2 shrink-0"></div>
       <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between shrink-0">
         <h2 class="font-bold text-sm">スプレッドシート同期（GAS）</h2>
-        <button data-close="sync-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl leading-none" aria-label="閉じる">&times;</button>
+        <button type="button" data-close="sync-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl leading-none" aria-label="閉じる">&times;</button>
       </div>
       <div class="modal-scroll p-4 space-y-3 text-sm overflow-y-auto">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">GASウェブアプリURL</label>
+          <label for="sync-url-input" class="block text-xs font-semibold text-slate-600 mb-1">GASウェブアプリURL</label>
           <input id="sync-url-input" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec"
             class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400" />
         </div>
@@ -353,14 +356,14 @@
         </label>
         <div id="sync-info-text" class="text-[11px] text-slate-500 tabular-nums">未同期</div>
         <div class="grid grid-cols-2 gap-2 pt-1">
-          <button id="sync-pull-btn" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">
+          <button id="sync-pull-btn" type="button" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">
             今すぐ受信（読込）
           </button>
-          <button id="sync-push-btn" class="px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+          <button id="sync-push-btn" type="button" class="px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
             今すぐ送信（上書）
           </button>
         </div>
-        <button id="sync-save-btn" class="w-full px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">
+        <button id="sync-save-btn" type="button" class="w-full px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">
           設定を保存
         </button>
       </div>
@@ -373,7 +376,7 @@
       <div class="sm:hidden w-9 h-1 rounded-full bg-slate-300 mx-auto mt-2 shrink-0"></div>
       <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
         <h2 id="edit-modal-title" class="font-bold text-sm truncate">サークル詳細・編集</h2>
-        <button data-close="edit-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl leading-none shrink-0" aria-label="閉じる">&times;</button>
+        <button type="button" data-close="edit-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl leading-none shrink-0" aria-label="閉じる">&times;</button>
       </div>
       <div id="edit-modal-body" class="modal-scroll p-4 space-y-3 overflow-y-auto text-xs"></div>
     </div>
@@ -385,11 +388,11 @@
       <div class="sm:hidden w-9 h-1 rounded-full bg-slate-300 mx-auto mt-2 shrink-0"></div>
       <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between shrink-0">
         <h2 id="diff-modal-title" class="font-bold text-sm truncate">CSV差分更新の結果</h2>
-        <button data-close="diff-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl leading-none shrink-0" aria-label="閉じる">&times;</button>
+        <button type="button" data-close="diff-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl leading-none shrink-0" aria-label="閉じる">&times;</button>
       </div>
       <div id="diff-modal-body" class="modal-scroll p-4 space-y-3 text-xs overflow-y-auto"></div>
       <div class="px-4 py-3 border-t border-slate-100 shrink-0">
-        <button data-close="diff-modal" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">閉じる</button>
+        <button type="button" data-close="diff-modal" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">閉じる</button>
       </div>
     </div>
   </div>
@@ -399,6 +402,7 @@
     const DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycbzafTKU3JnE0q_2qD17so_XgwxAFtb0lFZd6-yn8sneHH-x6tFIrzogljrKHqKvo5F8jA/exec';
 
     const COLOR_LABELS = {
+      '0': { label: '0:メモのみ', bg: 'bg-slate-100', text: 'text-slate-700', border: 'border-slate-300' },
       '1': { label: '1:優先度高', bg: 'bg-rose-100', text: 'text-rose-800', border: 'border-rose-300' },
       '2': { label: '2:優先度低', bg: 'bg-amber-100', text: 'text-amber-800', border: 'border-amber-300' },
       '3': { label: '3:弟希望', bg: 'bg-orange-100', text: 'text-orange-800', border: 'border-orange-300' },
@@ -406,33 +410,53 @@
       '5': { label: '5:友人希望', bg: 'bg-sky-100', text: 'text-sky-800', border: 'border-sky-300' },
       '6': { label: '6:知人', bg: 'bg-indigo-100', text: 'text-indigo-800', border: 'border-indigo-300' },
       '7': { label: '7:不参加', bg: 'bg-slate-200', text: 'text-slate-600', border: 'border-slate-300' },
-      '8': { label: '8:その他', bg: 'bg-purple-100', text: 'text-purple-800', border: 'border-purple-300' }
+      '8': { label: '8:その他', bg: 'bg-purple-100', text: 'text-purple-800', border: 'border-purple-300' },
+      '9': { label: '9:予備色', bg: 'bg-fuchsia-100', text: 'text-fuchsia-800', border: 'border-fuchsia-300' }
     };
-    const WEEKDAY_INDEX = { '日': 0, '月': 1, '火': 2, '水': 3, '木': 4, '金': 5, '土': 6 };
-    const AREA_BASE_ORDER = ['東', '西', '南'];
-    const AREA_ORDER_MAP = { '東': 1, '西': 2, '南': 3 };
-    const OWNER_PALETTE = ['bg-indigo-100 text-indigo-700', 'bg-emerald-100 text-emerald-700', 'bg-amber-100 text-amber-700', 'bg-rose-100 text-rose-700', 'bg-sky-100 text-sky-700'];
 
-    const state = {
+    const ALL_COLOR_KEYS = Object.keys(COLOR_LABELS);
+    const WEEKDAY_INDEX = { '日': 0, '月': 1, '火': 2, '水': 3, '木': 4, '金': 5, '土': 6 };
+    const AREA_ORDER = { '東': 0, '西': 1, '南': 2 };
+
+    const OWNER_PALETTE = [
+      'bg-indigo-100 text-indigo-800 border-indigo-200',
+      'bg-emerald-100 text-emerald-800 border-emerald-200',
+      'bg-amber-100 text-amber-800 border-amber-200',
+      'bg-rose-100 text-rose-800 border-rose-200',
+      'bg-sky-100 text-sky-800 border-sky-200',
+      'bg-purple-100 text-purple-800 border-purple-200'
+    ];
+
+    // アプリ全体の永続化対象ステート
+    let state = {
       owners: [],
-      search: '',
-      dayFilter: 'ALL',
-      areaFilter: 'ALL',
-      ownerFilter: 'ALL',
-      statusFilter: 'ALL',
-      enabledColors: new Set(Object.keys(COLOR_LABELS)),
       syncUrl: DEFAULT_SYNC_URL,
-      syncAuto: true,
-      lastSyncedAt: 0,
-      autoSyncTimer: null
+      autoSync: true,
+      lastSyncedAt: 0
     };
+
+    // 表示フィルタ状態（クラウド同期には含めないローカルUI状態）
+    let selectedColors = new Set(ALL_COLOR_KEYS);
+    let autoSyncTimer = null;
+    let pushDebounceTimer = null;
+    let toastTimer = null;
+    let currentEditingGroupKey = null;
+    let cachedGroups = [];
+    let resetConfirmTimer = null;
+    let resetConfirmArmed = false;
+    let pendingOwnerDeleteId = null;
+    let pendingOwnerDeleteTimer = null;
+
+    /* =====================================================================
+       ユーティリティ関数
+       ===================================================================== */
 
     function uid() {
-      return Math.random().toString(36).slice(2, 10);
+      return `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
     }
 
-    function escapeHtml(str) {
-      return String(str ?? '')
+    function escapeHtml(value) {
+      return String(value ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -440,130 +464,296 @@
         .replace(/'/g, '&#39;');
     }
 
+    function safeHref(raw) {
+      const s = String(raw ?? '').trim();
+      return /^https?:\/\//i.test(s) ? s : '';
+    }
+
+    /**
+     * URLだけを安全な <a> リンクに変換し、それ以外はHTMLエスケープして返す
+     */
+    function linkifyHtml(raw) {
+      const text = String(raw ?? '');
+      const urlRegex = /https?:\/\/[^\s\u3000<>"']+/gi;
+      let out = '';
+      let lastIdx = 0;
+      let match;
+      while ((match = urlRegex.exec(text)) !== null) {
+        out += escapeHtml(text.slice(lastIdx, match.index));
+        const href = safeHref(match[0]);
+        if (href) {
+          out += `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline break-all">${escapeHtml(match[0])}</a>`;
+        } else {
+          out += escapeHtml(match[0]);
+        }
+        lastIdx = match.index + match[0].length;
+      }
+      out += escapeHtml(text.slice(lastIdx));
+      return out;
+    }
+
+    /**
+     * 全角英数字を半角に変換（文字長1対1を維持）
+     */
     function normalizeDigits(str) {
-      return String(str ?? '').replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0));
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('opacity-0');
-      clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.add('opacity-0'), 2800);
-    }
-
-    function updateSyncDot(status) {
-      const dot = document.getElementById('sync-status-dot');
-      if (!dot) return;
-      dot.className = 'w-2.5 h-2.5 rounded-full shrink-0 ' + (
-        status === 'ok' ? 'bg-emerald-500' :
-        status === 'syncing' ? 'bg-amber-400 animate-pulse' :
-        status === 'error' ? 'bg-rose-500' : 'bg-slate-300'
+      return String(str ?? '').replace(/[０-９Ａ-Ｚａ-ｚ]/g, ch =>
+        String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)
       );
     }
 
-    function updateSyncInfoText(text) {
-      const el = document.getElementById('sync-info-text');
-      if (el) el.textContent = text;
+    function normalizeItemNameKey(name) {
+      return normalizeDigits(String(name ?? ''))
+        .normalize('NFKC')
+        .replace(/[\s\u3000]+/g, '')
+        .toLowerCase();
     }
 
-    function saveState(skipPush = false) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          owners: state.owners,
-          syncUrl: state.syncUrl,
-          syncAuto: state.syncAuto,
-          lastSyncedAt: state.lastSyncedAt
-        }));
-      } catch (e) {
-        console.warn('localStorage save failed', e);
-      }
-      if (!skipPush && state.syncUrl && state.syncAuto && !isSampleDataOnly()) {
-        pushToCloud(true);
-      }
+    function normalizeKeyToken(str) {
+      return normalizeDigits(String(str ?? ''))
+        .normalize('NFKC')
+        .replace(/[\s\u3000]+/g, '')
+        .toLowerCase();
     }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return false;
-        const parsed = JSON.parse(raw);
-        if (parsed.syncUrl) state.syncUrl = parsed.syncUrl;
-        if (typeof parsed.syncAuto === 'boolean') state.syncAuto = parsed.syncAuto;
-        if (parsed.lastSyncedAt) state.lastSyncedAt = parsed.lastSyncedAt;
-        if (Array.isArray(parsed.owners) && parsed.owners.length > 0) {
-          state.owners = parsed.owners;
-          return true;
-        }
-      } catch (e) {
-        console.warn('localStorage load failed', e);
-      }
-      return false;
+    function normalizeMemoText(memo) {
+      return String(memo ?? '')
+        .replace(/\r\n/g, '\n')
+        .replace(/\r/g, '\n')
+        .replace(/\\r\\n|\\n/g, '\n')
+        .trim();
+    }
+
+    function formatYen(amount) {
+      return `¥${Number(amount || 0).toLocaleString('ja-JP')}`;
+    }
+
+    function colorMeta(code) {
+      const key = String(code ?? '8');
+      return COLOR_LABELS[key] || COLOR_LABELS['8'];
+    }
+
+    function colorLabel(code) {
+      return colorMeta(code).label;
+    }
+
+    function hasPurchasedItems(row) {
+      return (row?.items || []).some(it => Number(it.bought || 0) > 0);
     }
 
     function isSampleOwner(owner) {
-      return owner?.fileName === 'sample_me.csv' || owner?.fileName === 'sample_friendA.csv';
+      return Boolean(owner && (owner.isSample || /^sample_/i.test(String(owner.fileName || ''))));
     }
 
-    function isSampleDataOnly() {
-      return state.owners.length > 0 && state.owners.every(isSampleOwner);
+    function hasSampleData() {
+      return (state.owners || []).some(isSampleOwner);
     }
 
-    function loadSampleData() {
-      state.owners = [
-        {
-          id: uid(),
-          name: '自分',
-          fileName: 'sample_me.csv',
-          rows: [
-            { id: uid(), circle: 'サンプルサークルA', author: '作者A', day: '火', area: '東', block: 'A', space: '01a', color: '1', items: [{ name: '新刊セット', price: 2000, qty: 1, bought: 0 }, { name: '既刊1', price: 700, qty: 1, bought: 0 }], rawMemo: '' },
-            { id: uid(), circle: 'サンプルサークルB', author: '作者B', day: '水', area: '西', block: 'あ', space: '12b', color: '2', items: [{ name: '新刊', price: 1000, qty: 2, bought: 0 }], rawMemo: '' },
-            { id: uid(), circle: '不参加サークルC', author: '作者C', day: '木', area: '南', block: 'カ', space: '05a', color: '7', items: [{ name: '委託予定', price: 1500, qty: 1, bought: 0 }], rawMemo: '' }
-          ]
-        },
-        {
-          id: uid(),
-          name: '友人A',
-          fileName: 'sample_friendA.csv',
-          rows: [
-            { id: uid(), circle: 'サンプルサークルA', author: '作者A', day: '火', area: '東', block: 'A', space: '01a', color: '1', items: [{ name: '新刊セット', price: 2000, qty: 1, bought: 0 }], rawMemo: '' },
-            { id: uid(), circle: 'サンプルサークルD', author: '作者D', day: '木', area: '東', block: 'H', space: '30b', color: '3', items: [{ name: 'イラスト集', price: 2400, qty: 1, bought: 0 }], rawMemo: '' }
-          ]
+    function showToast(msg, duration = 2600) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, duration);
+    }
+
+    function setSyncStatus(mode, message) {
+      const dot = document.getElementById('sync-status-dot');
+      if (dot) {
+        dot.classList.remove('bg-slate-300', 'bg-amber-400', 'bg-emerald-500', 'bg-rose-500');
+        if (mode === 'syncing') dot.classList.add('bg-amber-400');
+        else if (mode === 'ok') dot.classList.add('bg-emerald-500');
+        else if (mode === 'error') dot.classList.add('bg-rose-500');
+        else dot.classList.add('bg-slate-300');
+      }
+      const info = document.getElementById('sync-info-text');
+      if (info && message) {
+        info.textContent = message;
+      } else if (info && state.lastSyncedAt > 0) {
+        const dt = new Date(state.lastSyncedAt);
+        info.textContent = `最終同期: ${dt.toLocaleString('ja-JP')}`;
+      }
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+      if (id === 'edit-modal') currentEditingGroupKey = null;
+    }
+
+    /* =====================================================================
+       日程（曜日→何日目）・地区ユーティリティ
+       ===================================================================== */
+
+    function extractWeekdayChar(dayStr) {
+      const s = String(dayStr ?? '').trim();
+      const m = s.match(/[日月火水木金土]/);
+      return m ? m[0] : '';
+    }
+
+    function parseExplicitDayNumber(dayStr) {
+      const s = normalizeDigits(String(dayStr ?? '')).trim();
+      const m = s.match(/^(\d+)\s*日目$/);
+      return m ? Number(m[1]) : 0;
+    }
+
+    /**
+     * 読み込まれている曜日配列から「何日目」の対応表（例: 火=>1, 水=>2, 木=>3）を算出する
+     * ・C109（火・水・木）はデータが一部の曜日だけでも 火=1日目 / 水=2日目 / 木=3日目 として算出
+     * ・その他の曜日構成（土・日、日・月、金・土・日など）は最短の連続日程として算出
+     */
+    function getDayNumberMap(days) {
+      const map = {};
+      const wdSet = new Set();
+      (days || []).forEach(d => {
+        const w = extractWeekdayChar(d);
+        if (w) wdSet.add(w);
+      });
+      if (wdSet.size === 0) return map;
+
+      const wdArr = Array.from(wdSet);
+      const isC109Pattern = wdArr.every(w => w === '火' || w === '水' || w === '木');
+      if (isC109Pattern) {
+        map['火'] = 1;
+        map['水'] = 2;
+        map['木'] = 3;
+        return map;
+      }
+
+      const idxs = Array.from(new Set(wdArr.map(w => WEEKDAY_INDEX[w]))).sort((a, b) => a - b);
+      if (idxs.length === 1) {
+        map[wdArr[0]] = 1;
+        return map;
+      }
+
+      let bestStart = idxs[0];
+      let bestSpan = 7;
+      for (let i = 0; i < idxs.length; i++) {
+        const start = idxs[i];
+        const prev = idxs[(i - 1 + idxs.length) % idxs.length];
+        const span = (prev - start + 7) % 7;
+        if (span < bestSpan) {
+          bestSpan = span;
+          bestStart = start;
         }
-      ];
+      }
+
+      wdArr.forEach(w => {
+        map[w] = ((WEEKDAY_INDEX[w] - bestStart + 7) % 7) + 1;
+      });
+      return map;
     }
 
-    function parseCSVLine(line) {
-      const result = [];
+    function getAllDayStrings() {
+      const set = new Set();
+      state.owners.forEach(o => {
+        (o.rows || []).forEach(r => {
+          if (r.day) set.add(String(r.day).trim());
+        });
+      });
+      return Array.from(set);
+    }
+
+    function getDayNumber(dayStr, dayMap) {
+      const explicit = parseExplicitDayNumber(dayStr);
+      if (explicit > 0) return explicit;
+      const w = extractWeekdayChar(dayStr);
+      if (w && dayMap && dayMap[w]) return dayMap[w];
+      return 99;
+    }
+
+    function formatDayLabel(dayStr, dayMap) {
+      const explicit = parseExplicitDayNumber(dayStr);
+      if (explicit > 0) return `${explicit}日目`;
+      const w = extractWeekdayChar(dayStr);
+      if (w && dayMap && dayMap[w]) return `${dayMap[w]}日目`;
+      return String(dayStr ?? '').trim() || '日程未定';
+    }
+
+    function getAreaCategory(areaStr) {
+      const s = normalizeDigits(String(areaStr ?? '')).trim();
+      if (s.includes('東')) return '東';
+      if (s.includes('西')) return '西';
+      if (s.includes('南')) return '南';
+      return s || '他';
+    }
+
+    function compareSpaces(a, b) {
+      const na = normalizeDigits(String(a ?? '')).trim();
+      const nb = normalizeDigits(String(b ?? '')).trim();
+      const ma = na.match(/^(\d+)(.*)$/);
+      const mb = nb.match(/^(\d+)(.*)$/);
+      if (ma && mb) {
+        const diff = Number(ma[1]) - Number(mb[1]);
+        if (diff !== 0) return diff;
+        return ma[2].localeCompare(mb[2], 'ja');
+      }
+      return na.localeCompare(nb, 'ja');
+    }
+
+    /* =====================================================================
+       CSVパーサ＆メモ解析（複数行クォートCSV＋ジャンル：値段1,値段2）
+       ===================================================================== */
+
+    /**
+     * RFC 4180準拠のCSVパーサ（ダブルクォート内の改行・カンマ・エスケープ引用符に対応）
+     */
+    function parseCSVRows(text) {
+      const src = String(text ?? '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+      const rows = [];
+      let row = [];
       let cur = '';
       let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
+
+      for (let i = 0; i < src.length; i++) {
+        const ch = src[i];
         if (inQuotes) {
-          if (ch === '"' && line[i + 1] === '"') {
-            cur += '"';
-            i++;
-          } else if (ch === '"') {
-            inQuotes = false;
+          if (ch === '"') {
+            if (src[i + 1] === '"') {
+              cur += '"';
+              i++;
+            } else {
+              inQuotes = false;
+            }
           } else {
             cur += ch;
           }
         } else {
-          if (ch === '"') {
+          if (ch === '"' && cur === '') {
             inQuotes = true;
           } else if (ch === ',') {
-            result.push(cur);
+            row.push(cur);
+            cur = '';
+          } else if (ch === '\n') {
+            row.push(cur);
+            rows.push(row);
+            row = [];
             cur = '';
           } else {
             cur += ch;
           }
         }
       }
-      result.push(cur);
-      return result;
+      if (cur !== '' || row.length > 0) {
+        row.push(cur);
+        rows.push(row);
+      }
+      return rows;
     }
 
-    function parseMemoToItems(memo) {
+    /**
+     * 旧バージョンのメモ解析（既存データの自動再解析・3ウェイマージ判定用）
+     */
+    function parseMemoToItemsLegacy(memo) {
       const text = String(memo || '').trim();
       if (!text) return [];
       const items = [];
@@ -581,22 +771,289 @@
       return items;
     }
 
+    /**
+     * 括弧外かつURL・時刻ではない最初のコロン（: / ：）の位置を返す
+     */
+    function findFirstGenreColon(seg) {
+      let depth = 0;
+      for (let i = 0; i < seg.length; i++) {
+        const ch = seg[i];
+        if (ch === '(' || ch === '（' || ch === '[' || ch === '［' || ch === '【') {
+          depth++;
+        } else if (ch === ')' || ch === '）' || ch === ']' || ch === '］' || ch === '】') {
+          depth = Math.max(0, depth - 1);
+        } else if (depth === 0 && (ch === ':' || ch === '：')) {
+          const prefix = seg.slice(0, i + 1);
+          if (/https?:$/i.test(prefix) && seg.slice(i + 1, i + 3) === '//') {
+            continue;
+          }
+          // 時刻表記（例: 12:00）を誤ってジャンル区切りにしない
+          if (ch === ':' && i > 0 && /\d/.test(seg[i - 1]) && /^\d{2}(?!\d)/.test(seg.slice(i + 1))) {
+            continue;
+          }
+          return i;
+        }
+      }
+      return -1;
+    }
+
+    /**
+     * 1行内の補助区切り（; ； | ｜ や、ジャンル名内部ではない / ／）を分割する
+     */
+    function splitMemoLineSegments(line) {
+      const segs = [];
+      let cur = '';
+      let depth = 0;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '(' || ch === '（' || ch === '[' || ch === '［' || ch === '【') {
+          depth++;
+          cur += ch;
+        } else if (ch === ')' || ch === '）' || ch === ']' || ch === '］' || ch === '】') {
+          depth = Math.max(0, depth - 1);
+          cur += ch;
+        } else if (depth === 0 && (ch === ';' || ch === '；' || ch === '|' || ch === '｜')) {
+          segs.push(cur);
+          cur = '';
+        } else if (depth === 0 && (ch === '/' || ch === '／')) {
+          const prevChar = i > 0 ? line[i - 1] : '';
+          const nextChar = i + 1 < line.length ? line[i + 1] : '';
+          const hasSpaceAround = /[\s\u3000]/.test(prevChar) || /[\s\u3000]/.test(nextChar);
+          const leftHasColon = findFirstGenreColon(cur) >= 0;
+          const leftEndsWithPrice = /[¥￥円]\s*$/.test(cur);
+          if (hasSpaceAround || leftHasColon || leftEndsWithPrice) {
+            segs.push(cur);
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        } else {
+          cur += ch;
+        }
+      }
+      segs.push(cur);
+      return segs.map(s => s.trim()).filter(Boolean);
+    }
+
+    /**
+     * カンマ区切り（, ， 、）で枠を分割する
+     * 括弧内のカンマと、1,000 / 2,500 / 10,000 のような桁区切り半角カンマは保護する
+     * （例: 500,1000 / 500,700 / 100,200,300 は別々の値段として分割）
+     */
+    function splitMemoCommas(text) {
+      const tokens = [];
+      let cur = '';
+      let depth = 0;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (ch === '(' || ch === '（' || ch === '[' || ch === '［' || ch === '【') {
+          depth++;
+          cur += ch;
+        } else if (ch === ')' || ch === '）' || ch === ']' || ch === '］' || ch === '】') {
+          depth = Math.max(0, depth - 1);
+          cur += ch;
+        } else if (depth === 0 && (ch === ',' || ch === '，' || ch === '、')) {
+          const normCur = normalizeDigits(cur);
+          const normAfter = normalizeDigits(text.slice(i + 1));
+          const beforeMatch = normCur.match(/(\d+)$/);
+          const afterMatch = normAfter.match(/^(\d+)/);
+          const isThousandsComma =
+            ch === ',' &&
+            beforeMatch &&
+            afterMatch &&
+            afterMatch[1].length === 3 &&
+            beforeMatch[1].length >= 1 &&
+            beforeMatch[1].length <= 2 &&
+            beforeMatch[1][0] !== '0' &&
+            !/(?:^|[^\d])\d+,\d+$/.test(normCur);
+          if (isThousandsComma) {
+            cur += ch;
+          } else {
+            tokens.push(cur);
+            cur = '';
+          }
+        } else {
+          cur += ch;
+        }
+      }
+      tokens.push(cur);
+      return tokens.map(t => t.trim()).filter(Boolean);
+    }
+
+    /**
+     * コロン後／カンマ後の値段トークンを解析する（例: 500, 1,000, ¥500, 500円, 500×2, 500(限定), 無料）
+     */
+    function parseMemoPriceToken(rawStr) {
+      const original = String(rawStr ?? '').trim();
+      const s = normalizeDigits(original);
+      if (!s) return null;
+      if (/^(?:無料|無配)$/.test(s)) {
+        return { price: 0, qty: 1, note: original };
+      }
+      const m = s.match(/^[¥￥]?\s*(\d{1,3}(?:,\d{3})*|\d{1,6})\s*円?(?:\s*[×xX✕✖*]\s*(\d{1,3}))?(?:\s*[（(]([^）)]+)[）)])?$/);
+      if (!m) return null;
+      const price = Number(m[1].replace(/,/g, ''));
+      const qty = Math.max(1, Number(m[2] || 1));
+      let note = '';
+      if (m[3]) {
+        const origNote = original.match(/[（(]([^）)]+)[）)]\s*$/);
+        note = (origNote ? origNote[1] : m[3]).trim();
+      }
+      return { price, qty, note };
+    }
+
+    /**
+     * メモ欄を品目配列へ変換する
+     * ・改行で複数品目を分割（Ver1の "\n" エスケープにも配慮）
+     * ・「（買うジャンル）：（１の値段）,（２の値段）」形式に対応し、カンマごとに別枠へ分割しつつ
+     *   直前コロン前のジャンル名を各値段の品目名として引き継ぐ
+     */
+    function parseMemoToItems(memo) {
+      const text = normalizeMemoText(memo);
+      if (!text) return [];
+
+      const items = [];
+      const lines = text.split('\n');
+
+      for (const rawLine of lines) {
+        const trimmedLine = rawLine.trim();
+        if (!trimmedLine) continue;
+
+        // URL内のコロン・スラッシュ・カンマを保護
+        const urls = [];
+        const maskedLine = trimmedLine.replace(/https?:\/\/[^\s\u3000,，、;；|｜]+/gi, (u) => {
+          urls.push(u);
+          return `__URL_${urls.length - 1}__`;
+        });
+        const restore = (str) => String(str).replace(/__URL_(\d+)__/g, (_, idx) => urls[Number(idx)] || '');
+
+        let currentGenre = '';
+        const segments = splitMemoLineSegments(maskedLine);
+
+        for (const seg of segments) {
+          const tokens = splitMemoCommas(seg);
+          for (const rawTok of tokens) {
+            const tok = rawTok.trim();
+            if (!tok) continue;
+
+            const colonIdx = findFirstGenreColon(tok);
+            if (colonIdx > 0) {
+              const genre = restore(tok.slice(0, colonIdx)).trim();
+              const rest = tok.slice(colonIdx + 1).trim();
+              if (genre) currentGenre = genre;
+              if (!rest) {
+                if (currentGenre) {
+                  items.push({ name: currentGenre, price: 0, qty: 1, bought: 0 });
+                }
+                continue;
+              }
+              const parsed = parseMemoPriceToken(rest);
+              if (parsed) {
+                const name = parsed.note ? `${currentGenre}（${parsed.note}）` : currentGenre;
+                items.push({ name, price: parsed.price, qty: parsed.qty, bought: 0 });
+              } else {
+                items.push({ name: `${currentGenre}：${restore(rest)}`, price: 0, qty: 1, bought: 0 });
+              }
+              continue;
+            }
+
+            // コロンなしのカンマ続きは、直前のコロン前のジャンル名を引き継ぐ
+            if (currentGenre) {
+              const parsed = parseMemoPriceToken(tok);
+              if (parsed) {
+                const name = parsed.note ? `${currentGenre}（${parsed.note}）` : currentGenre;
+                items.push({ name, price: parsed.price, qty: parsed.qty, bought: 0 });
+                continue;
+              }
+              if (/^(?:未定|\?|？|TBD|tbd)$/.test(tok)) {
+                items.push({ name: `${currentGenre}（${tok}）`, price: 0, qty: 1, bought: 0 });
+                continue;
+              }
+            }
+
+            // コロンがない行のフォールバック（例: "新刊 1000円", "新刊1000"）
+            const restoredTok = restore(tok);
+            const normTok = normalizeDigits(restoredTok);
+            const hasYen = /[¥￥円]/.test(normTok);
+            if (!/^https?:\/\//i.test(restoredTok) && (hasYen || !/^[A-Za-z]+\d+$/.test(normTok))) {
+              const m = normTok.match(/^(.+?)\s*[¥￥]?\s*(\d{1,3}(?:,\d{3})*|\d{2,6})\s*円?(?:\s*[×xX✕✖*]\s*(\d{1,3}))?$/);
+              if (m && m[1].trim()) {
+                const cleanPrice = Number(m[2].replace(/,/g, ''));
+                if (cleanPrice >= 100 || hasYen) {
+                  items.push({
+                    name: restoredTok.slice(0, m[1].length).trim(),
+                    price: cleanPrice,
+                    qty: Math.max(1, Number(m[3] || 1)),
+                    bought: 0
+                  });
+                  continue;
+                }
+              }
+            }
+            items.push({ name: restoredTok, price: 0, qty: 1, bought: 0 });
+          }
+        }
+      }
+      return items;
+    }
+
+    function itemsMatchList(a, b) {
+      const aa = Array.isArray(a) ? a : [];
+      const bb = Array.isArray(b) ? b : [];
+      if (aa.length !== bb.length) return false;
+      return aa.every((it, idx) =>
+        String(it.name ?? '') === String(bb[idx].name ?? '') &&
+        Number(it.price || 0) === Number(bb[idx].price || 0) &&
+        Math.max(1, Number(it.qty || 1)) === Math.max(1, Number(bb[idx].qty || 1))
+      );
+    }
+
+    function reparseRowItemsPreservingBought(row) {
+      const fresh = parseMemoToItems(row.rawMemo);
+      const oldItems = Array.isArray(row.items) ? row.items : [];
+      const used = new Array(oldItems.length).fill(false);
+
+      fresh.forEach(it => {
+        const k = normalizeItemNameKey(it.name);
+        const p = Number(it.price || 0);
+        const oi = oldItems.findIndex((o, idx) => !used[idx] && normalizeItemNameKey(o.name) === k && Number(o.price || 0) === p);
+        if (oi >= 0) {
+          used[oi] = true;
+          it.bought = Math.min(it.qty, Math.max(0, Number(oldItems[oi].bought || 0)));
+        }
+      });
+      return fresh;
+    }
+
+    /**
+     * コミケWebカタログ形式のCSVテキストをサークル行配列へ変換する
+     */
     function parseComiketCSV(text) {
-      const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter(l => l.trim());
+      const csvRows = parseCSVRows(text);
       const rows = [];
-      for (const line of lines) {
-        const cols = parseCSVLine(line);
-        if (cols[0] !== 'Circle') continue;
-        const color = String(cols[2] || '8').trim();
-        const day = String(cols[5] || '').trim();
-        const area = String(cols[6] || '').trim();
-        const block = String(cols[7] || '').trim();
-        const space = String(cols[8] || '').trim();
-        const circle = String(cols[10] || '').trim();
-        const author = String(cols[12] || '').trim();
-        const rawMemo = String(cols[17] || '').trim();
+      for (const cols of csvRows) {
+        if (String(cols[0] ?? '').trim() !== 'Circle') continue;
+        const rawColor = normalizeDigits(String(cols[2] ?? '').trim());
+        const color = (rawColor !== '' && Object.prototype.hasOwnProperty.call(COLOR_LABELS, rawColor)) ? rawColor : '8';
+        const day = String(cols[5] ?? '').trim();
+        const area = String(cols[6] ?? '').trim();
+        const block = String(cols[7] ?? '').trim();
+        let space = String(cols[8] ?? '').trim();
+        const spaceSub = String(cols[21] ?? '').trim();
+        if (space && /^\d+$/.test(normalizeDigits(space))) {
+          if (spaceSub === '0') space += 'a';
+          else if (spaceSub === '1') space += 'b';
+        }
+        const circle = String(cols[10] ?? '').trim();
+        const circleKana = String(cols[11] ?? '').trim();
+        const author = String(cols[12] ?? '').trim();
+        const bookTitle = String(cols[13] ?? '').trim();
+        const url = String(cols[14] ?? '').trim();
+        const description = String(cols[16] ?? '').trim();
+        const rawMemo = String(cols[17] ?? '').trim();
         if (!circle) continue;
-        rows.push({
+
+        const rowObj = {
           id: uid(),
           circle,
           author,
@@ -604,376 +1061,213 @@
           area,
           block,
           space,
-          color: COLOR_LABELS[color] ? color : '8',
+          color,
           items: parseMemoToItems(rawMemo),
           rawMemo
-        });
+        };
+        if (circleKana) rowObj.circleKana = circleKana;
+        if (bookTitle) rowObj.bookTitle = bookTitle;
+        if (url) rowObj.url = url;
+        if (description) rowObj.description = description;
+        rows.push(rowObj);
       }
       return rows;
     }
 
-    /**
-     * 読み込まれている曜日配列から「何日目」の対応表（例: 火=>1, 水=>2, 木=>3）を算出する
-     */
-    function buildDayNumberMapFromRows(rows) {
-      const presentIndices = new Set();
-      (rows || []).forEach(r => {
-        const clean = String(r.day ?? '').trim().replace(/曜(日)?$/, '');
-        if (Object.prototype.hasOwnProperty.call(WEEKDAY_INDEX, clean)) {
-          presentIndices.add(WEEKDAY_INDEX[clean]);
-        }
-      });
+    /* =====================================================================
+       3ウェイ差分マージ（購入数・手動編集を保護して変更点のみ反映）
+       ===================================================================== */
 
-      const map = new Map();
-      if (presentIndices.size === 0) return map;
-
-      const indices = Array.from(presentIndices);
-      // 火・水・木（C109想定）のみで構成される場合は、一部曜日が欠けていても 火=1 / 水=2 / 木=3 として扱う
-      const isTueWedThu = indices.every(i => i === 2 || i === 3 || i === 4);
-      if (isTueWedThu) {
-        map.set('火', 1);
-        map.set('水', 2);
-        map.set('木', 3);
-        return map;
-      }
-
-      // その他の曜日構成（例: 土・日, 金・土・日, 日・月）は最短の連続日程の先頭を1日目とする
-      let bestStart = indices[0];
-      let bestSpan = 7;
-      for (let start = 0; start < 7; start++) {
-        let maxOffset = 0;
-        for (const idx of indices) {
-          const offset = (idx - start + 7) % 7;
-          if (offset > maxOffset) maxOffset = offset;
-        }
-        if (maxOffset < bestSpan) {
-          bestSpan = maxOffset;
-          bestStart = start;
-        }
-      }
-
-      Object.entries(WEEKDAY_INDEX).forEach(([label, idx]) => {
-        if (presentIndices.has(idx)) {
-          map.set(label, ((idx - bestStart + 7) % 7) + 1);
-        }
-      });
-      return map;
-    }
-
-    /**
-     * 読み込まれている全所有者の曜日から「何日目」の対応表を算出する
-     */
-    function getDayNumberMap() {
-      return buildDayNumberMapFromRows(state.owners.flatMap(o => o.rows || []));
-    }
-
-    /**
-     * 曜日文字列または「N日目」表記から日程番号（1始まり）を返す
-     */
-    function getDayNumber(day, dayMap = null) {
-      const raw = normalizeDigits(String(day ?? '')).trim();
-      if (!raw) return null;
-      const numMatch = raw.match(/^(\d+)\s*日目$/);
-      if (numMatch) return Number(numMatch[1]);
-      const clean = raw.replace(/曜(日)?$/, '');
-      const map = dayMap || getDayNumberMap();
-      if (map.has(clean)) return map.get(clean);
-      return null;
-    }
-
-    /**
-     * 曜日を「1日目 / 2日目 / 3日目」形式のラベルに変換する
-     */
-    function formatDayLabel(day, dayMap = null) {
-      const dn = getDayNumber(day, dayMap);
-      if (dn !== null) return `${dn}日目`;
-      return String(day ?? '').trim() || '未設定';
-    }
-
-    function normalizeMemoText(memo) {
-      return String(memo ?? '')
-        .replace(/\r\n/g, '\n')
-        .replace(/\r/g, '\n')
-        .trim();
-    }
-
-    function getRowDiffLocationKey(row) {
-      const cleanDay = normalizeDigits(String(row.day ?? '')).trim().replace(/曜(日)?$/, '');
-      const normArea = normalizeDigits(String(row.area ?? '')).trim();
-      const normBlock = normalizeDigits(String(row.block ?? '')).trim();
-      const normSpace = normalizeDigits(String(row.space ?? '')).trim().toLowerCase();
-      const normCircle = normalizeItemNameKey(row.circle);
-      return `${cleanDay}::${normArea}::${normBlock}::${normSpace}::${normCircle}`;
-    }
-
-    function getRowIdentityKey(row) {
-      return `${normalizeItemNameKey(row.circle)}::${normalizeItemNameKey(row.author)}`;
-    }
-
-    function hasPurchasedItems(row) {
-      return (row.items || []).some(it => Number(it.bought || 0) > 0);
-    }
-
-    /**
-     * 品目リストの3ウェイマージ（旧CSVメモ・現在のアプリデータ・新CSVメモ）
-     * 購入数やアプリ上での手動編集・手動追加を保持しつつ、CSV側の変更点のみを反映する
-     */
     function mergeItemsThreeWay(oldItems, oldRawMemo, newItems) {
       const safeOldItems = Array.isArray(oldItems) ? oldItems : [];
-      const oldMemoItems = parseMemoToItems(oldRawMemo);
+      const legacyMemoItems = parseMemoToItemsLegacy(oldRawMemo);
+      const newMemoItemsFromOld = parseMemoToItems(oldRawMemo);
+      const isLegacySnapshot =
+        !itemsMatchList(legacyMemoItems, newMemoItemsFromOld) &&
+        itemsMatchList(safeOldItems, legacyMemoItems);
+      const oldMemoItems = isLegacySnapshot ? legacyMemoItems : newMemoItemsFromOld;
       const oldMemoUsed = new Array(oldMemoItems.length).fill(false);
 
       // 各既存品目に対応する「旧CSVメモ由来」のベース品目を特定
-      const baseForOld = safeOldItems.map(it => {
-        const keyName = normalizeItemNameKey(it.name);
-        const price = Number(it.price || 0);
-        let found = -1;
-        for (let i = 0; i < oldMemoItems.length; i++) {
-          if (oldMemoUsed[i]) continue;
-          if (normalizeItemNameKey(oldMemoItems[i].name) === keyName && Number(oldMemoItems[i].price || 0) === price) {
-            found = i;
-            break;
+      const oldMeta = safeOldItems.map(it => {
+        const k = normalizeItemNameKey(it.name);
+        const p = Number(it.price || 0);
+        const q = Math.max(1, Number(it.qty || 1));
+        const b = Math.max(0, Number(it.bought || 0));
+
+        // 完全一致（名前・価格・個数）
+        let baseIdx = oldMemoItems.findIndex((m, idx) =>
+          !oldMemoUsed[idx] &&
+          normalizeItemNameKey(m.name) === k &&
+          Number(m.price || 0) === p &&
+          Math.max(1, Number(m.qty || 1)) === q
+        );
+        let manuallyEdited = false;
+
+        if (baseIdx >= 0) {
+          oldMemoUsed[baseIdx] = true;
+        } else {
+          // 名前と価格のみ一致（ユーザーが個数を手動変更していた可能性）
+          baseIdx = oldMemoItems.findIndex((m, idx) =>
+            !oldMemoUsed[idx] &&
+            normalizeItemNameKey(m.name) === k &&
+            Number(m.price || 0) === p
+          );
+          if (baseIdx >= 0) {
+            oldMemoUsed[baseIdx] = true;
+            manuallyEdited = true;
           }
         }
-        if (found < 0) {
-          for (let i = 0; i < oldMemoItems.length; i++) {
-            if (oldMemoUsed[i]) continue;
-            if (normalizeItemNameKey(oldMemoItems[i].name) === keyName) {
-              found = i;
-              break;
-            }
-          }
-        }
-        if (found >= 0) {
-          oldMemoUsed[found] = true;
-          return oldMemoItems[found];
-        }
-        return null;
+
+        return {
+          item: { name: it.name, price: p, qty: q, bought: Math.min(q, b) },
+          fromMemo: baseIdx >= 0,
+          manuallyEdited,
+          consumed: false
+        };
       });
 
-      const oldMatched = new Array(safeOldItems.length).fill(false);
-      const newMatchIdx = new Array(newItems.length).fill(-1);
-
-      // Pass 1: 正規化品目名＋価格が完全一致する既存品目を優先マッチ
-      for (let ni = 0; ni < newItems.length; ni++) {
-        const nName = normalizeItemNameKey(newItems[ni].name);
-        const nPrice = Number(newItems[ni].price || 0);
-        for (let oi = 0; oi < safeOldItems.length; oi++) {
-          if (oldMatched[oi]) continue;
-          if (normalizeItemNameKey(safeOldItems[oi].name) === nName && Number(safeOldItems[oi].price || 0) === nPrice) {
-            oldMatched[oi] = true;
-            newMatchIdx[ni] = oi;
-            break;
-          }
-        }
-      }
-
-      // Pass 2: 価格が変更／未設定のケース向けに正規化品目名一致でマッチ
-      for (let ni = 0; ni < newItems.length; ni++) {
-        if (newMatchIdx[ni] >= 0) continue;
-        const nName = normalizeItemNameKey(newItems[ni].name);
-        for (let oi = 0; oi < safeOldItems.length; oi++) {
-          if (oldMatched[oi]) continue;
-          if (normalizeItemNameKey(safeOldItems[oi].name) === nName) {
-            oldMatched[oi] = true;
-            newMatchIdx[ni] = oi;
-            break;
-          }
-        }
-      }
-
       const merged = [];
-      let changed = false;
       let addedCount = 0;
       let updatedCount = 0;
       let removedCount = 0;
       let protectedCount = 0;
 
-      for (let ni = 0; ni < newItems.length; ni++) {
-        const nItem = newItems[ni];
-        const nPrice = Number(nItem.price || 0);
-        const nQty = Math.max(1, Number(nItem.qty || 1));
-        const oi = newMatchIdx[ni];
+      // 新CSVの品目を順番に取り込みつつ既存品目を照合
+      for (const nIt of (newItems || [])) {
+        const nk = normalizeItemNameKey(nIt.name);
+        const np = Number(nIt.price || 0);
+        const nq = Math.max(1, Number(nIt.qty || 1));
 
-        if (oi < 0) {
-          merged.push({ name: nItem.name, price: nPrice, qty: nQty, bought: 0 });
+        // 1) 名前＋価格が一致する既存品目
+        let matchIdx = oldMeta.findIndex(m =>
+          !m.consumed &&
+          normalizeItemNameKey(m.item.name) === nk &&
+          m.item.price === np
+        );
+
+        // 2) 名前が一致し価格が変わった旧メモ由来品目
+        if (matchIdx < 0) {
+          matchIdx = oldMeta.findIndex(m =>
+            !m.consumed &&
+            m.fromMemo &&
+            !m.manuallyEdited &&
+            m.item.bought === 0 &&
+            normalizeItemNameKey(m.item.name) === nk
+          );
+        }
+
+        if (matchIdx >= 0) {
+          const entry = oldMeta[matchIdx];
+          entry.consumed = true;
+          const prev = entry.item;
+
+          if (prev.bought > 0 || entry.manuallyEdited || !entry.fromMemo) {
+            // 購入済・手動編集・手動追加は保護
+            const nextQty = Math.max(prev.qty, nq);
+            merged.push({
+              name: prev.name,
+              price: prev.price,
+              qty: entry.manuallyEdited ? prev.qty : nextQty,
+              bought: Math.min(entry.manuallyEdited ? prev.qty : nextQty, prev.bought)
+            });
+            protectedCount++;
+            if (!entry.manuallyEdited && nextQty !== prev.qty) {
+              updatedCount++;
+            }
+          } else {
+            const changedItem = (prev.price !== np || prev.qty !== nq || prev.name !== nIt.name);
+            merged.push({ name: nIt.name, price: np, qty: nq, bought: 0 });
+            if (changedItem) updatedCount++;
+          }
+        } else {
+          merged.push({ name: nIt.name, price: np, qty: nq, bought: 0 });
           addedCount++;
-          changed = true;
-          continue;
         }
-
-        const oItem = safeOldItems[oi];
-        const base = baseForOld[oi];
-        const oPrice = Number(oItem.price || 0);
-        const oQty = Math.max(1, Number(oItem.qty || 1));
-        const oBought = Math.max(0, Number(oItem.bought || 0));
-
-        // 名前：旧CSVから変更されていないならアプリ側の表記を維持
-        const finalName = (base && nItem.name === base.name && oItem.name !== base.name)
-          ? oItem.name
-          : nItem.name;
-
-        // 価格：新CSVが未指定、または旧CSVから変わっておらずアプリ側で手動編集されている場合は既存価格を維持
-        let finalPrice = nPrice;
-        let itemProtected = oBought > 0;
-        if (nPrice === 0 && oPrice > 0) {
-          finalPrice = oPrice;
-          itemProtected = true;
-        } else if (base && nPrice === Number(base.price || 0) && oPrice !== Number(base.price || 0)) {
-          finalPrice = oPrice;
-          itemProtected = true;
-        }
-
-        // 個数：旧CSVから変わっておらずアプリ側で手動編集されている場合は既存個数を維持。購入済数を下回らないように保護
-        let finalQty = nQty;
-        if (base && nQty === Math.max(1, Number(base.qty || 1)) && oQty !== Math.max(1, Number(base.qty || 1))) {
-          finalQty = oQty;
-          itemProtected = true;
-        }
-        if (finalQty < oBought) {
-          finalQty = oBought;
-          itemProtected = true;
-        }
-
-        if (itemProtected) protectedCount++;
-
-        const itemChanged = finalName !== oItem.name || finalPrice !== oPrice || finalQty !== oQty;
-        if (itemChanged) {
-          updatedCount++;
-          changed = true;
-        }
-
-        merged.push({
-          ...oItem,
-          name: finalName,
-          price: finalPrice,
-          qty: finalQty,
-          bought: oBought
-        });
       }
 
-      // 新CSVに存在しない既存品目：購入済または手動追加・手動編集された品目は保護し、未購入・未編集の旧メモ由来のみ削除
-      for (let oi = 0; oi < safeOldItems.length; oi++) {
-        if (oldMatched[oi]) continue;
-        const oItem = safeOldItems[oi];
-        const base = baseForOld[oi];
-        const oBought = Math.max(0, Number(oItem.bought || 0));
-        const isManualOrEdited = !base ||
-          oItem.name !== base.name ||
-          Number(oItem.price || 0) !== Number(base.price || 0) ||
-          Math.max(1, Number(oItem.qty || 1)) !== Math.max(1, Number(base.qty || 1));
-
-        if (oBought > 0 || isManualOrEdited) {
-          merged.push({ ...oItem });
+      // 新CSVに存在しなかった既存品目の扱い
+      for (const entry of oldMeta) {
+        if (entry.consumed) continue;
+        if (entry.item.bought > 0 || !entry.fromMemo || entry.manuallyEdited) {
+          merged.push(entry.item);
           protectedCount++;
         } else {
           removedCount++;
-          changed = true;
         }
       }
 
-      return { items: merged, changed, addedCount, updatedCount, removedCount, protectedCount };
+      return {
+        items: merged,
+        changed: (addedCount + updatedCount + removedCount) > 0,
+        addedCount,
+        updatedCount,
+        removedCount,
+        protectedCount
+      };
     }
 
-    /**
-     * 同一所有者の既存サークル行と新CSV行を差分マージする
-     */
     function mergeOwnerRows(oldRows, newRows, options = {}) {
       const removeMissing = Boolean(options.removeMissing);
-      const safeOld = Array.isArray(oldRows) ? oldRows : [];
-      const safeNew = Array.isArray(newRows) ? newRows : [];
-      const dayMap = buildDayNumberMapFromRows([...safeOld, ...safeNew]);
-      const locLabel = (r) => `${formatDayLabel(r.day, dayMap)} ${r.area || ''}${r.block || ''}${r.space || ''}`.trim();
-      const colorLabel = (c) => COLOR_LABELS[c]?.label || c;
+      const dayMap = getDayNumberMap([
+        ...oldRows.map(r => r.day),
+        ...newRows.map(r => r.day)
+      ]);
+      const locText = (r) => `${formatDayLabel(r.day, dayMap)} ${getAreaCategory(r.area)}${r.block}${r.space}`;
+      const locKey = (r) => `${getDayNumber(r.day, dayMap)}|${getAreaCategory(r.area)}|${normalizeKeyToken(r.block)}|${normalizeKeyToken(r.space)}|${normalizeKeyToken(r.circle)}`;
+      const authorKey = (r) => `${normalizeKeyToken(r.circle)}|${normalizeKeyToken(r.author)}`;
+      const nameKey = (r) => normalizeKeyToken(r.circle);
 
-      const oldMatched = new Array(safeOld.length).fill(false);
-      const newMatchIdx = new Array(safeNew.length).fill(-1);
-
-      // Pass 1: 日程・地区・ブロック・スペース・サークル名が一致
-      for (let ni = 0; ni < safeNew.length; ni++) {
-        const key = getRowDiffLocationKey(safeNew[ni]);
-        for (let oi = 0; oi < safeOld.length; oi++) {
-          if (oldMatched[oi]) continue;
-          if (getRowDiffLocationKey(safeOld[oi]) === key) {
-            oldMatched[oi] = true;
-            newMatchIdx[ni] = oi;
-            break;
-          }
-        }
-      }
-
-      // Pass 2: 配置変更等に備え、サークル名＋作家名が一致する未マッチ行を紐付け
-      for (let ni = 0; ni < safeNew.length; ni++) {
-        if (newMatchIdx[ni] >= 0) continue;
-        const idKey = getRowIdentityKey(safeNew[ni]);
-        for (let oi = 0; oi < safeOld.length; oi++) {
-          if (oldMatched[oi]) continue;
-          if (getRowIdentityKey(safeOld[oi]) === idKey) {
-            oldMatched[oi] = true;
-            newMatchIdx[ni] = oi;
-            break;
-          }
-        }
-      }
-
-      // Pass 3: 作家名も修正されたケース向けに、未マッチ内で一意なサークル名のみ紐付け
-      const oldCircleCounts = new Map();
-      const newCircleCounts = new Map();
-      safeOld.forEach((r, oi) => {
-        if (oldMatched[oi]) return;
-        const k = normalizeItemNameKey(r.circle);
-        oldCircleCounts.set(k, (oldCircleCounts.get(k) || 0) + 1);
-      });
-      safeNew.forEach((r, ni) => {
-        if (newMatchIdx[ni] >= 0) return;
-        const k = normalizeItemNameKey(r.circle);
-        newCircleCounts.set(k, (newCircleCounts.get(k) || 0) + 1);
-      });
-      for (let ni = 0; ni < safeNew.length; ni++) {
-        if (newMatchIdx[ni] >= 0) continue;
-        const k = normalizeItemNameKey(safeNew[ni].circle);
-        if (oldCircleCounts.get(k) === 1 && newCircleCounts.get(k) === 1) {
-          const oi = safeOld.findIndex((r, idx) => !oldMatched[idx] && normalizeItemNameKey(r.circle) === k);
-          if (oi >= 0) {
-            oldMatched[oi] = true;
-            newMatchIdx[ni] = oi;
-          }
-        }
-      }
-
-      const mergedRows = [];
+      const usedOld = new Array(oldRows.length).fill(false);
+      const resultRows = [];
       const diff = {
         added: [],
         updated: [],
-        unchangedCount: 0,
-        removed: [],
         kept: [],
+        removed: [],
+        unchangedCount: 0,
         protectedCount: 0
       };
 
-      const oldResultByIdx = new Array(safeOld.length).fill(null);
+      // 同名サークルが複数ないか確認（安全なフォールバック照合用）
+      const oldNameCounts = {};
+      oldRows.forEach(r => {
+        const k = nameKey(r);
+        oldNameCounts[k] = (oldNameCounts[k] || 0) + 1;
+      });
+      const newNameCounts = {};
+      newRows.forEach(r => {
+        const k = nameKey(r);
+        newNameCounts[k] = (newNameCounts[k] || 0) + 1;
+      });
 
-      // 既存行の順序を維持しつつ変更点だけ反映
-      for (let ni = 0; ni < safeNew.length; ni++) {
-        const nRow = safeNew[ni];
-        const oi = newMatchIdx[ni];
-        if (oi < 0) continue;
+      for (const nRow of newRows) {
+        const lk = locKey(nRow);
+        const ak = authorKey(nRow);
+        const nk = nameKey(nRow);
 
-        const oRow = safeOld[oi];
+        let matchIdx = oldRows.findIndex((o, i) => !usedOld[i] && locKey(o) === lk);
+        if (matchIdx < 0 && nRow.author) {
+          matchIdx = oldRows.findIndex((o, i) => !usedOld[i] && authorKey(o) === ak);
+        }
+        if (matchIdx < 0 && oldNameCounts[nk] === 1 && newNameCounts[nk] === 1) {
+          matchIdx = oldRows.findIndex((o, i) => !usedOld[i] && nameKey(o) === nk);
+        }
+
+        if (matchIdx < 0) {
+          resultRows.push({ ...nRow, id: nRow.id || uid() });
+          diff.added.push({ circle: nRow.circle, loc: locText(nRow) });
+          continue;
+        }
+
+        usedOld[matchIdx] = true;
+        const oRow = oldRows[matchIdx];
+        const updated = { ...oRow };
         const changes = [];
-        const updated = {
-          ...oRow,
-          items: Array.isArray(oRow.items) ? oRow.items.map(it => ({ ...it })) : []
-        };
+        const oldLoc = locText(oRow);
+        const newLoc = locText(nRow);
 
-        const oldLoc = locLabel(oRow);
-        const newLoc = locLabel(nRow);
-        if (
-          String(oRow.day || '') !== String(nRow.day || '') ||
-          String(oRow.area || '') !== String(nRow.area || '') ||
-          String(oRow.block || '') !== String(nRow.block || '') ||
-          String(oRow.space || '') !== String(nRow.space || '')
-        ) {
+        if (oldLoc !== newLoc) {
           changes.push(`配置: ${oldLoc} → ${newLoc}`);
           updated.day = nRow.day;
           updated.area = nRow.area;
@@ -985,15 +1279,32 @@
           updated.circle = nRow.circle;
         }
         if (String(oRow.author || '') !== String(nRow.author || '')) {
-          changes.push(`作家: ${oRow.author || '—'} → ${nRow.author || '—'}`);
+          changes.push(`執筆者: ${oRow.author || '—'} → ${nRow.author || '—'}`);
           updated.author = nRow.author;
         }
         if (String(oRow.color || '8') !== String(nRow.color || '8')) {
           changes.push(`色区分: ${colorLabel(oRow.color)} → ${colorLabel(nRow.color)}`);
           updated.color = nRow.color;
         }
+        if (String(oRow.circleKana || '') !== String(nRow.circleKana || '')) {
+          updated.circleKana = nRow.circleKana || '';
+          changes.push('読み仮名を更新');
+        }
+        if (String(oRow.bookTitle || '') !== String(nRow.bookTitle || '')) {
+          updated.bookTitle = nRow.bookTitle || '';
+          changes.push(`発行誌名: ${oRow.bookTitle || '—'} → ${nRow.bookTitle || '—'}`);
+        }
+        if (String(oRow.url || '') !== String(nRow.url || '')) {
+          updated.url = nRow.url || '';
+          changes.push('URLを更新');
+        }
+        if (String(oRow.description || '') !== String(nRow.description || '')) {
+          updated.description = nRow.description || '';
+          changes.push('補足説明を更新');
+        }
 
         // メモ欄が同一なら品目・購入数・手動編集をそのまま維持
+        // ただし旧パーサ由来の未購入データは自動的に新パーサ結果へ再解析する
         const oldMemoNorm = normalizeMemoText(oRow.rawMemo);
         const newMemoNorm = normalizeMemoText(nRow.rawMemo);
         if (oldMemoNorm !== newMemoNorm) {
@@ -1012,6 +1323,14 @@
           } else if (itemMerge.protectedCount > 0) {
             diff.kept.push({ circle: updated.circle, loc: newLoc, reason: 'メモ変更あり（購入済・手動編集を保持）' });
           }
+        } else if (
+          !hasPurchasedItems(oRow) &&
+          oRow.rawMemo &&
+          !itemsMatchList(nRow.items, parseMemoToItemsLegacy(oRow.rawMemo)) &&
+          itemsMatchList(oRow.items, parseMemoToItemsLegacy(oRow.rawMemo))
+        ) {
+          updated.items = (nRow.items || []).map(it => ({ ...it }));
+          changes.push('品目: メモ区切り・改行を再解析');
         } else if (hasPurchasedItems(oRow)) {
           diff.protectedCount++;
         }
@@ -1021,1130 +1340,1443 @@
         } else {
           diff.unchangedCount++;
         }
-        oldResultByIdx[oi] = updated;
+        resultRows.push(updated);
       }
 
-      // 既存行（更新分・新CSVにない分）を反映
-      for (let oi = 0; oi < safeOld.length; oi++) {
-        if (oldResultByIdx[oi]) {
-          mergedRows.push(oldResultByIdx[oi]);
-          continue;
-        }
-        const oRow = safeOld[oi];
-        const bought = hasPurchasedItems(oRow);
-        if (removeMissing && !bought) {
-          diff.removed.push({ circle: oRow.circle, loc: locLabel(oRow) });
+      // 新CSVに含まれない既存サークル
+      oldRows.forEach((oRow, i) => {
+        if (usedOld[i]) return;
+        const loc = locText(oRow);
+        if (removeMissing && !hasPurchasedItems(oRow)) {
+          diff.removed.push({ circle: oRow.circle, loc });
         } else {
-          mergedRows.push({
-            ...oRow,
-            items: Array.isArray(oRow.items) ? oRow.items.map(it => ({ ...it })) : []
-          });
-          if (bought) {
-            diff.protectedCount++;
-            diff.kept.push({ circle: oRow.circle, loc: locLabel(oRow), reason: '購入済のため保護' });
-          } else {
-            diff.kept.push({ circle: oRow.circle, loc: locLabel(oRow), reason: '未購入・保持' });
-          }
+          resultRows.push(oRow);
+          const reason = hasPurchasedItems(oRow) ? '購入済のため保護' : '新CSVに未掲載（保持）';
+          if (hasPurchasedItems(oRow)) diff.protectedCount++;
+          diff.kept.push({ circle: oRow.circle, loc, reason });
         }
-      }
+      });
 
-      // 新規追加行を末尾に追加
-      for (let ni = 0; ni < safeNew.length; ni++) {
-        if (newMatchIdx[ni] >= 0) continue;
-        const nRow = safeNew[ni];
-        mergedRows.push(nRow);
-        diff.added.push({ circle: nRow.circle, loc: locLabel(nRow) });
-      }
-
-      const hasChanges =
-        diff.added.length > 0 ||
-        diff.updated.length > 0 ||
-        diff.removed.length > 0;
-
-      return { rows: mergedRows, diff, hasChanges };
+      return { rows: resultRows, diff };
     }
 
-    function renderDiffModal(ownerName, diff) {
-      document.getElementById('diff-modal-title').textContent = `${ownerName}：CSV差分更新の結果`;
+    function openDiffModal(ownerName, diff) {
+      document.getElementById('diff-modal-title').textContent = `${ownerName} の差分更新結果`;
       const body = document.getElementById('diff-modal-body');
 
-      const sectionHtml = (title, badgeClass, items, renderItem) => {
+      const section = (title, colorCls, items, renderItem) => {
         if (!items || items.length === 0) return '';
         return `
           <div class="space-y-1.5">
-            <div class="flex items-center gap-1.5 font-semibold text-slate-700">
-              <span>${escapeHtml(title)}</span>
-              <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold tabular-nums ${badgeClass}">${items.length}</span>
-            </div>
-            <div class="space-y-1.5">
+            <div class="font-bold text-[11px] ${colorCls}">${title}（${items.length}件）</div>
+            <div class="space-y-1 max-h-40 overflow-y-auto modal-scroll pr-1">
               ${items.map(renderItem).join('')}
             </div>
           </div>
         `;
       };
 
-      const hasDetails = diff.added.length > 0 || diff.updated.length > 0 || diff.removed.length > 0 || diff.kept.length > 0;
-
       body.innerHTML = `
-        <div class="grid grid-cols-4 gap-1.5 text-center">
+        <div class="grid grid-cols-4 gap-1.5 text-center tabular-nums">
           <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200/80">
-            <div class="text-[10px] text-emerald-700 font-medium">追加</div>
-            <div class="text-base font-bold text-emerald-800 tabular-nums">${diff.added.length}</div>
+            <div class="text-[10px] text-emerald-700 font-semibold">追加</div>
+            <div class="text-base font-bold text-emerald-800">${diff.added.length}</div>
           </div>
           <div class="p-2 rounded-xl bg-indigo-50 border border-indigo-200/80">
-            <div class="text-[10px] text-indigo-700 font-medium">変更</div>
-            <div class="text-base font-bold text-indigo-800 tabular-nums">${diff.updated.length}</div>
+            <div class="text-[10px] text-indigo-700 font-semibold">変更</div>
+            <div class="text-base font-bold text-indigo-800">${diff.updated.length}</div>
           </div>
           <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/80">
-            <div class="text-[10px] text-slate-500 font-medium">変更なし</div>
-            <div class="text-base font-bold text-slate-700 tabular-nums">${diff.unchangedCount}</div>
+            <div class="text-[10px] text-slate-600 font-semibold">変更なし</div>
+            <div class="text-base font-bold text-slate-800">${diff.unchangedCount}</div>
           </div>
           <div class="p-2 rounded-xl bg-amber-50 border border-amber-200/80">
-            <div class="text-[10px] text-amber-700 font-medium">保護</div>
-            <div class="text-base font-bold text-amber-800 tabular-nums">${diff.protectedCount}</div>
+            <div class="text-[10px] text-amber-700 font-semibold">保護</div>
+            <div class="text-base font-bold text-amber-800">${diff.protectedCount}</div>
           </div>
         </div>
-        ${diff.removed.length > 0 ? `
-          <div class="px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-semibold tabular-nums">
-            新CSVにない未購入サークルを削除：${diff.removed.length}件
+        ${section('追加されたサークル', 'text-emerald-700', diff.added, it => `
+          <div class="p-2 rounded-lg bg-emerald-50/60 border border-emerald-100">
+            <span class="font-semibold text-slate-800">${escapeHtml(it.circle)}</span>
+            <span class="text-[10px] text-slate-500 ml-1">${escapeHtml(it.loc)}</span>
           </div>
-        ` : ''}
-        ${!hasDetails ? `
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-center text-slate-600">
-            変更はありませんでした。購入情報や手動編集はそのまま維持されています。
+        `)}
+        ${section('変更されたサークル', 'text-indigo-700', diff.updated, it => `
+          <div class="p-2 rounded-lg bg-indigo-50/60 border border-indigo-100 space-y-0.5">
+            <div><span class="font-semibold text-slate-800">${escapeHtml(it.circle)}</span> <span class="text-[10px] text-slate-500">${escapeHtml(it.loc)}</span></div>
+            <div class="text-[10px] text-indigo-700">${it.changes.map(c => escapeHtml(c)).join(' / ')}</div>
           </div>
-        ` : `
-          <div class="space-y-3">
-            ${sectionHtml('変更されたサークル', 'bg-indigo-100 text-indigo-700', diff.updated, u => `
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
-                <div class="flex items-center justify-between gap-2 min-w-0">
-                  <span class="font-bold text-slate-800 truncate">${escapeHtml(u.circle)}</span>
-                  <span class="text-[10px] text-slate-500 shrink-0">${escapeHtml(u.loc)}</span>
-                </div>
-                <ul class="space-y-0.5 text-[11px] text-slate-600">
-                  ${u.changes.map(c => `<li class="break-words">・${escapeHtml(c)}</li>`).join('')}
-                </ul>
-              </div>
-            `)}
-            ${sectionHtml('追加されたサークル', 'bg-emerald-100 text-emerald-700', diff.added, a => `
-              <div class="px-2.5 py-2 rounded-xl bg-emerald-50/60 border border-emerald-200/70 flex items-center justify-between gap-2 min-w-0">
-                <span class="font-semibold text-emerald-900 truncate">${escapeHtml(a.circle)}</span>
-                <span class="text-[10px] text-emerald-700 shrink-0">${escapeHtml(a.loc)}</span>
-              </div>
-            `)}
-            ${sectionHtml('削除されたサークル', 'bg-rose-100 text-rose-700', diff.removed, r => `
-              <div class="px-2.5 py-2 rounded-xl bg-rose-50/60 border border-rose-200/70 flex items-center justify-between gap-2 min-w-0">
-                <span class="font-semibold text-rose-800 truncate line-through">${escapeHtml(r.circle)}</span>
-                <span class="text-[10px] text-rose-600 shrink-0">${escapeHtml(r.loc)}</span>
-              </div>
-            `)}
-            ${sectionHtml('保持・保護したサークル', 'bg-amber-100 text-amber-800', diff.kept, k => `
-              <div class="px-2.5 py-2 rounded-xl bg-amber-50/60 border border-amber-200/70 space-y-0.5">
-                <div class="flex items-center justify-between gap-2 min-w-0">
-                  <span class="font-semibold text-slate-800 truncate">${escapeHtml(k.circle)}</span>
-                  <span class="text-[10px] text-slate-500 shrink-0">${escapeHtml(k.loc)}</span>
-                </div>
-                <div class="text-[10px] text-amber-800">${escapeHtml(k.reason)}</div>
-              </div>
-            `)}
+        `)}
+        ${section('保持されたサークル', 'text-amber-700', diff.kept, it => `
+          <div class="p-2 rounded-lg bg-amber-50/60 border border-amber-100 flex items-center justify-between gap-2">
+            <span class="font-semibold text-slate-800 truncate">${escapeHtml(it.circle)}</span>
+            <span class="text-[10px] text-amber-700 shrink-0">${escapeHtml(it.reason)}</span>
           </div>
-        `}
+        `)}
+        ${section('削除されたサークル', 'text-rose-700', diff.removed, it => `
+          <div class="p-2 rounded-lg bg-rose-50/60 border border-rose-100">
+            <span class="font-semibold text-slate-800 line-through">${escapeHtml(it.circle)}</span>
+            <span class="text-[10px] text-slate-500 ml-1">${escapeHtml(it.loc)}</span>
+          </div>
+        `)}
       `;
       openModal('diff-modal');
     }
 
-    /**
-     * 地区表記を「東 / 西 / 南」などの基本区分に正規化する
-     */
-    function getAreaCategory(area) {
-      const s = normalizeDigits(String(area ?? '')).trim();
-      if (!s) return '';
-      for (const base of AREA_BASE_ORDER) {
-        if (s.startsWith(base)) return base;
-      }
-      return s;
+    /* =====================================================================
+       サンプルデータ & ストレージ永続化
+       ===================================================================== */
+
+    function createSampleOwners() {
+      return [
+        {
+          id: 'sample_owner_me',
+          name: '自分',
+          fileName: 'sample_me.csv',
+          isSample: true,
+          rows: [
+            {
+              id: 's_me_1',
+              circle: 'サンプルサークルA',
+              author: '山田太郎',
+              day: '火',
+              area: '東',
+              block: 'A',
+              space: '01a',
+              color: '1',
+              rawMemo: '新刊セット：1000\n既刊：500,700',
+              items: parseMemoToItems('新刊セット：1000\n既刊：500,700'),
+              bookTitle: 'サンプル新刊1',
+              url: 'https://example.com/circle-a',
+              description: 'C109サンプルデータです（実CSVを読み込むと自動で置換されます）'
+            },
+            {
+              id: 's_me_2',
+              circle: 'サンプルサークルB',
+              author: '佐藤花子',
+              day: '火',
+              area: '西',
+              block: 'Ｂ',
+              space: '12b',
+              color: '3',
+              rawMemo: 'アクスタ：800',
+              items: parseMemoToItems('アクスタ：800')
+            },
+            {
+              id: 's_me_3',
+              circle: 'サンプルサークルC',
+              author: '鈴木一郎',
+              day: '水',
+              area: '東',
+              block: 'Ｍ',
+              space: '05a',
+              color: '5',
+              rawMemo: 'イラスト本：1000,1500',
+              items: parseMemoToItems('イラスト本：1000,1500')
+            },
+            {
+              id: 's_me_4',
+              circle: 'サンプルサークルD',
+              author: 'テスト不参加',
+              day: '木',
+              area: '南',
+              block: 'あ',
+              space: '02a',
+              color: '7',
+              rawMemo: '既刊：500',
+              items: parseMemoToItems('既刊：500')
+            }
+          ]
+        },
+        {
+          id: 'sample_owner_friend',
+          name: '友人A',
+          fileName: 'sample_friendA.csv',
+          isSample: true,
+          rows: [
+            {
+              id: 's_fr_1',
+              circle: 'サンプルサークルA',
+              author: '山田太郎',
+              day: '火',
+              area: '東',
+              block: 'A',
+              space: '01a',
+              color: '5',
+              rawMemo: '新刊セット：1000',
+              items: parseMemoToItems('新刊セット：1000')
+            },
+            {
+              id: 's_fr_2',
+              circle: 'サンプルサークルE',
+              author: '高橋次郎',
+              day: '水',
+              area: '西',
+              block: 'あ',
+              space: '21b',
+              color: '6',
+              rawMemo: '新刊：500,500',
+              items: parseMemoToItems('新刊：500,500')
+            },
+            {
+              id: 's_fr_3',
+              circle: 'サンプルサークルF',
+              author: '田中三郎',
+              day: '木',
+              area: '南',
+              block: 'Ａ',
+              space: '10a',
+              color: '0',
+              rawMemo: '挨拶のみ',
+              items: parseMemoToItems('挨拶のみ')
+            }
+          ]
+        }
+      ];
     }
 
-    /**
-     * 全所有者のサークルデータを共通サークル単位で統合し、
-     * 日程 → 地区(東→西→南) → ブロック → スペース 順で返す
-     */
-    function buildGroups() {
-      const dayMap = getDayNumberMap();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state.owners = Array.isArray(parsed.owners) ? parsed.owners : [];
+          state.syncUrl = typeof parsed.syncUrl === 'string' ? parsed.syncUrl : DEFAULT_SYNC_URL;
+          state.autoSync = typeof parsed.autoSync === 'boolean' ? parsed.autoSync : true;
+          state.lastSyncedAt = Number(parsed.lastSyncedAt || 0);
+        }
+      } catch (err) {
+        console.warn('loadState failed:', err);
+      }
+    }
+
+    function saveState(options = {}) {
+      const shouldPush = options.push !== false;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('saveState failed:', err);
+        showToast('ローカル保存に失敗しました（容量上限の可能性）');
+      }
+      if (shouldPush && state.syncUrl && !hasSampleData() && state.owners.length > 0) {
+        clearTimeout(pushDebounceTimer);
+        pushDebounceTimer = setTimeout(() => {
+          pushToCloud({ silent: true });
+        }, 800);
+      }
+    }
+
+    /* =====================================================================
+       Google Apps Script (GAS) 同期（JSONP受信＋no-cors送信）
+       ===================================================================== */
+
+    function restartAutoSyncTimer() {
+      if (autoSyncTimer) {
+        clearInterval(autoSyncTimer);
+        autoSyncTimer = null;
+      }
+      if (state.autoSync && state.syncUrl) {
+        autoSyncTimer = setInterval(() => {
+          pullFromCloud({ silent: true });
+        }, 15000);
+      }
+    }
+
+    function jsonpGet(url, timeoutMs = 12000) {
+      return new Promise((resolve, reject) => {
+        const cbName = `__comiket_cb_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        const sep = url.includes('?') ? '&' : '?';
+        const src = `${url}${sep}action=get&callback=${encodeURIComponent(cbName)}&_=${Date.now()}`;
+        const script = document.createElement('script');
+        let finished = false;
+
+        const cleanup = () => {
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try {
+            delete window[cbName];
+          } catch (_) {
+            window[cbName] = undefined;
+          }
+        };
+
+        const timer = setTimeout(() => {
+          if (finished) return;
+          finished = true;
+          cleanup();
+          reject(new Error('タイムアウト'));
+        }, timeoutMs);
+
+        window[cbName] = (payload) => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timer);
+          cleanup();
+          resolve(payload);
+        };
+
+        script.onerror = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timer);
+          cleanup();
+          reject(new Error('スクリプト読込エラー（GAS再デプロイ・公開設定を確認）'));
+        };
+
+        script.src = src;
+        script.async = true;
+        document.head.appendChild(script);
+      });
+    }
+
+    async function pullFromCloud(options = {}) {
+      const silent = Boolean(options.silent);
+      const isInit = Boolean(options.isInit);
+      if (!state.syncUrl) {
+        if (!silent) showToast('同期URLが設定されていません');
+        return false;
+      }
+
+      if (!silent) setSyncStatus('syncing', '受信中...');
+      try {
+        const res = await jsonpGet(state.syncUrl);
+        if (!res || !res.ok) {
+          throw new Error(res?.error || '不正なレスポンス');
+        }
+        const remoteUpdatedAt = Number(res.updatedAt || 0);
+        const remoteOwners = (res.data && Array.isArray(res.data.owners)) ? res.data.owners : null;
+
+        if (!remoteOwners || remoteOwners.length === 0) {
+          setSyncStatus('ok', 'クラウドにデータがありません');
+          if (!silent) showToast('クラウドに保存データがありません');
+          return false;
+        }
+
+        const shouldApply =
+          !silent ||
+          isInit ||
+          state.owners.length === 0 ||
+          hasSampleData() ||
+          remoteUpdatedAt > state.lastSyncedAt;
+
+        if (shouldApply) {
+          state.owners = remoteOwners;
+          state.lastSyncedAt = remoteUpdatedAt || Date.now();
+          saveState({ push: false });
+          refreshFilterOptions();
+          renderGrid();
+          setSyncStatus('ok');
+          if (!silent) showToast('クラウドからデータを受信しました');
+        } else {
+          setSyncStatus('ok');
+        }
+        return true;
+      } catch (err) {
+        console.warn('pullFromCloud failed:', err);
+        setSyncStatus('error', `受信失敗: ${err.message}`);
+        if (!silent) showToast(`受信失敗: ${err.message}`);
+        return false;
+      }
+    }
+
+    async function pushToCloud(options = {}) {
+      const silent = Boolean(options.silent);
+      if (!state.syncUrl) {
+        if (!silent) showToast('同期URLが設定されていません');
+        return false;
+      }
+      if (hasSampleData()) {
+        setSyncStatus('error', 'サンプルデータは送信不可');
+        showToast('サンプルデータが含まれているため送信をブロックしました');
+        return false;
+      }
+      if (state.owners.length === 0) {
+        if (!silent) showToast('送信するデータがありません');
+        return false;
+      }
+
+      setSyncStatus('syncing', '送信中...');
+      try {
+        const payload = JSON.stringify({
+          data: {
+            owners: state.owners,
+            exportedAt: Date.now()
+          }
+        });
+        await fetch(state.syncUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: payload
+        });
+
+        state.lastSyncedAt = Date.now();
+        saveState({ push: false });
+        setSyncStatus('ok');
+        if (!silent) showToast('クラウドへ送信しました');
+
+        // 念のため1.5秒後にサーバー側のタイムスタンプを確認
+        setTimeout(() => {
+          jsonpGet(state.syncUrl, 8000)
+            .then(res => {
+              if (res && res.ok && Number(res.updatedAt || 0) > 0) {
+                state.lastSyncedAt = Number(res.updatedAt);
+                saveState({ push: false });
+                setSyncStatus('ok');
+              }
+            })
+            .catch(() => {});
+        }, 1500);
+        return true;
+      } catch (err) {
+        console.warn('pushToCloud failed:', err);
+        setSyncStatus('error', `送信失敗: ${err.message}`);
+        if (!silent) showToast(`送信失敗: ${err.message}`);
+        return false;
+      }
+    }
+
+    /* =====================================================================
+       共通サークル統合・商品合算ロジック
+       ===================================================================== */
+
+    function buildGroups(dayMap) {
       const map = new Map();
+      const ownerIndexMap = new Map();
+      state.owners.forEach((o, idx) => ownerIndexMap.set(o.id, idx));
 
-      state.owners.forEach((owner, ownerIdx) => {
-        const badge = OWNER_PALETTE[ownerIdx % OWNER_PALETTE.length];
+      state.owners.forEach(owner => {
+        const ownerIdx = ownerIndexMap.get(owner.id) ?? 0;
         (owner.rows || []).forEach(row => {
-          const dn = getDayNumber(row.day, dayMap);
-          const dayKey = dn !== null ? `d${dn}` : String(row.day ?? '').trim();
-          const normArea = normalizeDigits(String(row.area ?? '')).trim();
-          const normBlock = normalizeDigits(String(row.block ?? '')).trim();
-          const normSpace = normalizeDigits(String(row.space ?? '')).trim().toLowerCase();
-          const normCircle = normalizeItemNameKey(row.circle);
-          const key = `${dayKey}::${normArea}::${normBlock}::${normSpace}::${normCircle}`;
+          const dayNum = getDayNumber(row.day, dayMap);
+          const areaCat = getAreaCategory(row.area);
+          const groupKey = `${dayNum}|${areaCat}|${normalizeKeyToken(row.block)}|${normalizeKeyToken(row.space)}|${normalizeKeyToken(row.circle)}`;
 
-          if (!map.has(key)) {
-            map.set(key, {
-              key,
-              circle: row.circle || '',
+          if (!map.has(groupKey)) {
+            map.set(groupKey, {
+              key: groupKey,
+              circle: row.circle,
               author: row.author || '',
               day: row.day || '',
-              area: row.area || '',
+              dayNum,
+              area: areaCat,
               block: row.block || '',
               space: row.space || '',
-              colors: new Set(),
-              owners: [],
-              ownerIds: new Set(),
               entries: []
             });
           }
-
-          const g = map.get(key);
+          const g = map.get(groupKey);
           if (!g.author && row.author) g.author = row.author;
-          const color = COLOR_LABELS[row.color] ? row.color : '8';
-          g.colors.add(color);
-          if (!g.ownerIds.has(owner.id)) {
-            g.ownerIds.add(owner.id);
-            g.owners.push({ id: owner.id, name: owner.name, badge });
-          }
-          g.entries.push({ ownerId: owner.id, ownerName: owner.name, row });
+          g.entries.push({
+            ownerId: owner.id,
+            ownerName: owner.name,
+            ownerIdx,
+            row
+          });
         });
       });
 
-      return Array.from(map.values())
-        .map(({ ownerIds, ...group }) => group)
-        .sort((a, b) => {
-          const da = getDayNumber(a.day, dayMap) ?? 999;
-          const db = getDayNumber(b.day, dayMap) ?? 999;
-          if (da !== db) return da - db;
-
-          const aa = AREA_ORDER_MAP[getAreaCategory(a.area)] ?? 99;
-          const ab = AREA_ORDER_MAP[getAreaCategory(b.area)] ?? 99;
-          if (aa !== ab) return aa - ab;
-
-          const areaCmp = String(a.area).localeCompare(String(b.area), 'ja', { numeric: true });
-          if (areaCmp !== 0) return areaCmp;
-
-          const blockCmp = String(a.block).localeCompare(String(b.block), 'ja', { numeric: true });
-          if (blockCmp !== 0) return blockCmp;
-
-          const spaceCmp = String(a.space).localeCompare(String(b.space), 'ja', { numeric: true });
-          if (spaceCmp !== 0) return spaceCmp;
-
-          return String(a.circle).localeCompare(String(b.circle), 'ja');
-        });
-    }
-
-    function getGroupStats(group) {
-      let totalQty = 0, boughtQty = 0, totalPrice = 0, paidPrice = 0;
-      group.entries.forEach(e => {
-        (e.row.items || []).forEach(it => {
-          const q = Number(it.qty || 1);
-          const b = Math.min(q, Number(it.bought || 0));
-          const p = Number(it.price || 0);
-          totalQty += q;
-          boughtQty += b;
-          totalPrice += p * q;
-          paidPrice += p * b;
-        });
+      const groups = Array.from(map.values());
+      groups.sort((a, b) => {
+        if (a.dayNum !== b.dayNum) return a.dayNum - b.dayNum;
+        const ao = AREA_ORDER[a.area] ?? 3;
+        const bo = AREA_ORDER[b.area] ?? 3;
+        if (ao !== bo) return ao - bo;
+        const blk = normalizeDigits(a.block).localeCompare(normalizeDigits(b.block), 'ja');
+        if (blk !== 0) return blk;
+        const sp = compareSpaces(a.space, b.space);
+        if (sp !== 0) return sp;
+        return a.circle.localeCompare(b.circle, 'ja');
       });
-      return { totalQty, boughtQty, totalPrice, paidPrice };
+      return groups;
     }
 
     /**
-     * 品目名の比較用キーを正規化する（全角英数・空白の揺れを吸収）
+     * 同一サークル内で品目名と価格が一致する商品を1枠に合算する
      */
-    function normalizeItemNameKey(name) {
-      return normalizeDigits(String(name ?? ''))
-        .replace(/[Ａ-Ｚａ-ｚ]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
-        .replace(/[\s\u3000]+/g, ' ')
-        .trim()
-        .toLowerCase();
-    }
-
-    /**
-     * 同一サークルグループ内の同じ品目（品目名・価格が一致）を1枠に統合する
-     */
-    function buildMergedItems(group) {
-      const ownerBadgeMap = new Map(group.owners.map(o => [o.id, o.badge]));
-      const mergedMap = new Map();
-
-      group.entries.forEach(e => {
-        const badge = ownerBadgeMap.get(e.ownerId) || OWNER_PALETTE[0];
-        (e.row.items || []).forEach((it, idx) => {
-          const displayName = String(it.name ?? '').trim() || '品目';
+    function buildMergedItems(entries) {
+      const map = new Map();
+      (entries || []).forEach(entry => {
+        (entry.row.items || []).forEach((it, itemIdx) => {
           const price = Number(it.price || 0);
           const qty = Math.max(1, Number(it.qty || 1));
-          const bought = Math.max(0, Math.min(qty, Number(it.bought || 0)));
-          const key = `${normalizeItemNameKey(displayName)}::${price}`;
+          const bought = Math.min(qty, Math.max(0, Number(it.bought || 0)));
+          const mergeKey = `${normalizeItemNameKey(it.name)}__${price}`;
 
-          if (!mergedMap.has(key)) {
-            mergedMap.set(key, {
-              key,
-              name: displayName,
+          if (!map.has(mergeKey)) {
+            map.set(mergeKey, {
+              key: mergeKey,
+              name: it.name || '（品目名なし）',
               price,
               totalQty: 0,
               totalBought: 0,
-              refs: [],
-              ownerMap: new Map()
+              refs: []
             });
           }
-
-          const m = mergedMap.get(key);
+          const m = map.get(mergeKey);
           m.totalQty += qty;
           m.totalBought += bought;
           m.refs.push({
-            ownerId: e.ownerId,
-            ownerName: e.ownerName,
-            rowId: e.row.id,
-            itemIdx: idx,
+            ownerId: entry.ownerId,
+            ownerName: entry.ownerName,
+            ownerIdx: entry.ownerIdx,
+            rowId: entry.row.id,
+            itemIdx,
             qty,
             bought
           });
-
-          if (!m.ownerMap.has(e.ownerId)) {
-            m.ownerMap.set(e.ownerId, {
-              ownerId: e.ownerId,
-              name: e.ownerName,
-              badge,
-              qty: 0,
-              bought: 0
-            });
-          }
-          const ob = m.ownerMap.get(e.ownerId);
-          ob.qty += qty;
-          ob.bought += bought;
         });
       });
-
-      return Array.from(mergedMap.values()).map(m => ({
-        key: m.key,
-        name: m.name,
-        price: m.price,
-        totalQty: m.totalQty,
-        totalBought: m.totalBought,
-        refs: m.refs,
-        owners: Array.from(m.ownerMap.values())
-      }));
+      return Array.from(map.values());
     }
 
-    /**
-     * 合算された品目の購入数増減・切替を元の各所有者のアイテムへ反映する
-     * action: 'inc' (+1), 'dec' (-1), 'toggle' (+1 / 全購入済なら0へ戻す)
-     */
-    function applyMergedItemAction(groupKey, mergeKey, action) {
-      const group = buildGroups().find(g => g.key === groupKey);
-      if (!group) return;
-      const merged = buildMergedItems(group).find(m => m.key === mergeKey);
-      if (!merged || merged.refs.length === 0) return;
+    function getGroupTotals(mergedItems) {
+      let totalQty = 0;
+      let totalBought = 0;
+      let totalBudget = 0;
+      let spentBudget = 0;
+      mergedItems.forEach(m => {
+        totalQty += m.totalQty;
+        totalBought += m.totalBought;
+        totalBudget += m.price * m.totalQty;
+        spentBudget += m.price * m.totalBought;
+      });
+      const isDone = totalQty > 0 && totalBought >= totalQty;
+      return { totalQty, totalBought, totalBudget, spentBudget, isDone };
+    }
 
-      const getItem = (ref) => {
+    function adjustMergedItem(groupKey, mergeKey, action) {
+      const group = cachedGroups.find(g => g.key === groupKey);
+      if (!group) return;
+      const merged = buildMergedItems(group.entries).find(m => m.key === mergeKey);
+      if (!merged) return;
+
+      const findItemRef = (ref) => {
         const owner = state.owners.find(o => o.id === ref.ownerId);
         const row = owner?.rows.find(r => r.id === ref.rowId);
         return row?.items?.[ref.itemIdx] || null;
       };
 
-      const incrementOne = () => {
-        for (const ref of merged.refs) {
-          const item = getItem(ref);
-          if (!item) continue;
-          const q = Math.max(1, Number(item.qty || 1));
-          const b = Math.max(0, Math.min(q, Number(item.bought || 0)));
-          if (b < q) {
-            item.bought = b + 1;
-            break;
-          }
-        }
-      };
-
       if (action === 'inc') {
-        incrementOne();
+        const target = merged.refs.find(r => r.bought < r.qty);
+        if (!target) return;
+        const item = findItemRef(target);
+        if (!item) return;
+        item.bought = Math.min(Math.max(1, Number(item.qty || 1)), Number(item.bought || 0) + 1);
       } else if (action === 'dec') {
-        for (let i = merged.refs.length - 1; i >= 0; i--) {
-          const item = getItem(merged.refs[i]);
-          if (!item) continue;
-          const q = Math.max(1, Number(item.qty || 1));
-          const b = Math.max(0, Math.min(q, Number(item.bought || 0)));
-          if (b > 0) {
-            item.bought = b - 1;
-            break;
-          }
-        }
+        const target = [...merged.refs].reverse().find(r => r.bought > 0);
+        if (!target) return;
+        const item = findItemRef(target);
+        if (!item) return;
+        item.bought = Math.max(0, Number(item.bought || 0) - 1);
       } else if (action === 'toggle') {
         if (merged.totalBought < merged.totalQty) {
-          incrementOne();
+          const target = merged.refs.find(r => r.bought < r.qty);
+          if (!target) return;
+          const item = findItemRef(target);
+          if (!item) return;
+          item.bought = Math.min(Math.max(1, Number(item.qty || 1)), Number(item.bought || 0) + 1);
         } else {
           merged.refs.forEach(ref => {
-            const item = getItem(ref);
+            const item = findItemRef(ref);
             if (item) item.bought = 0;
           });
         }
+      } else {
+        return;
       }
 
       saveState();
       renderGrid();
     }
 
-    function renderColorFilters() {
-      const wrap = document.getElementById('color-filter-chips');
-      wrap.innerHTML = '';
-      Object.entries(COLOR_LABELS).forEach(([code, meta]) => {
-        const active = state.enabledColors.has(code);
-        const btn = document.createElement('button');
-        btn.className = active
-          ? `shrink-0 min-h-[30px] px-2.5 py-1 rounded-lg border text-[11px] font-semibold active:scale-[0.97] transition ${meta.bg} ${meta.text} ${meta.border}`
-          : 'shrink-0 min-h-[30px] px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-100 text-slate-400 line-through text-[11px] font-medium active:scale-[0.97] transition';
-        btn.textContent = meta.label;
-        btn.onclick = () => {
-          if (state.enabledColors.has(code)) {
-            state.enabledColors.delete(code);
-          } else {
-            state.enabledColors.add(code);
-          }
-          renderColorFilters();
+    /* =====================================================================
+       フィルタUI・カード描画
+       ===================================================================== */
+
+    function renderColorFilterChips() {
+      const container = document.getElementById('color-filter-chips');
+      if (!container) return;
+      container.innerHTML = ALL_COLOR_KEYS.map(key => {
+        const meta = COLOR_LABELS[key];
+        const active = selectedColors.has(key);
+        return `
+          <button type="button" data-color-chip="${key}"
+            class="shrink-0 min-h-[30px] px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition active:scale-[0.97] ${active ? `${meta.bg} ${meta.text} ${meta.border} shadow-sm` : 'bg-white border-slate-200 text-slate-400 line-through opacity-70'}">
+            ${escapeHtml(meta.label)}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-color-chip]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.colorChip;
+          if (selectedColors.has(k)) selectedColors.delete(k);
+          else selectedColors.add(k);
+          renderColorFilterChips();
           renderGrid();
-        };
-        wrap.appendChild(btn);
+        });
       });
     }
 
-    /**
-     * 日程・地区・所有者のプルダウン選択肢を最新データに合わせて再描画する
-     */
-    function renderFilterOptions() {
-      const daySelect = document.getElementById('day-filter');
-      const areaSelect = document.getElementById('area-filter');
-      const ownerSelect = document.getElementById('owner-filter');
+    function refreshFilterOptions() {
+      const daySel = document.getElementById('day-filter');
+      const ownerSel = document.getElementById('owner-filter');
+      const prevDay = daySel.value || 'ALL';
+      const prevOwner = ownerSel.value || 'ALL';
 
-      // 日程（何日目）
-      const dayMap = getDayNumberMap();
-      const dayEntries = new Map();
-      state.owners.forEach(o => {
-        (o.rows || []).forEach(r => {
-          const dn = getDayNumber(r.day, dayMap);
-          const value = dn !== null ? String(dn) : (String(r.day ?? '').trim() || '未設定');
-          if (!dayEntries.has(value)) {
-            dayEntries.set(value, {
-              value,
-              order: dn !== null ? dn : 999,
-              label: dn !== null ? `${dn}日目` : value
-            });
-          }
-        });
-      });
-      const sortedDays = Array.from(dayEntries.values()).sort((a, b) => a.order - b.order || a.label.localeCompare(b.label, 'ja'));
-      daySelect.innerHTML = `<option value="ALL">全日程</option>` +
-        sortedDays.map(d => `<option value="${escapeHtml(d.value)}">${escapeHtml(d.label)}</option>`).join('');
-      if (state.dayFilter !== 'ALL' && !dayEntries.has(state.dayFilter)) {
-        state.dayFilter = 'ALL';
+      const allDays = getAllDayStrings();
+      const dayMap = getDayNumberMap(allDays);
+      const dayNums = Array.from(new Set(allDays.map(d => getDayNumber(d, dayMap)).filter(n => n > 0 && n < 99))).sort((a, b) => a - b);
+
+      daySel.innerHTML = `<option value="ALL">全日程</option>` +
+        dayNums.map(n => `<option value="${n}">${n}日目</option>`).join('');
+      if (prevDay !== 'ALL' && dayNums.includes(Number(prevDay))) {
+        daySel.value = prevDay;
+      } else {
+        daySel.value = 'ALL';
       }
-      daySelect.value = state.dayFilter;
 
-      // 地区（東 → 西 → 南 の順、その他の地区があれば後ろに追加）
-      const extraAreas = new Set();
-      state.owners.forEach(o => {
-        (o.rows || []).forEach(r => {
-          const cat = getAreaCategory(r.area);
-          if (cat && !AREA_BASE_ORDER.includes(cat)) {
-            extraAreas.add(cat);
-          }
-        });
-      });
-      const areaList = [
-        ...AREA_BASE_ORDER,
-        ...Array.from(extraAreas).sort((a, b) => a.localeCompare(b, 'ja'))
-      ];
-      areaSelect.innerHTML = `<option value="ALL">全地区</option>` +
-        areaList.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
-      if (state.areaFilter !== 'ALL' && !areaList.includes(state.areaFilter)) {
-        state.areaFilter = 'ALL';
-      }
-      areaSelect.value = state.areaFilter;
-
-      // 所有者
-      const ownerIds = new Set(state.owners.map(o => o.id));
-      ownerSelect.innerHTML = `<option value="ALL">全所有者</option>` +
+      ownerSel.innerHTML = `<option value="ALL">全所有者</option>` +
         state.owners.map(o => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.name)}</option>`).join('');
-      if (state.ownerFilter !== 'ALL' && !ownerIds.has(state.ownerFilter)) {
-        state.ownerFilter = 'ALL';
+      if (prevOwner !== 'ALL' && state.owners.some(o => o.id === prevOwner)) {
+        ownerSel.value = prevOwner;
+      } else {
+        ownerSel.value = 'ALL';
       }
-      ownerSelect.value = state.ownerFilter;
     }
 
     function renderGrid() {
       const grid = document.getElementById('circle-grid');
-      const empty = document.getElementById('empty-state');
-      const q = state.search.trim().toLowerCase();
-      const dayMap = getDayNumberMap();
+      const emptyState = document.getElementById('empty-state');
+      const dayMap = getDayNumberMap(getAllDayStrings());
+      cachedGroups = buildGroups(dayMap);
 
-      const groups = buildGroups().filter(g => {
-        if (state.dayFilter !== 'ALL') {
-          const dn = getDayNumber(g.day, dayMap);
-          const dayVal = dn !== null ? String(dn) : (String(g.day ?? '').trim() || '未設定');
-          if (dayVal !== state.dayFilter) return false;
-        }
-        if (state.areaFilter !== 'ALL' && getAreaCategory(g.area) !== state.areaFilter) return false;
-        if (state.ownerFilter !== 'ALL' && !g.owners.some(o => o.id === state.ownerFilter)) return false;
-        const hasEnabledColor = Array.from(g.colors).some(c => state.enabledColors.has(c));
-        if (!hasEnabledColor) return false;
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const dayFilter = document.getElementById('day-filter').value;
+      const areaFilter = document.getElementById('area-filter').value;
+      const ownerFilter = document.getElementById('owner-filter').value;
+      const statusFilter = document.getElementById('status-filter').value;
 
-        const stats = getGroupStats(g);
-        if (state.statusFilter === 'TODO' && stats.totalQty > 0 && stats.boughtQty >= stats.totalQty) return false;
-        if (state.statusFilter === 'DONE' && (stats.totalQty === 0 || stats.boughtQty < stats.totalQty)) return false;
+      const filtered = cachedGroups.filter(g => {
+        if (dayFilter !== 'ALL' && String(g.dayNum) !== dayFilter) return false;
+        if (areaFilter !== 'ALL' && g.area !== areaFilter) return false;
+        if (ownerFilter !== 'ALL' && !g.entries.some(e => e.ownerId === ownerFilter)) return false;
+
+        // 色区分フィルタ：グループのどれかのエントリーが選択色に含まれれば表示
+        const hasSelectedColor = g.entries.some(e => selectedColors.has(String(e.row.color || '8')));
+        if (!hasSelectedColor) return false;
+
+        const merged = buildMergedItems(g.entries);
+        const totals = getGroupTotals(merged);
+        if (statusFilter === 'TODO' && totals.isDone) return false;
+        if (statusFilter === 'DONE' && !totals.isDone) return false;
 
         if (q) {
-          const hay = `${g.circle} ${g.author} ${formatDayLabel(g.day, dayMap)} ${g.day} ${g.area}${g.block}${g.space} ${g.entries.map(e => (e.row.items || []).map(i => i.name).join(' ') + ' ' + e.row.rawMemo).join(' ')}`.toLowerCase();
+          const hay = `${g.circle} ${g.author} ${formatDayLabel(g.day, dayMap)} ${g.day} ${g.area}${g.block}${g.space} ${g.entries.map(e => [e.row.circleKana || '', e.row.bookTitle || '', e.row.description || '', (e.row.items || []).map(i => i.name).join(' '), e.row.rawMemo || ''].join(' ')).join(' ')}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
-      if (groups.length === 0) {
+      if (filtered.length === 0) {
         grid.innerHTML = '';
-        empty.classList.remove('hidden');
+        emptyState.classList.remove('hidden');
         return;
       }
-      empty.classList.add('hidden');
+      emptyState.classList.add('hidden');
 
-      grid.innerHTML = groups.map(g => {
-        const stats = getGroupStats(g);
-        const isDone = stats.totalQty > 0 && stats.boughtQty >= stats.totalQty;
-        const primaryColor = Array.from(g.colors)[0] || '8';
-        const cMeta = COLOR_LABELS[primaryColor] || COLOR_LABELS['8'];
-        const mergedItems = buildMergedItems(g);
+      grid.innerHTML = filtered.map(g => {
+        const merged = buildMergedItems(g.entries);
+        const totals = getGroupTotals(merged);
+        const uniqueColors = Array.from(new Set(g.entries.map(e => String(e.row.color || '8'))));
+        const primaryMeta = colorMeta(uniqueColors[0]);
+        const onlyAbsent = uniqueColors.length === 1 && uniqueColors[0] === '7';
+        const isMultiOwner = g.entries.length > 1;
+        const locStr = `${g.area}${g.block}${g.space}`;
+        const dayStr = formatDayLabel(g.day, dayMap);
+        const firstUrl = g.entries.map(e => safeHref(e.row.url)).find(Boolean) || '';
 
-        const itemsHtml = mergedItems.map(m => {
-          const done = m.totalBought >= m.totalQty;
-          const ownerTagsHtml = g.owners.length > 1
-            ? m.owners.map(ow => {
-                const owDone = ow.bought >= ow.qty;
-                const countLabel = ow.qty > 1 ? `×${ow.qty}` : '';
-                const cls = owDone
-                  ? 'bg-emerald-100 text-emerald-700 line-through opacity-75'
-                  : ow.badge;
-                return `<span class="px-1 py-0.5 rounded text-[9px] font-semibold leading-none ${cls}">${owDone ? '✓' : ''}${escapeHtml(ow.name)}${countLabel}</span>`;
-              }).join('')
-            : '';
+        let cardBorder = 'border-slate-200/90 bg-white';
+        if (totals.isDone) cardBorder = 'border-emerald-300 bg-emerald-50/40';
+        else if (onlyAbsent) cardBorder = 'border-slate-200 bg-slate-50/80 opacity-75';
 
-          if (m.totalQty === 1) {
-            return `
-              <button data-group-key="${escapeHtml(g.key)}" data-merge-key="${escapeHtml(m.key)}" data-action="toggle"
-                class="w-full text-left px-2 py-1.5 rounded-xl border text-[11px] active:scale-[0.98] transition ${done ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-slate-50 border-slate-200/80 text-slate-800 hover:bg-slate-100 active:bg-slate-200/80'}">
-                <div class="flex items-center justify-between gap-1.5">
-                  <span class="truncate font-medium leading-tight ${done ? 'line-through' : ''}">${escapeHtml(m.name)}</span>
-                  <span class="shrink-0 font-mono tabular-nums text-[10px] font-semibold">${m.totalBought}/${m.totalQty}</span>
-                </div>
-                ${(m.price > 0 || ownerTagsHtml) ? `
-                  <div class="flex flex-wrap items-center gap-1 mt-1">
-                    ${m.price > 0 ? `<span class="text-[10px] font-mono tabular-nums text-slate-500">¥${m.price.toLocaleString()}</span>` : ''}
-                    ${ownerTagsHtml}
-                  </div>
-                ` : ''}
-              </button>
-            `;
-          }
-
-          return `
-            <div class="rounded-xl border px-2 py-1.5 transition ${done ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-slate-50 border-slate-200/80 text-slate-800'}">
-              <button data-group-key="${escapeHtml(g.key)}" data-merge-key="${escapeHtml(m.key)}" data-action="toggle"
-                class="w-full text-left">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="truncate text-[11px] font-medium leading-tight ${done ? 'line-through' : ''}">${escapeHtml(m.name)}</span>
-                  ${m.price > 0 ? `<span class="shrink-0 text-[10px] font-mono tabular-nums text-slate-500">¥${m.price.toLocaleString()}</span>` : ''}
-                </div>
-              </button>
-              <div class="flex items-center justify-between gap-1 mt-1.5">
-                <div class="flex flex-wrap items-center gap-1 min-w-0">
-                  ${ownerTagsHtml || `<span class="text-[10px] text-slate-400 tabular-nums">計${m.totalQty}点</span>`}
-                </div>
-                <div class="flex items-center gap-0.5 shrink-0">
-                  <button data-group-key="${escapeHtml(g.key)}" data-merge-key="${escapeHtml(m.key)}" data-action="dec"
-                    class="counter-btn rounded-lg border bg-white flex items-center justify-center text-xs font-bold leading-none active:scale-95 transition ${m.totalBought <= 0 ? 'text-slate-300 border-slate-200' : 'text-slate-700 border-slate-300 hover:bg-slate-100'}"
-                    ${m.totalBought <= 0 ? 'disabled' : ''} aria-label="1つ戻す">−</button>
-                  <span class="min-w-[26px] text-center font-mono tabular-nums text-[10px] font-semibold">${m.totalBought}/${m.totalQty}</span>
-                  <button data-group-key="${escapeHtml(g.key)}" data-merge-key="${escapeHtml(m.key)}" data-action="inc"
-                    class="counter-btn rounded-lg border flex items-center justify-center text-xs font-bold leading-none active:scale-95 transition ${done ? 'text-emerald-400 border-emerald-200 bg-emerald-50' : 'text-indigo-700 border-indigo-300 bg-indigo-50 hover:bg-indigo-100'}"
-                    ${done ? 'disabled' : ''} aria-label="1つ購入">＋</button>
-                </div>
-              </div>
-            </div>
-          `;
+        const ownerBadgesHtml = g.entries.map(e => {
+          const cls = OWNER_PALETTE[e.ownerIdx % OWNER_PALETTE.length];
+          return `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold border ${cls} truncate max-w-[72px]">${escapeHtml(e.ownerName)}</span>`;
         }).join('');
 
+        const itemsHtml = merged.length === 0
+          ? `<div class="text-[11px] text-slate-400 italic py-1">品目未登録</div>`
+          : merged.map(m => {
+            const done = m.totalBought >= m.totalQty;
+            const ownerPills = isMultiOwner
+              ? `<div class="flex flex-wrap gap-1 mt-1">${m.refs.map(ref => {
+                  const refDone = ref.bought >= ref.qty;
+                  const pCls = OWNER_PALETTE[ref.ownerIdx % OWNER_PALETTE.length];
+                  return `<span class="px-1 py-px rounded text-[9px] font-semibold border ${pCls} ${refDone ? 'opacity-60 line-through' : ''}">${refDone ? '✓' : ''}${escapeHtml(ref.ownerName)}${ref.qty > 1 ? ` ${ref.bought}/${ref.qty}` : ''}</span>`;
+                }).join('')}</div>`
+              : '';
+
+            const controlHtml = m.totalQty >= 2
+              ? `<div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-gkey="${escapeHtml(g.key)}" data-mkey="${escapeHtml(m.key)}" data-action="dec"
+                    class="counter-btn rounded-lg border border-slate-200 bg-white hover:bg-slate-100 active:scale-95 text-slate-700 font-bold text-xs flex items-center justify-center leading-none" aria-label="1つ減らす">−</button>
+                  <span class="text-[10px] font-bold tabular-nums min-w-[26px] text-center ${done ? 'text-emerald-700' : 'text-slate-700'}">${m.totalBought}/${m.totalQty}</span>
+                  <button type="button" data-gkey="${escapeHtml(g.key)}" data-mkey="${escapeHtml(m.key)}" data-action="inc"
+                    class="counter-btn rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 active:scale-95 text-indigo-700 font-bold text-xs flex items-center justify-center leading-none" aria-label="1つ増やす">＋</button>
+                </div>`
+              : `<button type="button" data-gkey="${escapeHtml(g.key)}" data-mkey="${escapeHtml(m.key)}" data-action="toggle"
+                  class="shrink-0 w-6 h-6 rounded-lg border flex items-center justify-center text-[11px] font-bold transition active:scale-95 ${done ? 'bg-emerald-500 border-emerald-500 text-white' : 'bg-white border-slate-300 text-transparent hover:border-indigo-400'}" aria-label="購入切替">✓</button>`;
+
+            return `
+              <div class="p-1.5 rounded-lg border transition ${done ? 'bg-emerald-50/70 border-emerald-200/80' : 'bg-slate-50/80 border-slate-200/70'}">
+                <div class="flex items-start justify-between gap-1.5">
+                  <button type="button" data-gkey="${escapeHtml(g.key)}" data-mkey="${escapeHtml(m.key)}" data-action="toggle"
+                    class="flex-1 min-w-0 text-left">
+                    <div class="text-[11px] sm:text-xs font-semibold leading-snug break-words ${done ? 'line-through text-slate-400' : 'text-slate-800'}">${escapeHtml(m.name)}</div>
+                    <div class="text-[10px] font-semibold tabular-nums mt-0.5 ${done ? 'text-emerald-600/80' : 'text-slate-500'}">${m.price > 0 ? formatYen(m.price) : '¥0 / 未定'}${m.totalQty >= 2 && m.price > 0 ? ` <span class="text-slate-400">×${m.totalQty}</span>` : ''}</div>
+                  </button>
+                  ${controlHtml}
+                </div>
+                ${ownerPills}
+              </div>
+            `;
+          }).join('');
+
         return `
-          <article class="card-surface bg-white border ${isDone ? 'border-emerald-300/90 opacity-90' : 'border-slate-200/80'} p-2.5 flex flex-col gap-1.5 min-w-0">
-            <div class="flex items-center justify-between gap-1 min-w-0">
-              <span class="min-w-0 truncate px-1.5 py-0.5 rounded-md text-[10px] font-bold leading-tight ${cMeta.bg} ${cMeta.text}">
-                ${escapeHtml(formatDayLabel(g.day, dayMap))} ${escapeHtml(g.area)}${escapeHtml(g.block)}${escapeHtml(g.space)}
-              </span>
-              <button data-edit="${escapeHtml(g.key)}" class="whitespace-nowrap text-[10px] px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-600 font-semibold shrink-0 transition">
-                編集
-              </button>
+          <article class="card-surface border ${cardBorder} p-2.5 flex flex-col gap-2 min-w-0 transition">
+            <!-- 配置・色区分 -->
+            <div class="flex items-start justify-between gap-1">
+              <div class="flex flex-wrap items-center gap-1 min-w-0">
+                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-white text-[10px] font-bold whitespace-nowrap tabular-nums">${escapeHtml(dayStr)}</span>
+                <span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200/80 text-[10px] font-bold whitespace-nowrap tabular-nums">${escapeHtml(locStr)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold border ${primaryMeta.bg} ${primaryMeta.text} ${primaryMeta.border} whitespace-nowrap">${escapeHtml(primaryMeta.label)}</span>
+              </div>
+              <button type="button" data-edit-group="${escapeHtml(g.key)}"
+                class="shrink-0 px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 text-[10px] font-semibold transition">編集</button>
             </div>
+
+            <!-- サークル名・執筆者・所有者 -->
             <div class="min-w-0">
-              <h3 class="font-bold text-[13px] sm:text-sm leading-snug tracking-tight break-words line-clamp-2">${escapeHtml(g.circle)}</h3>
-              <p class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(g.author || '—')}</p>
+              <h3 class="font-bold text-[12.5px] sm:text-sm leading-tight text-slate-900 line-clamp-2 break-words">${escapeHtml(g.circle)}</h3>
+              <div class="flex items-center justify-between gap-1 mt-0.5">
+                <span class="text-[10px] text-slate-500 truncate">${escapeHtml(g.author || '')}</span>
+                ${firstUrl ? `<a href="${escapeHtml(firstUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-[10px] font-semibold text-indigo-600 hover:underline">URL</a>` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-1 mt-1">${ownerBadgesHtml}</div>
             </div>
-            <div class="flex flex-wrap gap-1">
-              ${g.owners.map(o => `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold leading-none ${o.badge}">${escapeHtml(o.name)}</span>`).join('')}
+
+            <!-- 品目リスト -->
+            <div class="space-y-1.5 flex-1">
+              ${itemsHtml}
             </div>
-            <div class="space-y-1.5 mt-auto pt-1">
-              ${itemsHtml || '<p class="text-[10px] text-slate-400">品目なし</p>'}
-            </div>
-            <div class="pt-1.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-mono tabular-nums">
-              <span>${stats.boughtQty}/${stats.totalQty}点</span>
-              <span class="font-semibold text-slate-700">¥${stats.totalPrice.toLocaleString()}</span>
+
+            <!-- 金額小計 -->
+            <div class="pt-1.5 border-t border-slate-200/70 flex items-center justify-between text-[10px] tabular-nums">
+              <span class="font-semibold ${totals.isDone ? 'text-emerald-700' : 'text-slate-500'}">${totals.isDone ? '購入完了' : `${totals.totalBought}/${totals.totalQty}点`}</span>
+              <span class="font-bold text-slate-800">${formatYen(totals.spentBudget)} <span class="text-slate-400 font-medium">/ ${formatYen(totals.totalBudget)}</span></span>
             </div>
           </article>
         `;
       }).join('');
 
-      grid.querySelectorAll('[data-merge-key][data-action]').forEach(btn => {
-        btn.onclick = () => {
-          applyMergedItemAction(btn.dataset.groupKey, btn.dataset.mergeKey, btn.dataset.action);
-        };
+      // イベント登録
+      grid.querySelectorAll('[data-gkey][data-mkey][data-action]').forEach(el => {
+        el.addEventListener('click', () => {
+          adjustMergedItem(el.dataset.gkey, el.dataset.mkey, el.dataset.action);
+        });
       });
 
-      grid.querySelectorAll('[data-edit]').forEach(btn => {
-        btn.onclick = () => openEditModal(btn.dataset.edit);
+      grid.querySelectorAll('[data-edit-group]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openEditModal(btn.dataset.editGroup);
+        });
       });
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.remove('hidden');
-    }
+    /* =====================================================================
+       モーダル描画（集計・所有者管理・編集）
+       ===================================================================== */
 
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-    }
+    function openSummaryModal() {
+      const dayMap = getDayNumberMap(getAllDayStrings());
+      const groups = buildGroups(dayMap);
+      const body = document.getElementById('summary-body');
 
-    function renderSummaryModal() {
-      const groups = buildGroups();
-      const dayMap = getDayNumberMap();
-      let totalQty = 0, boughtQty = 0, totalPrice = 0, paidPrice = 0, commonCount = 0;
-      const dayCounts = new Map();
+      let totalCircles = groups.length;
+      let totalItems = 0;
+      let boughtItems = 0;
+      let totalBudget = 0;
+      let spentBudget = 0;
+
+      const byDay = {};
+      const byArea = { '東': { b: 0, s: 0, c: 0 }, '西': { b: 0, s: 0, c: 0 }, '南': { b: 0, s: 0, c: 0 }, '他': { b: 0, s: 0, c: 0 } };
+      const byOwner = {};
+
+      state.owners.forEach((o, idx) => {
+        byOwner[o.id] = { name: o.name, idx, circles: (o.rows || []).length, b: 0, s: 0, q: 0, bq: 0 };
+        (o.rows || []).forEach(r => {
+          (r.items || []).forEach(it => {
+            const q = Math.max(1, Number(it.qty || 1));
+            const bq = Math.min(q, Math.max(0, Number(it.bought || 0)));
+            const p = Number(it.price || 0);
+            byOwner[o.id].q += q;
+            byOwner[o.id].bq += bq;
+            byOwner[o.id].b += p * q;
+            byOwner[o.id].s += p * bq;
+          });
+        });
+      });
 
       groups.forEach(g => {
-        if (g.owners.length > 1) commonCount++;
-        const dn = getDayNumber(g.day, dayMap);
-        const dayKey = dn !== null ? String(dn) : (String(g.day ?? '').trim() || '未設定');
-        if (!dayCounts.has(dayKey)) {
-          dayCounts.set(dayKey, {
-            key: dayKey,
-            order: dn !== null ? dn : 999,
-            label: dn !== null ? `${dn}日目` : dayKey,
-            count: 0
-          });
-        }
-        dayCounts.get(dayKey).count++;
-        const s = getGroupStats(g);
-        totalQty += s.totalQty;
-        boughtQty += s.boughtQty;
-        totalPrice += s.totalPrice;
-        paidPrice += s.paidPrice;
-      });
-      const sortedDays = Array.from(dayCounts.values()).sort((a, b) => a.order - b.order || a.label.localeCompare(b.label, 'ja'));
+        const totals = getGroupTotals(buildMergedItems(g.entries));
+        totalItems += totals.totalQty;
+        boughtItems += totals.totalBought;
+        totalBudget += totals.totalBudget;
+        spentBudget += totals.spentBudget;
 
-      document.getElementById('summary-body').innerHTML = `
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-            <div class="text-[11px] text-slate-500">サークル数（統合後）</div>
-            <div class="text-xl font-bold tabular-nums mt-0.5">${groups.length}</div>
-            <div class="text-[11px] text-indigo-600 font-semibold tabular-nums">共通 ${commonCount}</div>
+        const dKey = g.dayNum < 99 ? g.dayNum : 99;
+        if (!byDay[dKey]) byDay[dKey] = { label: formatDayLabel(g.day, dayMap), c: 0, b: 0, s: 0, q: 0, bq: 0 };
+        byDay[dKey].c++;
+        byDay[dKey].b += totals.totalBudget;
+        byDay[dKey].s += totals.spentBudget;
+        byDay[dKey].q += totals.totalQty;
+        byDay[dKey].bq += totals.totalBought;
+
+        const aKey = byArea[g.area] ? g.area : '他';
+        byArea[aKey].c++;
+        byArea[aKey].b += totals.totalBudget;
+        byArea[aKey].s += totals.spentBudget;
+      });
+
+      const pct = totalBudget > 0 ? Math.round((spentBudget / totalBudget) * 100) : (totalItems > 0 ? Math.round((boughtItems / totalItems) * 100) : 0);
+
+      const dayRowsHtml = Object.keys(byDay).sort((a, b) => Number(a) - Number(b)).map(k => {
+        const d = byDay[k];
+        return `
+          <div class="flex items-center justify-between py-1.5 border-b border-slate-100 last:border-0 text-xs tabular-nums">
+            <div><span class="font-bold text-slate-800">${escapeHtml(d.label)}</span> <span class="text-slate-400 ml-1">${d.c}サークル / ${d.bq}/${d.q}点</span></div>
+            <div class="font-semibold text-slate-700">${formatYen(d.s)} / ${formatYen(d.b)}</div>
           </div>
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-            <div class="text-[11px] text-slate-500">購入進捗</div>
-            <div class="text-xl font-bold tabular-nums mt-0.5">${boughtQty} <span class="text-xs font-normal text-slate-500">/ ${totalQty} 点</span></div>
-            <div class="text-[11px] text-slate-500 tabular-nums">残り ${totalQty - boughtQty} 点</div>
+        `;
+      }).join('');
+
+      const areaRowsHtml = ['東', '西', '南', '他'].filter(k => byArea[k].c > 0).map(k => {
+        const a = byArea[k];
+        return `
+          <div class="flex items-center justify-between py-1.5 border-b border-slate-100 last:border-0 text-xs tabular-nums">
+            <div><span class="font-bold text-slate-800">${k}地区</span> <span class="text-slate-400 ml-1">${a.c}サークル</span></div>
+            <div class="font-semibold text-slate-700">${formatYen(a.s)} / ${formatYen(a.b)}</div>
           </div>
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-            <div class="text-[11px] text-slate-500">予算合計（概算）</div>
-            <div class="text-lg font-bold tabular-nums mt-0.5">¥${totalPrice.toLocaleString()}</div>
-            <div class="text-[11px] text-emerald-600 tabular-nums">支払済: ¥${paidPrice.toLocaleString()}</div>
+        `;
+      }).join('');
+
+      const ownerRowsHtml = Object.values(byOwner).map(o => {
+        const cls = OWNER_PALETTE[o.idx % OWNER_PALETTE.length];
+        return `
+          <div class="flex items-center justify-between py-1.5 border-b border-slate-100 last:border-0 text-xs tabular-nums">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${cls} truncate max-w-[90px]">${escapeHtml(o.name)}</span>
+              <span class="text-slate-400">${o.circles}件</span>
+            </div>
+            <div class="font-semibold text-slate-700 shrink-0">${formatYen(o.s)} / ${formatYen(o.b)}</div>
           </div>
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-            <div class="text-[11px] text-slate-500">残り予算（未購入）</div>
-            <div class="text-lg font-bold tabular-nums mt-0.5">¥${(totalPrice - paidPrice).toLocaleString()}</div>
+        `;
+      }).join('');
+
+      body.innerHTML = `
+        <div class="grid grid-cols-2 gap-2 tabular-nums">
+          <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-100">
+            <div class="text-[11px] font-semibold text-indigo-700">合計予算</div>
+            <div class="text-lg font-bold text-indigo-900 mt-0.5">${formatYen(totalBudget)}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+            <div class="text-[11px] font-semibold text-emerald-700">購入済 / 残額</div>
+            <div class="text-lg font-bold text-emerald-900 mt-0.5">${formatYen(spentBudget)}</div>
+            <div class="text-[10px] text-emerald-700">残 ${formatYen(Math.max(0, totalBudget - spentBudget))}</div>
           </div>
         </div>
-        <div class="pt-2">
-          <div class="text-xs font-semibold text-slate-600 mb-1.5">日程別内訳（タップで絞込）</div>
-          <div class="flex flex-wrap gap-1.5">
-            ${sortedDays.map(d => `
-              <button data-pick-day="${escapeHtml(d.key)}" class="min-h-[34px] px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 active:scale-[0.97] text-indigo-700 text-xs font-semibold tabular-nums transition">
-                ${escapeHtml(d.label)} ${d.count}
-              </button>
-            `).join('')}
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 tabular-nums">
+          <div class="flex justify-between text-xs font-semibold text-slate-700">
+            <span>全体進捗（${totalCircles}サークル / ${boughtItems}/${totalItems}点）</span>
+            <span>${pct}%</span>
           </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+            <div class="h-full rounded-full bg-emerald-500 transition-all" style="width:${pct}%"></div>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-white border border-slate-200/80">
+          <div class="text-xs font-bold text-slate-700 mb-1">日程別内訳</div>
+          ${dayRowsHtml || '<div class="text-xs text-slate-400">データなし</div>'}
+        </div>
+        <div class="p-3 rounded-xl bg-white border border-slate-200/80">
+          <div class="text-xs font-bold text-slate-700 mb-1">地区別内訳（東 → 西 → 南）</div>
+          ${areaRowsHtml || '<div class="text-xs text-slate-400">データなし</div>'}
+        </div>
+        <div class="p-3 rounded-xl bg-white border border-slate-200/80">
+          <div class="text-xs font-bold text-slate-700 mb-1">所有者別内訳</div>
+          ${ownerRowsHtml || '<div class="text-xs text-slate-400">データなし</div>'}
         </div>
       `;
-
-      document.querySelectorAll('[data-pick-day]').forEach(btn => {
-        btn.onclick = () => {
-          state.dayFilter = btn.dataset.pickDay;
-          renderFilterOptions();
-          renderGrid();
-          closeModal('summary-modal');
-        };
-      });
       openModal('summary-modal');
     }
 
-    function renderOwnersModal() {
+    function renderOwnersList() {
       const list = document.getElementById('owners-list');
-      list.innerHTML = state.owners.map((o, idx) => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${OWNER_PALETTE[idx % OWNER_PALETTE.length]}">${escapeHtml(o.name)}</span>
-              <span class="text-xs text-slate-600 font-semibold">${o.rows.length}件</span>
+      if (!list) return;
+      if (state.owners.length === 0) {
+        list.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">読み込まれたCSVがありません</div>`;
+        return;
+      }
+
+      list.innerHTML = state.owners.map((o, idx) => {
+        const armed = pendingOwnerDeleteId === o.id;
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded border text-[10px] font-bold ${OWNER_PALETTE[idx % OWNER_PALETTE.length]}">${escapeHtml(o.name)}</span>
+                <span class="text-xs text-slate-600 font-semibold tabular-nums">${(o.rows || []).length}件</span>
+                ${isSampleOwner(o) ? '<span class="px-1 py-px rounded bg-amber-100 text-amber-800 text-[9px] font-bold">サンプル</span>' : ''}
+              </div>
+              <div class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHtml(o.fileName || '')}</div>
             </div>
-            <div class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHtml(o.fileName || '')}</div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-reparse-owner="${escapeHtml(o.id)}" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-semibold">再解析</button>
+              <button type="button" data-del-owner="${escapeHtml(o.id)}" class="px-2 py-1 rounded-lg text-[11px] font-semibold transition ${armed ? 'bg-rose-600 text-white' : 'bg-rose-50 hover:bg-rose-100 text-rose-700'}">${armed ? '確定' : '削除'}</button>
+            </div>
           </div>
-          <button data-del-owner="${o.id}" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold shrink-0">削除</button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-reparse-owner]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const owner = state.owners.find(o => o.id === btn.dataset.reparseOwner);
+          if (!owner) return;
+          let updatedCount = 0;
+          (owner.rows || []).forEach(r => {
+            if (!r.rawMemo) return;
+            const next = reparseRowItemsPreservingBought(r);
+            if (!itemsMatchList(r.items, next)) {
+              r.items = next;
+              updatedCount++;
+            }
+          });
+          if (updatedCount > 0) {
+            saveState();
+            renderGrid();
+            showToast(`${owner.name}: ${updatedCount}件のメモを再解析しました`);
+          } else {
+            showToast(`${owner.name}: 再解析による変更はありませんでした`);
+          }
+        });
+      });
 
       list.querySelectorAll('[data-del-owner]').forEach(btn => {
-        btn.onclick = () => {
-          state.owners = state.owners.filter(o => o.id !== btn.dataset.delOwner);
-          saveState();
-          renderFilterOptions();
-          renderOwnersModal();
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delOwner;
+          if (pendingOwnerDeleteId !== id) {
+            pendingOwnerDeleteId = id;
+            clearTimeout(pendingOwnerDeleteTimer);
+            pendingOwnerDeleteTimer = setTimeout(() => {
+              pendingOwnerDeleteId = null;
+              renderOwnersList();
+            }, 4000);
+            renderOwnersList();
+            return;
+          }
+          clearTimeout(pendingOwnerDeleteTimer);
+          pendingOwnerDeleteId = null;
+          state.owners = state.owners.filter(o => o.id !== id);
+          saveState({ push: !hasSampleData() && state.owners.length > 0 });
+          refreshFilterOptions();
+          renderOwnersList();
           renderGrid();
           showToast('所有者を削除しました');
-        };
+        });
       });
-      openModal('owners-modal');
     }
 
     function openEditModal(groupKey) {
-      const group = buildGroups().find(g => g.key === groupKey);
+      const dayMap = getDayNumberMap(getAllDayStrings());
+      cachedGroups = buildGroups(dayMap);
+      const group = cachedGroups.find(g => g.key === groupKey);
       if (!group) return;
-      document.getElementById('edit-modal-title').textContent = `${group.circle} (${formatDayLabel(group.day)} ${group.area}${group.block}${group.space})`;
-      const body = document.getElementById('edit-modal-body');
+      currentEditingGroupKey = groupKey;
 
-      body.innerHTML = group.entries.map(e => `
-        <div class="p-3 rounded-xl border border-slate-200/80 bg-slate-50 space-y-2.5">
-          <div class="font-bold text-xs text-slate-800">${escapeHtml(e.ownerName)}</div>
-          <div class="space-y-2">
-            ${(e.row.items || []).map((it, idx) => `
-              <div class="p-2 rounded-xl bg-white border border-slate-200/80 space-y-2">
-                <div class="flex items-center gap-2">
-                  <input data-f="name" data-oid="${e.ownerId}" data-rid="${e.row.id}" data-idx="${idx}" value="${escapeHtml(it.name)}" placeholder="品目名"
-                    class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400" />
-                  <button data-del-item="${e.ownerId}|${e.row.id}|${idx}" class="w-9 h-9 shrink-0 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-base leading-none flex items-center justify-center" aria-label="削除">&times;</button>
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                  <label class="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
-                    <span class="shrink-0">単価¥</span>
-                    <input data-f="price" data-oid="${e.ownerId}" data-rid="${e.row.id}" data-idx="${idx}" type="number" inputmode="numeric" value="${it.price}"
-                      class="w-full min-w-0 px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-base sm:text-xs tabular-nums text-right focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400" />
-                  </label>
-                  <label class="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
-                    <span class="shrink-0">個数</span>
-                    <input data-f="qty" data-oid="${e.ownerId}" data-rid="${e.row.id}" data-idx="${idx}" type="number" inputmode="numeric" min="1" value="${it.qty}"
-                      class="w-full min-w-0 px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-base sm:text-xs tabular-nums text-right focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400" />
-                  </label>
-                </div>
+      const title = document.getElementById('edit-modal-title');
+      title.textContent = `${formatDayLabel(group.day, dayMap)} ${group.area}${group.block}${group.space} / ${group.circle}`;
+
+      const body = document.getElementById('edit-modal-body');
+      const otherOwnersAvailable = group.entries.length > 1;
+
+      body.innerHTML = group.entries.map(e => {
+        const href = safeHref(e.row.url);
+        const hasInfo = Boolean(e.row.bookTitle || href || e.row.description || e.row.rawMemo);
+        const copyOptions = otherOwnersAvailable
+          ? group.entries
+              .filter(other => !(other.ownerId === e.ownerId && other.row.id === e.row.id))
+              .map(other => `<option value="${escapeHtml(other.ownerId)}|${escapeHtml(other.row.id)}">${escapeHtml(other.ownerName)}からコピー</option>`)
+              .join('')
+          : '';
+
+        return `
+          <div class="p-3 rounded-xl border border-slate-200/80 bg-slate-50 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-xs text-slate-800">${escapeHtml(e.ownerName)}</span>
+              <div class="flex items-center gap-1.5">
+                ${otherOwnersAvailable ? `
+                  <select data-copy-to="${escapeHtml(e.ownerId)}|${escapeHtml(e.row.id)}" class="px-2 py-1 rounded-lg border border-slate-200 bg-white text-[10px] font-semibold text-slate-700">
+                    <option value="">品目コピー...</option>
+                    ${copyOptions}
+                  </select>
+                ` : ''}
+                ${e.row.rawMemo ? `<button type="button" data-reparse-row="${escapeHtml(e.ownerId)}|${escapeHtml(e.row.id)}" class="px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 text-indigo-700 text-[10px] font-semibold transition">メモ再解析</button>` : ''}
               </div>
-            `).join('')}
+            </div>
+            ${hasInfo ? `
+              <div class="p-2 rounded-xl bg-white border border-slate-200/70 space-y-1 text-[11px] text-slate-600">
+                ${e.row.bookTitle ? `<div><span class="font-semibold text-slate-500">発行誌名:</span> ${escapeHtml(e.row.bookTitle)}</div>` : ''}
+                ${href ? `<div class="truncate"><span class="font-semibold text-slate-500">URL:</span> <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">${escapeHtml(href)}</a></div>` : ''}
+                ${e.row.description ? `<div class="whitespace-pre-wrap break-words"><span class="font-semibold text-slate-500">補足:</span> ${linkifyHtml(e.row.description)}</div>` : ''}
+                ${e.row.rawMemo ? `<div class="whitespace-pre-wrap break-words"><span class="font-semibold text-slate-500">CSV元メモ:</span>\n${linkifyHtml(e.row.rawMemo)}</div>` : ''}
+              </div>
+            ` : ''}
+            <div class="space-y-2">
+              ${(e.row.items || []).map((it, idx) => `
+                <div class="p-2 rounded-xl bg-white border border-slate-200/80 space-y-2">
+                  <div class="flex items-center gap-2">
+                    <input data-f="name" data-oid="${escapeHtml(e.ownerId)}" data-rid="${escapeHtml(e.row.id)}" data-idx="${idx}" value="${escapeHtml(it.name)}" placeholder="品目名"
+                      class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400" />
+                    <button type="button" data-del-item="${escapeHtml(e.ownerId)}|${escapeHtml(e.row.id)}|${idx}" class="w-9 h-9 shrink-0 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-base leading-none flex items-center justify-center" aria-label="削除">&times;</button>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <label class="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
+                      <span class="shrink-0">単価¥</span>
+                      <input data-f="price" data-oid="${escapeHtml(e.ownerId)}" data-rid="${escapeHtml(e.row.id)}" data-idx="${idx}" type="number" inputmode="numeric" value="${Number(it.price || 0)}"
+                        class="w-full min-w-0 px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-base sm:text-xs tabular-nums text-right focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400" />
+                    </label>
+                    <label class="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
+                      <span class="shrink-0">個数</span>
+                      <input data-f="qty" data-oid="${escapeHtml(e.ownerId)}" data-rid="${escapeHtml(e.row.id)}" data-idx="${idx}" type="number" inputmode="numeric" min="1" value="${Math.max(1, Number(it.qty || 1))}"
+                        class="w-full min-w-0 px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-base sm:text-xs tabular-nums text-right focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400" />
+                    </label>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <button type="button" data-add-item="${escapeHtml(e.ownerId)}|${escapeHtml(e.row.id)}" class="w-full py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">+ 品目を追加</button>
           </div>
-          <button data-add-item="${e.ownerId}|${e.row.id}" class="w-full py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">+ 品目を追加</button>
-        </div>
-      `).join('') + `
+        `;
+      }).join('') + `
         <div class="pt-1">
-          <button id="save-edit-btn" class="w-full sm:w-auto sm:ml-auto sm:block px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">保存して閉じる</button>
+          <button id="save-edit-btn" type="button" class="w-full sm:w-auto sm:ml-auto sm:block px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">保存して閉じる</button>
         </div>
       `;
 
+      const commitInputsToState = () => {
+        body.querySelectorAll('input[data-f][data-oid][data-rid][data-idx]').forEach(inp => {
+          const owner = state.owners.find(o => o.id === inp.dataset.oid);
+          const row = owner?.rows.find(r => r.id === inp.dataset.rid);
+          const item = row?.items?.[Number(inp.dataset.idx)];
+          if (!item) return;
+          const field = inp.dataset.f;
+          if (field === 'name') {
+            item.name = inp.value.trim();
+          } else if (field === 'price') {
+            item.price = Math.max(0, Number(inp.value || 0));
+          } else if (field === 'qty') {
+            const q = Math.max(1, Number(inp.value || 1));
+            item.qty = q;
+            item.bought = Math.min(q, Math.max(0, Number(item.bought || 0)));
+          }
+        });
+      };
+
+      body.querySelectorAll('[data-reparse-row]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [oid, rid] = btn.dataset.reparseRow.split('|');
+          const row = state.owners.find(o => o.id === oid)?.rows.find(r => r.id === rid);
+          if (!row || !row.rawMemo) return;
+          row.items = reparseRowItemsPreservingBought(row);
+          saveState();
+          renderGrid();
+          openEditModal(groupKey);
+          showToast('メモを再解析しました');
+        });
+      });
+
+      body.querySelectorAll('[data-copy-to]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          if (!sel.value) return;
+          commitInputsToState();
+          const [toOid, toRid] = sel.dataset.copyTo.split('|');
+          const [fromOid, fromRid] = sel.value.split('|');
+          const toRow = state.owners.find(o => o.id === toOid)?.rows.find(r => r.id === toRid);
+          const fromRow = state.owners.find(o => o.id === fromOid)?.rows.find(r => r.id === fromRid);
+          if (!toRow || !fromRow) return;
+          const existingKeys = new Set((toRow.items || []).map(it => `${normalizeItemNameKey(it.name)}__${Number(it.price || 0)}`));
+          let copied = 0;
+          (fromRow.items || []).forEach(it => {
+            const k = `${normalizeItemNameKey(it.name)}__${Number(it.price || 0)}`;
+            if (!existingKeys.has(k)) {
+              toRow.items.push({ name: it.name, price: Number(it.price || 0), qty: Math.max(1, Number(it.qty || 1)), bought: 0 });
+              existingKeys.add(k);
+              copied++;
+            }
+          });
+          saveState();
+          renderGrid();
+          openEditModal(groupKey);
+          showToast(copied > 0 ? `${copied}件の品目をコピーしました` : 'コピー対象の新規品目はありませんでした');
+        });
+      });
+
       body.querySelectorAll('[data-add-item]').forEach(btn => {
-        btn.onclick = () => {
+        btn.addEventListener('click', () => {
+          commitInputsToState();
           const [oid, rid] = btn.dataset.addItem.split('|');
           const row = state.owners.find(o => o.id === oid)?.rows.find(r => r.id === rid);
           if (!row) return;
-          row.items.push({ name: '新刊', price: 500, qty: 1, bought: 0 });
+          if (!Array.isArray(row.items)) row.items = [];
+          row.items.push({ name: '新刊', price: 0, qty: 1, bought: 0 });
+          saveState();
           openEditModal(groupKey);
-        };
+        });
       });
 
       body.querySelectorAll('[data-del-item]').forEach(btn => {
-        btn.onclick = () => {
-          const [oid, rid, idx] = btn.dataset.delItem.split('|');
+        btn.addEventListener('click', () => {
+          commitInputsToState();
+          const [oid, rid, idxStr] = btn.dataset.delItem.split('|');
           const row = state.owners.find(o => o.id === oid)?.rows.find(r => r.id === rid);
-          if (!row) return;
-          row.items.splice(Number(idx), 1);
+          if (!row || !Array.isArray(row.items)) return;
+          row.items.splice(Number(idxStr), 1);
+          saveState();
+          renderGrid();
           openEditModal(groupKey);
-        };
+        });
       });
 
-      document.getElementById('save-edit-btn').onclick = () => {
-        body.querySelectorAll('input[data-f]').forEach(inp => {
-          const row = state.owners.find(o => o.id === inp.dataset.oid)?.rows.find(r => r.id === inp.dataset.rid);
-          const item = row?.items[Number(inp.dataset.idx)];
-          if (!item) return;
-          if (inp.dataset.f === 'name') item.name = inp.value;
-          if (inp.dataset.f === 'price') item.price = Number(inp.value) || 0;
-          if (inp.dataset.f === 'qty') item.qty = Math.max(1, Number(inp.value) || 1);
+      const saveBtn = document.getElementById('save-edit-btn');
+      if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+          commitInputsToState();
+          saveState();
+          renderGrid();
+          closeModal('edit-modal');
+          showToast('編集内容を保存しました');
         });
-        saveState();
-        renderGrid();
-        closeModal('edit-modal');
-        showToast('保存しました');
-      };
+      }
 
       openModal('edit-modal');
     }
 
-    function restartAutoSyncTimer() {
-      if (state.autoSyncTimer) {
-        clearInterval(state.autoSyncTimer);
-        state.autoSyncTimer = null;
-      }
-      if (state.syncUrl && state.syncAuto) {
-        state.autoSyncTimer = setInterval(() => {
-          pullFromCloud(true);
-        }, 15000);
-      }
-    }
+    /* =====================================================================
+       CSV読込・出力
+       ===================================================================== */
 
-    function pullViaJSONP(url) {
-      return new Promise((resolve, reject) => {
-        const cbName = '__gas_cb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
-        const script = document.createElement('script');
-        const timeout = setTimeout(() => {
-          cleanup();
-          reject(new Error('JSONPタイムアウト'));
-        }, 12000);
-
-        function cleanup() {
-          clearTimeout(timeout);
-          delete window[cbName];
-          if (script.parentNode) script.parentNode.removeChild(script);
-        }
-
-        window[cbName] = (data) => {
-          cleanup();
-          resolve(data);
-        };
-        script.onerror = () => {
-          cleanup();
-          reject(new Error('スクリプト読込エラー'));
-        };
-        const sep = url.includes('?') ? '&' : '?';
-        script.src = `${url}${sep}action=get&callback=${cbName}&_=${Date.now()}`;
-        document.body.appendChild(script);
-      });
-    }
-
-    async function pullFromCloud(silent = false) {
-      if (!state.syncUrl) {
-        if (!silent) showToast('GASウェブアプリURLを入力してください');
-        return;
-      }
-      updateSyncDot('syncing');
+    async function decodeCSVFile(file) {
+      const buf = await file.arrayBuffer();
       try {
-        const json = await pullViaJSONP(state.syncUrl);
-        if (!json || !json.ok) {
-          throw new Error(json?.error || '不正なレスポンス');
-        }
-        if (json.data && Array.isArray(json.data.owners)) {
-          if (!silent || (json.updatedAt || 0) > state.lastSyncedAt) {
-            state.owners = json.data.owners;
-            state.lastSyncedAt = json.updatedAt || Date.now();
-            saveState(true);
-            renderFilterOptions();
-            renderGrid();
-          }
-          updateSyncInfoText(`最終受信: ${new Date(state.lastSyncedAt).toLocaleTimeString()}`);
-          if (!silent) showToast('クラウドから受信しました');
-        } else {
-          updateSyncInfoText('クラウド上にデータがありません');
-          if (!silent) showToast('クラウド上にデータがありません');
-        }
-        updateSyncDot('ok');
-      } catch (err) {
-        updateSyncDot('error');
-        updateSyncInfoText('受信エラー: ' + (err.message || err));
-        if (!silent) showToast('受信失敗: ' + (err.message || err));
-      }
-    }
-
-    async function pushToCloud(silent = false) {
-      if (!state.syncUrl) {
-        if (!silent) showToast('GASウェブアプリURLを入力してください');
-        return;
-      }
-      if (isSampleDataOnly()) {
-        if (!silent) showToast('サンプルデータのままでは送信できません');
-        return;
-      }
-      updateSyncDot('syncing');
-      try {
-        await fetch(state.syncUrl, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ data: { owners: state.owners } })
-        });
-        state.lastSyncedAt = Date.now();
-        saveState(true);
-        updateSyncDot('ok');
-        updateSyncInfoText(`最終送信: ${new Date(state.lastSyncedAt).toLocaleTimeString()}`);
-        if (!silent) showToast('送信リクエストを完了しました');
-      } catch (err) {
-        updateSyncDot('error');
-        if (!silent) showToast('送信失敗: ' + (err.message || err));
-      }
-    }
-
-    // イベント登録
-    document.querySelectorAll('[data-close]').forEach(btn => {
-      btn.onclick = () => closeModal(btn.dataset.close);
-    });
-    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-      backdrop.onclick = (e) => {
-        if (e.target === backdrop) backdrop.classList.add('hidden');
-      };
-    });
-
-    // ヘッダーボタン
-    document.getElementById('open-summary-btn').onclick = () => renderSummaryModal();
-    document.getElementById('open-owners-btn').onclick = () => renderOwnersModal();
-    document.getElementById('open-sync-btn').onclick = () => {
-      document.getElementById('sync-url-input').value = state.syncUrl;
-      document.getElementById('sync-auto-checkbox').checked = state.syncAuto;
-      updateSyncInfoText(state.lastSyncedAt ? `最終同期: ${new Date(state.lastSyncedAt).toLocaleTimeString()}` : '未同期');
-      openModal('sync-modal');
-    };
-    document.getElementById('open-import-btn').onclick = () => {
-      const replaceBox = document.getElementById('import-replace-same');
-      const removeBox = document.getElementById('import-remove-missing');
-      const removeWrap = document.getElementById('import-remove-missing-wrap');
-      removeBox.disabled = !replaceBox.checked;
-      removeWrap.classList.toggle('opacity-40', !replaceBox.checked);
-      openModal('import-modal');
-    };
-
-    // 検索＆フィルタ
-    document.getElementById('search-input').oninput = (e) => {
-      state.search = e.target.value;
-      renderGrid();
-    };
-    document.getElementById('day-filter').onchange = (e) => {
-      state.dayFilter = e.target.value;
-      renderGrid();
-    };
-    document.getElementById('area-filter').onchange = (e) => {
-      state.areaFilter = e.target.value;
-      renderGrid();
-    };
-    document.getElementById('owner-filter').onchange = (e) => {
-      state.ownerFilter = e.target.value;
-      renderGrid();
-    };
-    document.getElementById('status-filter').onchange = (e) => {
-      state.statusFilter = e.target.value;
-      renderGrid();
-    };
-    document.getElementById('color-all-btn').onclick = () => {
-      state.enabledColors = new Set(Object.keys(COLOR_LABELS));
-      renderColorFilters();
-      renderGrid();
-    };
-    document.getElementById('color-exclude-7-btn').onclick = () => {
-      state.enabledColors = new Set(Object.keys(COLOR_LABELS).filter(c => c !== '7'));
-      renderColorFilters();
-      renderGrid();
-    };
-
-    // CSV読み込み（UTF-8 / Shift_JIS自動判別・購入情報を保持する差分更新対応）
-    document.getElementById('import-replace-same').onchange = (e) => {
-      const removeBox = document.getElementById('import-remove-missing');
-      const removeWrap = document.getElementById('import-remove-missing-wrap');
-      removeBox.disabled = !e.target.checked;
-      removeWrap.classList.toggle('opacity-40', !e.target.checked);
-    };
-
-    document.getElementById('confirm-import-btn').onclick = () => {
-      const fileInput = document.getElementById('import-file-input');
-      const file = fileInput.files?.[0];
-      if (!file) {
-        showToast('CSVファイルを選択してください');
-        return;
-      }
-      const ownerInput = document.getElementById('import-owner-name');
-      const ownerName = ownerInput.value.trim() || file.name.replace(/\.csv$/i, '') || '所有者';
-      const replaceSame = document.getElementById('import-replace-same').checked;
-      const removeMissing = document.getElementById('import-remove-missing').checked;
-
-      const reader = new FileReader();
-      reader.onerror = () => {
-        showToast('ファイルの読み込みに失敗しました');
-      };
-      reader.onload = (ev) => {
+        return new TextDecoder('utf-8', { fatal: true }).decode(buf);
+      } catch (_) {
         try {
-          const buf = ev.target.result;
-          let text = '';
-          try {
-            text = new TextDecoder('utf-8', { fatal: true }).decode(buf);
-          } catch (_) {
-            text = new TextDecoder('shift_jis').decode(buf);
-          }
-          const rows = parseComiketCSV(text);
-          if (rows.length === 0) {
-            showToast('Circle行が見つかりませんでした');
+          return new TextDecoder('shift_jis').decode(buf);
+        } catch (err) {
+          return new TextDecoder('utf-8').decode(buf);
+        }
+      }
+    }
+
+    function exportMergedCSV() {
+      const dayMap = getDayNumberMap(getAllDayStrings());
+      const groups = buildGroups(dayMap);
+      const header = ['日程', '地区', 'ブロック', 'スペース', 'サークル名', '執筆者名', '色区分', '所有者', '品目名', '単価', '必要数', '購入済', '小計', '状態', '発行誌名', 'URL', '補足説明', 'CSV元メモ'];
+
+      const csvCell = (val) => {
+        const s = String(val ?? '');
+        if (/[",\r\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+        return s;
+      };
+
+      const lines = [header.map(csvCell).join(',')];
+      groups.forEach(g => {
+        const dayStr = formatDayLabel(g.day, dayMap);
+        g.entries.forEach(e => {
+          const items = (e.row.items && e.row.items.length > 0) ? e.row.items : [{ name: '', price: 0, qty: 1, bought: 0 }];
+          items.forEach(it => {
+            const p = Number(it.price || 0);
+            const q = Math.max(1, Number(it.qty || 1));
+            const b = Math.min(q, Math.max(0, Number(it.bought || 0)));
+            const rowVals = [
+              dayStr,
+              g.area,
+              g.block,
+              g.space,
+              g.circle,
+              g.author,
+              colorLabel(e.row.color),
+              e.ownerName,
+              it.name,
+              p,
+              q,
+              b,
+              p * q,
+              b >= q ? '購入完了' : '未購入',
+              e.row.bookTitle || '',
+              e.row.url || '',
+              e.row.description || '',
+              e.row.rawMemo || ''
+            ];
+            lines.push(rowVals.map(csvCell).join(','));
+          });
+        });
+      });
+
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `comiket_merged_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('CSVファイルを出力しました');
+    }
+
+    /* =====================================================================
+       イベント登録・初期化
+       ===================================================================== */
+
+    function bindEvents() {
+      // モーダル閉じる（×ボタン＆背景タップ＆Escキー）
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal(modal.id);
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach(m => closeModal(m.id));
+        }
+      });
+
+      // ヘッダーボタン
+      document.getElementById('open-summary-btn').addEventListener('click', openSummaryModal);
+      document.getElementById('open-owners-btn').addEventListener('click', () => {
+        pendingOwnerDeleteId = null;
+        resetConfirmArmed = false;
+        const resetBtn = document.getElementById('reset-sample-btn');
+        if (resetBtn) resetBtn.textContent = 'サンプルに戻す';
+        renderOwnersList();
+        openModal('owners-modal');
+      });
+      document.getElementById('open-sync-btn').addEventListener('click', () => {
+        document.getElementById('sync-url-input').value = state.syncUrl || '';
+        document.getElementById('sync-auto-checkbox').checked = Boolean(state.autoSync);
+        setSyncStatus(state.lastSyncedAt > 0 ? 'ok' : 'idle');
+        openModal('sync-modal');
+      });
+      document.getElementById('open-import-btn').addEventListener('click', () => {
+        document.getElementById('import-file-input').value = '';
+        openModal('import-modal');
+      });
+
+      // 検索・プルダウンフィルタ
+      document.getElementById('search-input').addEventListener('input', renderGrid);
+      document.getElementById('day-filter').addEventListener('change', renderGrid);
+      document.getElementById('area-filter').addEventListener('change', renderGrid);
+      document.getElementById('owner-filter').addEventListener('change', renderGrid);
+      document.getElementById('status-filter').addEventListener('change', renderGrid);
+
+      // 色区分クイックボタン
+      document.getElementById('color-all-btn').addEventListener('click', () => {
+        selectedColors = new Set(ALL_COLOR_KEYS);
+        renderColorFilterChips();
+        renderGrid();
+      });
+      document.getElementById('color-exclude-7-btn').addEventListener('click', () => {
+        selectedColors = new Set(ALL_COLOR_KEYS.filter(k => k !== '7'));
+        renderColorFilterChips();
+        renderGrid();
+      });
+
+      // 差分更新チェックボックス連動
+      const replaceChk = document.getElementById('import-replace-same');
+      const removeMissingChk = document.getElementById('import-remove-missing');
+      const removeMissingWrap = document.getElementById('import-remove-missing-wrap');
+      const syncRemoveWrap = () => {
+        const enabled = replaceChk.checked;
+        removeMissingChk.disabled = !enabled;
+        removeMissingWrap.classList.toggle('opacity-40', !enabled);
+        if (!enabled) removeMissingChk.checked = false;
+      };
+      replaceChk.addEventListener('change', syncRemoveWrap);
+      syncRemoveWrap();
+
+      // CSV読み込み確定
+      document.getElementById('confirm-import-btn').addEventListener('click', async () => {
+        const fileInput = document.getElementById('import-file-input');
+        const ownerInput = document.getElementById('import-owner-name');
+        const file = fileInput.files?.[0];
+        if (!file) {
+          showToast('CSVファイルを選択してください');
+          return;
+        }
+
+        const ownerName = ownerInput.value.trim() || file.name.replace(/\.csv$/i, '') || '自分';
+        try {
+          const text = await decodeCSVFile(file);
+          const parsedRows = parseComiketCSV(text);
+          if (parsedRows.length === 0) {
+            showToast('有効なCircle行が見つかりませんでした');
             return;
           }
 
-          const existingIdx = replaceSame
-            ? state.owners.findIndex(o => o.name.trim() === ownerName)
-            : -1;
+          const replaceSame = replaceChk.checked;
+          const removeMissing = removeMissingChk.checked;
+          const existing = state.owners.find(o => o.name.trim() === ownerName);
 
-          let toastMsg = '';
-          let diffResult = null;
-          let shouldPush = true;
-
-          if (existingIdx >= 0 && !isSampleOwner(state.owners[existingIdx])) {
-            const existing = state.owners[existingIdx];
-            const merged = mergeOwnerRows(existing.rows, rows, { removeMissing });
-            diffResult = merged.diff;
-
-            state.owners[existingIdx] = {
-              ...existing,
-              name: ownerName,
-              fileName: file.name,
-              rows: merged.rows
-            };
-            shouldPush = merged.hasChanges;
-
-            if (merged.hasChanges) {
-              const parts = [];
-              if (diffResult.added.length > 0) parts.push(`追加${diffResult.added.length}`);
-              if (diffResult.updated.length > 0) parts.push(`変更${diffResult.updated.length}`);
-              if (diffResult.removed.length > 0) parts.push(`削除${diffResult.removed.length}`);
-              toastMsg = `${ownerName}を差分更新（${parts.join('・')}）`;
+          if (existing && replaceSame) {
+            if (isSampleOwner(existing)) {
+              existing.rows = parsedRows;
+              existing.fileName = file.name;
+              existing.isSample = false;
+              saveState();
+              refreshFilterOptions();
+              renderGrid();
+              closeModal('import-modal');
+              showToast(`${ownerName} のサンプルデータを ${parsedRows.length}件で置換しました`);
             } else {
-              toastMsg = `${ownerName}: 変更なし（既存データを維持）`;
+              const merged = mergeOwnerRows(existing.rows || [], parsedRows, { removeMissing });
+              existing.rows = merged.rows;
+              existing.fileName = file.name;
+              const hasChanges =
+                merged.diff.added.length > 0 ||
+                merged.diff.updated.length > 0 ||
+                merged.diff.removed.length > 0;
+              if (hasChanges) {
+                saveState();
+              } else {
+                saveState({ push: false });
+              }
+              refreshFilterOptions();
+              renderGrid();
+              closeModal('import-modal');
+              openDiffModal(ownerName, merged.diff);
+              showToast(hasChanges ? `${ownerName} を差分更新しました` : `${ownerName}: 変更はありませんでした`);
             }
-          } else if (existingIdx >= 0) {
-            // サンプル所有者の置き換え時はサンプル行を残さない
-            state.owners[existingIdx] = {
-              id: state.owners[existingIdx].id,
-              name: ownerName,
-              fileName: file.name,
-              rows
-            };
-            toastMsg = `${ownerName} のサンプルを実CSV（${rows.length}件）に置換しました`;
           } else {
             state.owners.push({
               id: uid(),
               name: ownerName,
               fileName: file.name,
-              rows
+              isSample: false,
+              rows: parsedRows
             });
-            toastMsg = `${ownerName} のCSV（${rows.length}件）を読み込みました`;
-          }
-
-          fileInput.value = '';
-          ownerInput.value = '';
-          saveState(!shouldPush);
-          renderFilterOptions();
-          renderGrid();
-          closeModal('import-modal');
-          showToast(toastMsg);
-          if (diffResult) {
-            renderDiffModal(ownerName, diffResult);
+            saveState();
+            refreshFilterOptions();
+            renderGrid();
+            closeModal('import-modal');
+            showToast(`${ownerName}: ${parsedRows.length}件を読み込みました`);
           }
         } catch (err) {
           console.error('CSV import failed:', err);
-          showToast('CSV解析エラー: ' + (err.message || err));
+          showToast(`CSV読込エラー: ${err.message}`);
         }
-      };
-      reader.readAsArrayBuffer(file);
-    };
-
-    // サンプルデータへ戻す（クラウドへの誤上書きを防ぐためskipPush=true）
-    document.getElementById('reset-sample-btn').onclick = () => {
-      loadSampleData();
-      state.dayFilter = 'ALL';
-      state.areaFilter = 'ALL';
-      state.ownerFilter = 'ALL';
-      state.statusFilter = 'ALL';
-      saveState(true);
-      renderFilterOptions();
-      renderOwnersModal();
-      renderGrid();
-      showToast('サンプルデータに戻しました（クラウドへは未送信）');
-    };
-
-    // 統合CSV出力（UTF-8 BOM付き）
-    document.getElementById('export-csv-btn').onclick = () => {
-      const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const dayMap = getDayNumberMap();
-      const lines = [
-        ['日程', '地区', 'ブロック', 'スペース', 'サークル', '作家', '色区分', '所有者', '品目', '必要数', '購入数', '合計金額'].map(csvCell).join(',')
-      ];
-      buildGroups().forEach(g => {
-        const stats = getGroupStats(g);
-        const dayLabel = formatDayLabel(g.day, dayMap);
-        const colors = Array.from(g.colors).join('/');
-        const owners = g.owners.map(o => o.name).join('/');
-        const itemsText = buildMergedItems(g)
-          .map(m => `${m.name}${m.price > 0 ? `(¥${m.price})` : ''}×${m.totalQty}`)
-          .join(' / ');
-        lines.push([
-          dayLabel,
-          g.area,
-          g.block,
-          g.space,
-          g.circle,
-          g.author,
-          colors,
-          owners,
-          itemsText,
-          stats.totalQty,
-          stats.boughtQty,
-          stats.totalPrice
-        ].map(csvCell).join(','));
       });
-      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'comiket_merged.csv';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    };
 
-    document.getElementById('sync-save-btn').onclick = () => {
-      state.syncUrl = document.getElementById('sync-url-input').value.trim();
-      state.syncAuto = document.getElementById('sync-auto-checkbox').checked;
-      saveState(true);
-      restartAutoSyncTimer();
-      showToast('同期設定を保存しました');
-    };
-    document.getElementById('sync-pull-btn').onclick = () => {
-      state.syncUrl = document.getElementById('sync-url-input').value.trim();
-      pullFromCloud(false);
-    };
-    document.getElementById('sync-push-btn').onclick = () => {
-      state.syncUrl = document.getElementById('sync-url-input').value.trim();
-      pushToCloud(false);
-    };
+      // CSV出力
+      document.getElementById('export-csv-btn').addEventListener('click', exportMergedCSV);
 
-    // 初期化
-    const hasLocal = loadState();
-    if (!hasLocal) {
-      loadSampleData();
+      // サンプルに戻す（2段階確認でconfirm()不使用）
+      const resetBtn = document.getElementById('reset-sample-btn');
+      resetBtn.addEventListener('click', () => {
+        if (!resetConfirmArmed) {
+          resetConfirmArmed = true;
+          resetBtn.textContent = 'もう一度押して確定';
+          clearTimeout(resetConfirmTimer);
+          resetConfirmTimer = setTimeout(() => {
+            resetConfirmArmed = false;
+            resetBtn.textContent = 'サンプルに戻す';
+          }, 4000);
+          return;
+        }
+        clearTimeout(resetConfirmTimer);
+        resetConfirmArmed = false;
+        resetBtn.textContent = 'サンプルに戻す';
+        state.owners = createSampleOwners();
+        // サンプルデータを誤ってクラウドへ送信しない
+        saveState({ push: false });
+        refreshFilterOptions();
+        renderOwnersList();
+        renderGrid();
+        showToast('サンプルデータに戻しました（クラウド未送信）');
+      });
+
+      // クラウド同期モーダル操作
+      document.getElementById('sync-save-btn').addEventListener('click', () => {
+        state.syncUrl = document.getElementById('sync-url-input').value.trim();
+        state.autoSync = document.getElementById('sync-auto-checkbox').checked;
+        saveState({ push: false });
+        restartAutoSyncTimer();
+        showToast('同期設定を保存しました');
+      });
+      document.getElementById('sync-pull-btn').addEventListener('click', () => {
+        state.syncUrl = document.getElementById('sync-url-input').value.trim();
+        saveState({ push: false });
+        pullFromCloud({ silent: false });
+      });
+      document.getElementById('sync-push-btn').addEventListener('click', () => {
+        state.syncUrl = document.getElementById('sync-url-input').value.trim();
+        saveState({ push: false });
+        pushToCloud({ silent: false });
+      });
     }
-    renderColorFilters();
-    renderFilterOptions();
-    renderGrid();
-    if (state.syncUrl && state.syncAuto) {
-      pullFromCloud(true);
+
+    async function initApp() {
+      loadState();
+      bindEvents();
+      renderColorFilterChips();
+
+      if (state.owners.length > 0) {
+        refreshFilterOptions();
+        renderGrid();
+        if (state.syncUrl && state.autoSync) {
+          pullFromCloud({ silent: true });
+        }
+      } else if (state.syncUrl) {
+        // 初回アクセス時はまずクラウド受信を試行し、サンプル上書き事故を防ぐ
+        setSyncStatus('syncing', '初回受信中...');
+        const loaded = await pullFromCloud({ silent: true, isInit: true });
+        if (!loaded && state.owners.length === 0) {
+          state.owners = createSampleOwners();
+          saveState({ push: false });
+          refreshFilterOptions();
+          renderGrid();
+          setSyncStatus('idle', 'サンプル表示中（CSV読込で同期開始）');
+        }
+      } else {
+        state.owners = createSampleOwners();
+        saveState({ push: false });
+        refreshFilterOptions();
+        renderGrid();
+      }
+
       restartAutoSyncTimer();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
     }
   </script>
 </body>
