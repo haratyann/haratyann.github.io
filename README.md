@@ -1,1 +1,0 @@
-# haratyann.github.io
