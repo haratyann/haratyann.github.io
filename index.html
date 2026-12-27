@@ -1,10 +1,1741 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' https://tailcat.dev https://tc304a.ipn.dev wss://tc304a.ipn.dev; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="theme-color" content="#243b53">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
-<title>コミケ共同購入</title><script src="/release/2dd780abb2394d2a9754011832070251/wasm_exec.js" integrity="sha256-DJSfSZb5qJaY5LXFht4yJJw7abe6rbZNIgBzzASsuhQ=" defer></script>  <script type="module" crossorigin src="/assets/index-D6GYlJdr.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CDnr8Tlp.css">
-  <script src="/assets/recovery-80d2f703d32d6c7b94d7.js" defer integrity="sha256-gNL3A9MtbHuU1zL4alUmD1GNVDoyOoNfcm2uuVsHYnM="></script>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>コミケWebカタログ CSVマネージャー</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* カスタムスクロールバー */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
 </head>
-<body><div id="root"><p>起動できない場合は端末データを削除せず、オンラインで元のサイト・招待リンクを開き直してください。<a id="recovery-entry" hidden>アプリの保存資産を修復</a></p></div></body></html>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ヘッダー -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+          </svg>
+        </div>
+        <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">コミケCSVマネージャー</h1>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="open-sync-btn" type="button" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition shadow-sm" title="スプレッドシート同期設定">
+          <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-slate-300"></span>
+          <span>同期</span>
+        </button>
+        <button id="open-stats-btn" type="button" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition shadow-sm" title="集計・予算を見る">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>集計</span>
+        </button>
+        <button id="open-import-btn" type="button" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium transition shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          <span class="hidden sm:inline">CSV追加読込</span>
+          <span class="sm:hidden">読込</span>
+        </button>
+        <button id="open-export-btn" type="button" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span class="hidden sm:inline">CSV出力</span>
+          <span class="sm:hidden">出力</span>
+        </button>
+        <button id="open-owners-btn" type="button" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition shadow-sm" title="読み込み済みCSV管理">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span id="owner-count-badge" class="text-xs font-semibold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="max-w-7xl w-full mx-auto px-2 sm:px-4 lg:px-6 py-3 sm:py-5 flex-1 space-y-3 sm:space-y-4">
+
+    <!-- フィルタ・検索・ビュー切替パネル -->
+    <section class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm space-y-2.5">
+      <!-- 1行目: 検索＋セレクト群 -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+        <div class="col-span-2 sm:col-span-3 lg:col-span-2 relative">
+          <input id="search-input" type="text" placeholder="サークル名・作家・スペース・品目..." class="w-full pl-8 pr-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+          <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+
+        <select id="filter-owner" class="w-full px-2.5 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="">すべての所有者</option>
+        </select>
+
+        <select id="filter-day" class="w-full px-2.5 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="">すべての曜日</option>
+        </select>
+
+        <select id="filter-area" class="w-full px-2.5 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="">すべての地区</option>
+        </select>
+
+        <select id="filter-status" class="w-full px-2.5 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="">すべての状態</option>
+          <option value="unbought">未購入あり</option>
+          <option value="bought">全購入済み</option>
+          <option value="shared">共通サークルのみ</option>
+          <option value="nonstandard">友人・別表記あり</option>
+        </select>
+      </div>
+
+      <!-- 2行目: チェック区分クイックフィルタ（複数選択・除外トグル） -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="color-filter-bar"></div>
+
+      <!-- 3行目: 並び替え・リセット・ビュー切替 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+        <div class="flex items-center gap-2">
+          <select id="sort-select" class="px-2.5 py-1 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="space">配置順（曜日→地区→ブロック→番号）</option>
+            <option value="color">優先度（色番号）順</option>
+            <option value="name">サークル名順</option>
+            <option value="priceDesc">予算が高い順</option>
+          </select>
+          <button id="reset-filters-btn" type="button" class="px-2.5 py-1 text-xs text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition">
+            リセット
+          </button>
+          <span id="filtered-count" class="text-xs text-slate-500 font-medium"></span>
+        </div>
+
+        <div class="inline-flex rounded-lg border border-slate-300 p-0.5 bg-slate-50">
+          <button id="view-card-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            カード(2列)
+          </button>
+          <button id="view-table-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            テーブル
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- コンテンツ表示領域 -->
+    <section id="content-area"></section>
+
+    <!-- 空状態 -->
+    <div id="empty-state" class="hidden bg-white rounded-xl border border-slate-200 p-10 text-center">
+      <p class="text-slate-500 text-sm">条件に一致するサークルが見つかりませんでした。</p>
+    </div>
+
+  </main>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <!-- CSV追加読込モーダル -->
+  <div id="import-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-900">CSVを追加読み込み</h2>
+        <button data-close-modal="import-modal" type="button" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">所有者名（例：自分、友人A）</label>
+          <input id="import-owner-name" type="text" placeholder="例: 友人A" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <p class="text-[11px] text-slate-500 mt-1">※「自分」または最初に読み込んだ人が管理者となります。</p>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">文字コード</label>
+          <select id="import-encoding" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="UTF-8">UTF-8（Webカタログ標準）</option>
+            <option value="Shift_JIS">Shift_JIS（旧カタログ・Excel等）</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">CSVファイルを選択</label>
+          <input id="import-file-input" type="file" accept=".csv,text/csv" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button data-close-modal="import-modal" type="button" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg">キャンセル</button>
+        <button id="confirm-import-btn" type="button" class="px-4 py-2 text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-sm">読み込む</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CSV出力モーダル -->
+  <div id="export-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-900">CSVエクスポート</h2>
+        <button data-close-modal="export-modal" type="button" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">出力する所有者</label>
+          <select id="export-owner-select" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">文字コード</label>
+          <select id="export-encoding" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+            <option value="UTF-8">UTF-8</option>
+            <option value="UTF-8-BOM">UTF-8（BOM付き / Excel向け）</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button data-close-modal="export-modal" type="button" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg">キャンセル</button>
+        <button id="confirm-export-btn" type="button" class="px-4 py-2 text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-sm">ダウンロード</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 所有者管理モーダル -->
+  <div id="owners-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-900">読み込み済みCSV管理</h2>
+        <button data-close-modal="owners-modal" type="button" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg">✕</button>
+      </div>
+      <div id="owners-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+      <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+        <button id="reset-sample-btn" type="button" class="text-xs text-rose-600 hover:underline">サンプルデータに戻す</button>
+        <button data-close-modal="owners-modal" type="button" class="px-4 py-1.5 text-sm bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 集計・予算モーダル（別ページ表示） -->
+  <div id="stats-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-900">集計・予算サマリー</h2>
+        <button data-close-modal="stats-modal" type="button" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+          <div class="text-[11px] font-medium text-slate-500">サークル数（統合後）</div>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="stat-circles" class="text-2xl font-bold text-slate-900">0</span>
+            <span id="stat-shared" class="text-[11px] font-medium text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded-full">共通 0</span>
+          </div>
+          <div id="stat-days" class="mt-2 flex flex-wrap gap-1"></div>
+        </div>
+
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+          <div class="text-[11px] font-medium text-slate-500">購入進捗（必要数）</div>
+          <div class="mt-1 flex items-baseline gap-1.5">
+            <span id="stat-bought-items" class="text-2xl font-bold text-emerald-600">0</span>
+            <span class="text-xs text-slate-500">/ <span id="stat-total-items">0</span> 点</span>
+          </div>
+          <div class="mt-2 w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+            <div id="stat-progress-bar" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+          <div class="text-[11px] font-medium text-slate-500">予算合計（概算）</div>
+          <div id="stat-budget-total" class="mt-1 text-2xl font-bold text-slate-900">¥0</div>
+          <div class="mt-1 text-[11px] text-slate-500">支払済: <span id="stat-budget-paid" class="font-semibold text-emerald-600">¥0</span></div>
+        </div>
+
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+          <div class="text-[11px] font-medium text-slate-500">残り予算（未購入分）</div>
+          <div id="stat-budget-remain" class="mt-1 text-2xl font-bold text-rose-600">¥0</div>
+          <div class="mt-1 text-[11px] text-slate-500">残り: <span id="stat-remain-items" class="font-semibold text-slate-700">0</span> 点</div>
+        </div>
+      </div>
+      <div class="flex justify-end pt-2 border-t border-slate-100">
+        <button data-close-modal="stats-modal" type="button" class="px-4 py-1.5 text-sm bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- クラウド同期モーダル（Googleスプレッドシート + GAS） -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-900">スプレッドシート同期設定</h2>
+        <button data-close-modal="sync-modal" type="button" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">GASウェブアプリURL</label>
+          <input id="sync-url-input" type="url" placeholder="https://script.google.com/macros/s/..../exec" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+          <span class="text-xs font-medium text-slate-700">15秒ごとの自動受信</span>
+          <input id="sync-auto-toggle" type="checkbox" class="rounded text-indigo-600">
+        </div>
+        <div class="text-[11px] text-slate-500" id="sync-last-info">未同期</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="sync-pull-btn" type="button" class="px-3 py-2 text-xs font-medium bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-lg shadow-sm">今すぐ受信（読込）</button>
+          <button id="sync-push-btn" type="button" class="px-3 py-2 text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-sm">今すぐ送信（上書）</button>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button data-close-modal="sync-modal" type="button" class="px-4 py-1.5 text-sm text-slate-600 hover:bg-slate-100 rounded-lg">閉じる</button>
+        <button id="sync-save-btn" type="button" class="px-4 py-1.5 text-sm font-medium bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-sm">設定を保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- サークル・品目編集モーダル -->
+  <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div class="min-w-0">
+          <div id="edit-modal-space" class="text-xs font-semibold text-indigo-600"></div>
+          <h2 id="edit-modal-title" class="text-base font-bold text-slate-900 truncate"></h2>
+        </div>
+        <button data-close-modal="edit-modal" type="button" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg shrink-0">✕</button>
+      </div>
+      <div id="edit-modal-body" class="p-4 overflow-y-auto space-y-4 flex-1"></div>
+      <div class="px-4 py-3 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+        <div id="edit-add-friend-area" class="flex items-center gap-2"></div>
+        <div class="flex items-center gap-2 ml-auto">
+          <button data-close-modal="edit-modal" type="button" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-200 rounded-lg">キャンセル</button>
+          <button id="save-edit-btn" type="button" class="px-4 py-2 text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-sm">変更を保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 定数・状態管理・ユーティリティ
+    // =========================================================
+    const STORAGE_KEY = 'comiket_csv_manager_v1';
+
+    const COLOR_LABELS = {
+      '1': { label: '優先度高', dot: 'bg-rose-500', badge: 'bg-rose-50 text-rose-700 border-rose-200' },
+      '2': { label: '優先度低', dot: 'bg-amber-400', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
+      '3': { label: '弟の', dot: 'bg-blue-500', badge: 'bg-blue-50 text-blue-700 border-blue-200' },
+      '5': { label: '色5', dot: 'bg-teal-500', badge: 'bg-teal-50 text-teal-700 border-teal-200' },
+      '6': { label: '身内', dot: 'bg-purple-500', badge: 'bg-purple-50 text-purple-700 border-purple-200' },
+      '7': { label: '不参加', dot: 'bg-slate-400', badge: 'bg-slate-100 text-slate-600 border-slate-300' },
+      '0': { label: '未設定', dot: 'bg-slate-300', badge: 'bg-slate-50 text-slate-500 border-slate-200' },
+    };
+
+    const DAY_ORDER = {
+      '1日目': 1, '2日目': 2, '3日目': 3, '4日目': 4,
+      '火': 1, '水': 2, '木': 3, '金': 4, '土': 5, '日': 6, '月': 7
+    };
+
+    const OWNER_PALETTE = [
+      'bg-indigo-50 text-indigo-700 border-indigo-200',
+      'bg-emerald-50 text-emerald-700 border-emerald-200',
+      'bg-rose-50 text-rose-700 border-rose-200',
+      'bg-amber-50 text-amber-800 border-amber-200',
+      'bg-sky-50 text-sky-700 border-sky-200',
+      'bg-purple-50 text-purple-700 border-purple-200',
+    ];
+
+    const state = {
+      owners: [],
+      viewMode: 'card',
+      colorFilterSet: new Set(['1', '2', '3', '5', '6', '7', '0']),
+      editingGroupKey: null,
+      editingDrafts: [],
+      syncUrl: 'https://script.google.com/macros/s/AKfycbzafTKU3JnE0q_2qD17so_XgwxAFtb0lFZd6-yn8sneHH-x6tFIrzogljrKHqKvo5F8jA/exec',
+      syncAuto: true,
+      lastSyncAt: 0,
+      autoSyncTimer: null,
+    };
+
+    function uid() {
+      return 'id_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeDigits(str) {
+      return String(str ?? '').replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0));
+    }
+
+    function getCol(raw, idx) {
+      return raw && idx < raw.length ? String(raw[idx] ?? '') : '';
+    }
+
+    function ensureMinColumns(raw, minLen) {
+      const arr = Array.isArray(raw) ? raw.slice() : [];
+      while (arr.length < minLen) arr.push('');
+      return arr;
+    }
+
+    function isOwnerAdmin(owner) {
+      if (!owner) return false;
+      if (owner.name === '自分') return true;
+      return state.owners.length > 0 && state.owners[0].id === owner.id;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 2400);
+    }
+
+    function saveState(skipCloud = false) {
+      try {
+        const payload = {
+          owners: state.owners,
+          viewMode: state.viewMode,
+          colorFilter: Array.from(state.colorFilterSet),
+          syncUrl: state.syncUrl,
+          syncAuto: state.syncAuto,
+          lastSyncAt: state.lastSyncAt,
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        if (!skipCloud && state.syncUrl && state.syncAuto) {
+          pushToCloud(true);
+        }
+      } catch (err) {
+        console.error('saveState failed:', err);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        if (!Array.isArray(data.owners)) return false;
+        state.owners = data.owners;
+        state.viewMode = data.viewMode === 'table' ? 'table' : 'card';
+        state.colorFilterSet = new Set(Array.isArray(data.colorFilter) ? data.colorFilter : ['1', '2', '3', '5', '6', '7', '0']);
+        state.syncUrl = data.syncUrl || 'https://script.google.com/macros/s/AKfycbzafTKU3JnE0q_2qD17so_XgwxAFtb0lFZd6-yn8sneHH-x6tFIrzogljrKHqKvo5F8jA/exec';
+        state.syncAuto = data.syncAuto !== undefined ? Boolean(data.syncAuto) : true;
+        state.lastSyncAt = Number(data.lastSyncAt) || 0;
+        return state.owners.length > 0;
+      } catch (err) {
+        console.error('loadState failed:', err);
+        return false;
+      }
+    }
+
+    function loadSampleData() {
+      const header = ['Header', 'ComicMarketCD-ROMCatalog', 'ComicMarket109', 'UTF-8', 'Web 1.109.1'];
+      const makeRec = (cols, memo, isAdmin) => {
+        const raw = ensureMinColumns(cols, 26);
+        raw[17] = memo;
+        const parsed = parseMemoToItems(memo, isAdmin);
+        return { id: uid(), raw, items: parsed.items, nonStandardLines: parsed.nonStandardLines };
+      };
+
+      state.owners = [
+        {
+          id: uid(),
+          name: '自分',
+          badgeClass: OWNER_PALETTE[0],
+          visible: true,
+          header,
+          fileName: 'sample_me.csv',
+          records: [
+            makeRec(['Circle', '1001', '1', '100', '1', '火', '西', 'あ', '01a', '221', '星空ファクトリー', 'ホシゾラ', '星野', '新刊セット'], '新刊セット：1500,1500\nアクスタ：800', true),
+            makeRec(['Circle', '1002', '2', '120', '5', '水', '東', 'Ａ', '12b', '222', 'デジタル工房α', 'デジタルコウボウ', '田中', '既刊'], '既刊：500', true),
+            makeRec(['Circle', '1003', '1', '210', '8', '木', '西', 'め', '19a', '221', 'クロネコ模型店', 'クロネコ', '佐藤', '新刊'], '2500/2500', true),
+            makeRec(['Circle', '1004', '7', '300', '2', '木', '東', 'Ｍ', '30a', '912', 'サンプル不参加', 'フサンカ', '鈴木', ''], '欠席', true),
+          ]
+        },
+        {
+          id: uid(),
+          name: '友人A',
+          badgeClass: OWNER_PALETTE[1],
+          visible: true,
+          header,
+          fileName: 'sample_friendA.csv',
+          records: [
+            makeRec(['Circle', '1001', '1', '100', '1', '火', '西', 'あ', '01a', '221', '星空ファクトリー', 'ホシゾラ', '星野', '新刊セット'], '新刊セット：1500', false),
+            makeRec(['Circle', '1002', '2', '120', '5', '水', '東', 'Ａ', '12b', '222', 'デジタル工房α', 'デジタルコウボウ', '田中', '既刊'], '既刊：500', false),
+            makeRec(['Circle', '1003', '1', '210', '8', '木', '西', 'め', '19a', '221', 'クロネコ模型店', 'クロネコ', '佐藤', '新刊'], 'グッズ多分買う', false),
+          ]
+        }
+      ];
+      saveState(true);
+    }
+
+    // =========================================================
+    // クラウド同期（Googleスプレッドシート + GAS）
+    // =========================================================
+    function updateSyncDot(status) {
+      const dot = document.getElementById('sync-status-dot');
+      if (!dot) return;
+      if (status === 'ok') dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+      else if (status === 'syncing') dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+      else if (status === 'error') dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+      else dot.className = 'w-2 h-2 rounded-full bg-slate-300';
+    }
+
+    function updateSyncInfoText() {
+      const el = document.getElementById('sync-last-info');
+      if (!el) return;
+      if (state.lastSyncAt > 0) {
+        el.textContent = '最終同期: ' + new Date(state.lastSyncAt).toLocaleString('ja-JP');
+      } else {
+        el.textContent = '未同期';
+      }
+    }
+
+    function restartAutoSyncTimer() {
+      if (state.autoSyncTimer) {
+        clearInterval(state.autoSyncTimer);
+        state.autoSyncTimer = null;
+      }
+      if (state.syncUrl && state.syncAuto) {
+        updateSyncDot('ok');
+        state.autoSyncTimer = setInterval(() => {
+          pullFromCloud(true);
+        }, 15000);
+      } else {
+        updateSyncDot(state.syncUrl ? 'ok' : 'idle');
+      }
+    }
+
+    async function pullFromCloud(silent = false) {
+      if (!state.syncUrl) {
+        if (!silent) showToast('GASウェブアプリURLを入力してください');
+        return;
+      }
+      updateSyncDot('syncing');
+
+      const applyJson = (json) => {
+        if (!json || !json.ok) throw new Error((json && json.error) || '取得エラー');
+        if (json.data && Array.isArray(json.data.owners)) {
+          if (!silent || json.updatedAt > state.lastSyncAt) {
+            state.owners = json.data.owners;
+            state.lastSyncAt = json.updatedAt || Date.now();
+            saveState(true);
+            renderAll();
+            updateSyncInfoText();
+            if (!silent) showToast('スプレッドシートから受信しました');
+          }
+        } else if (!silent) {
+          showToast('スプレッドシートにまだデータがありません');
+        }
+        updateSyncDot('ok');
+      };
+
+      try {
+        const sep = state.syncUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${state.syncUrl}${sep}action=get&_=${Date.now()}`, { redirect: 'follow' });
+        const json = await res.json();
+        applyJson(json);
+      } catch (err) {
+        // CORS等でfetchが失敗した場合はJSONPで再試行
+        try {
+          const json = await fetchViaJsonp(state.syncUrl);
+          applyJson(json);
+        } catch (jsonpErr) {
+          console.error('pullFromCloud failed:', err, jsonpErr);
+          updateSyncDot('error');
+          if (!silent) showToast('受信失敗: ' + (jsonpErr.message || err.message || err));
+        }
+      }
+    }
+
+    function fetchViaJsonp(baseUrl) {
+      return new Promise((resolve, reject) => {
+        const cbName = 'comiketSyncCb_' + Math.random().toString(36).slice(2, 10);
+        const script = document.createElement('script');
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error('タイムアウト'));
+        }, 10000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = (data) => {
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = () => {
+          cleanup();
+          reject(new Error('スクリプト読込エラー'));
+        };
+
+        const sep = baseUrl.includes('?') ? '&' : '?';
+        script.src = `${baseUrl}${sep}action=get&callback=${cbName}&_=${Date.now()}`;
+        document.head.appendChild(script);
+      });
+    }
+
+    async function pushToCloud(silent = false) {
+      if (!state.syncUrl) {
+        if (!silent) showToast('GASウェブアプリURLを入力してください');
+        return;
+      }
+      updateSyncDot('syncing');
+      try {
+        await fetch(state.syncUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ data: { owners: state.owners } }),
+        });
+        state.lastSyncAt = Date.now();
+        saveState(true);
+        updateSyncInfoText();
+        updateSyncDot('ok');
+        if (!silent) showToast('スプレッドシートへ送信しました');
+      } catch (err) {
+        console.error('pushToCloud failed:', err);
+        updateSyncDot('error');
+        if (!silent) showToast('送信失敗: ' + (err.message || err));
+      }
+    }
+
+    // =========================================================
+    // CSVパーサー / シリアライザー (RFC 4180準拠・改行対応)
+    // =========================================================
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+      const str = String(text ?? '').replace(/^\uFEFF/, '');
+
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        const next = str[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"') {
+            if (next === '"') {
+              field += '"';
+              i++;
+            } else {
+              inQuotes = false;
+            }
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(field);
+            field = '';
+          } else if (ch === '\r') {
+            if (next === '\n') i++;
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = '';
+          } else if (ch === '\n') {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += ch;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function serializeCSVRow(row) {
+      return row.map(val => {
+        const s = String(val ?? '');
+        if (/[",\r\n]/.test(s)) {
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+        return s;
+      }).join(',');
+    }
+
+    // =========================================================
+    // メモ欄パーサー・シリアライザー
+    // =========================================================
+    function isStandardMemoLine(line) {
+      const norm = normalizeDigits(line.trim()).replace(/：/g, ':').replace(/[、，]/g, ',');
+      if (!norm) return true;
+      // パターン1: 品目名：数値(,数値...)
+      if (/^[^:]+:\s*\d+(?:\s*,\s*\d+)*$/.test(norm)) return true;
+      // パターン2: 数値(,数値...)
+      if (/^\d+(?:\s*,\s*\d+)*$/.test(norm)) return true;
+      return false;
+    }
+
+    function parseMemoToItems(memoText, isAdmin) {
+      const items = [];
+      const nonStandardLines = [];
+      if (!memoText) return { items, nonStandardLines };
+
+      const lines = String(memoText).split(/\r\n|\n|\r/);
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+
+        const norm = normalizeDigits(line).replace(/：/g, ':').replace(/[、，]/g, ',');
+
+        // 友人の場合、指定フォーマット外は購入枠に追加せず別表記として退避
+        if (!isAdmin && !isStandardMemoLine(line)) {
+          nonStandardLines.push(line);
+          continue;
+        }
+
+        // 欠席
+        if (/^(欠席|不参加)$/.test(line)) {
+          items.push({ id: uid(), genre: '欠席', price: 0, note: line, isAbsent: true, bought: false });
+          continue;
+        }
+
+        // 無料
+        if (/^無料$/.test(line)) {
+          items.push({ id: uid(), genre: '無料', price: 0, note: '無料', isAbsent: false, bought: false });
+          continue;
+        }
+
+        // 品目名:価格1,価格2... または 品目名:（金額未定）
+        const colonIdx = norm.indexOf(':');
+        if (colonIdx !== -1) {
+          const genre = norm.slice(0, colonIdx).trim() || '購入品';
+          const rest = norm.slice(colonIdx + 1).trim();
+          if (!rest) {
+            items.push({ id: uid(), genre, price: 0, note: '金額未定', isAbsent: false, bought: false });
+            continue;
+          }
+          const parts = rest.split(',').map(p => p.trim()).filter(Boolean);
+          for (const p of parts) {
+            if (/^\d+$/.test(p)) {
+              items.push({ id: uid(), genre, price: Number(p), note: '', isAbsent: false, bought: false });
+            } else {
+              const m = p.match(/^(\d+)\s*(.*)$/);
+              if (m) {
+                items.push({ id: uid(), genre, price: Number(m[1]), note: m[2] || '', isAbsent: false, bought: false });
+              } else {
+                items.push({ id: uid(), genre, price: 0, note: p, isAbsent: false, bought: false });
+              }
+            }
+          }
+          continue;
+        }
+
+        // 数値のみ / カンマ区切り数値
+        if (/^\d+(?:\s*,\s*\d+)*$/.test(norm)) {
+          const parts = norm.split(',').map(p => p.trim()).filter(Boolean);
+          for (const p of parts) {
+            items.push({ id: uid(), genre: '購入品', price: Number(p), note: '', isAbsent: false, bought: false });
+          }
+          continue;
+        }
+
+        // スラッシュ区切り (例: 2500/2000(グッズ)/5000(クッション))
+        if (norm.includes('/')) {
+          const parts = norm.split('/').map(p => p.trim()).filter(Boolean);
+          for (const p of parts) {
+            const m = p.match(/^(\d+)\s*(?:\(([^)]+)\))?(.*)$/);
+            if (m) {
+              const gName = (m[2] || m[3] || '').trim() || '購入品';
+              items.push({ id: uid(), genre: gName, price: Number(m[1]), note: '', isAbsent: false, bought: false });
+            } else {
+              items.push({ id: uid(), genre: p, price: 0, note: p, isAbsent: false, bought: false });
+            }
+          }
+          continue;
+        }
+
+        // その他（例: 4000 OR 22000, 新刊1.2 1100 など）
+        items.push({ id: uid(), genre: line, price: 0, note: line, isAbsent: false, bought: false });
+      }
+
+      return { items, nonStandardLines };
+    }
+
+    function itemsToMemoString(items, nonStandardLines = []) {
+      const lines = [];
+      const grouped = new Map();
+
+      for (const it of items) {
+        if (it.isAbsent) {
+          lines.push(it.note || '欠席');
+          continue;
+        }
+        const genre = (it.genre || '').trim() || '購入品';
+        const price = Number(it.price) || 0;
+        if (price > 0) {
+          if (!grouped.has(genre)) grouped.set(genre, []);
+          grouped.get(genre).push(price);
+        } else {
+          lines.push(it.note ? `${genre}：${it.note}` : `${genre}：`);
+        }
+      }
+
+      for (const [genre, prices] of grouped.entries()) {
+        lines.push(`${genre}：${prices.join(',')}`);
+      }
+      for (const ns of nonStandardLines) {
+        if (ns && ns.trim()) lines.push(ns.trim());
+      }
+      return lines.join('\n');
+    }
+
+    // =========================================================
+    // 共通サークル統合＆品目マージ
+    // =========================================================
+    function buildGroups() {
+      const map = new Map();
+
+      for (const owner of state.owners) {
+        if (!owner.visible) continue;
+        const adminFlag = isOwnerAdmin(owner);
+
+        for (const rec of owner.records) {
+          const serial = getCol(rec.raw, 1).trim();
+          const day = getCol(rec.raw, 5).trim();
+          const area = getCol(rec.raw, 6).trim();
+          const block = getCol(rec.raw, 7).trim();
+          const space = getCol(rec.raw, 8).trim();
+          const name = getCol(rec.raw, 10).trim();
+          const kana = getCol(rec.raw, 11).trim();
+          const author = getCol(rec.raw, 12).trim();
+          const book = getCol(rec.raw, 13).trim();
+
+          const key = serial ? `S:${serial}` : `K:${day}|${area}|${block}|${space}|${name}`;
+
+          if (!map.has(key)) {
+            map.set(key, {
+              key,
+              serial,
+              day,
+              area,
+              block,
+              space,
+              name,
+              kana,
+              author,
+              book,
+              entries: [],
+              mergedItems: [],
+              isShared: false,
+              hasNonStandardFriend: false,
+              totalRequired: 0,
+              totalBought: 0,
+              totalPrice: 0,
+            });
+          }
+
+          const g = map.get(key);
+          g.entries.push({ owner, isAdmin: adminFlag, record: rec });
+          if (!adminFlag && rec.nonStandardLines && rec.nonStandardLines.length > 0) {
+            g.hasNonStandardFriend = true;
+          }
+        }
+      }
+
+      for (const g of map.values()) {
+        const ownerIds = new Set(g.entries.map(e => e.owner.id));
+        g.isShared = ownerIds.size > 1;
+
+        const itemMap = new Map();
+        for (const e of g.entries) {
+          for (const it of e.record.items) {
+            const mKey = `${it.genre}|${it.price}|${it.isAbsent ? 1 : 0}|${it.note || ''}`;
+            if (!itemMap.has(mKey)) {
+              itemMap.set(mKey, {
+                key: mKey,
+                genre: it.genre,
+                price: Number(it.price) || 0,
+                note: it.note || '',
+                isAbsent: Boolean(it.isAbsent),
+                required: 0,
+                bought: 0,
+                ownerCounts: {},
+                refs: [],
+              });
+            }
+            const m = itemMap.get(mKey);
+            m.required += 1;
+            if (it.bought) m.bought += 1;
+            m.ownerCounts[e.owner.name] = (m.ownerCounts[e.owner.name] || 0) + 1;
+            m.refs.push(it);
+          }
+        }
+
+        g.mergedItems = Array.from(itemMap.values());
+        for (const m of g.mergedItems) {
+          if (m.isAbsent) continue;
+          g.totalRequired += m.required;
+          g.totalBought += m.bought;
+          g.totalPrice += m.price * m.required;
+        }
+      }
+
+      return Array.from(map.values());
+    }
+
+    function applyMergedCounterAction(groupKey, itemKey, action) {
+      const groups = buildGroups();
+      const g = groups.find(x => x.key === groupKey);
+      if (!g) return;
+      const m = g.mergedItems.find(x => x.key === itemKey);
+      if (!m) return;
+
+      if (action === 'inc') {
+        const unbought = m.refs.find(r => !r.bought);
+        if (unbought) unbought.bought = true;
+      } else if (action === 'dec') {
+        const boughtList = m.refs.filter(r => r.bought);
+        if (boughtList.length > 0) boughtList[boughtList.length - 1].bought = false;
+      } else if (action === 'all') {
+        const target = !(m.bought >= m.required);
+        for (const r of m.refs) r.bought = target;
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    // =========================================================
+    // レンダリング
+    // =========================================================
+    function renderAll() {
+      const allGroups = buildGroups();
+
+      // セレクトボックスの選択肢更新
+      const ownerSel = document.getElementById('filter-owner');
+      const curOwner = ownerSel.value;
+      ownerSel.innerHTML = `<option value="">すべての所有者</option>` +
+        state.owners.map(o => `<option value="${o.id}">${escapeHtml(o.name)}</option>`).join('');
+      ownerSel.value = curOwner;
+
+      const daySet = new Set();
+      const areaSet = new Set();
+      const colorCounts = { '1': 0, '2': 0, '3': 0, '5': 0, '6': 0, '7': 0, '0': 0 };
+      const dayCounts = {};
+
+      for (const g of allGroups) {
+        if (g.day) {
+          daySet.add(g.day);
+          dayCounts[g.day] = (dayCounts[g.day] || 0) + 1;
+        }
+        if (g.area) areaSet.add(g.area);
+        const colorsInGroup = new Set(g.entries.map(e => {
+          const c = getCol(e.record.raw, 2).trim();
+          return COLOR_LABELS[c] ? c : '0';
+        }));
+        colorsInGroup.forEach(c => { colorCounts[c] = (colorCounts[c] || 0) + 1; });
+      }
+
+      const daySel = document.getElementById('filter-day');
+      const curDay = daySel.value;
+      daySel.innerHTML = `<option value="">すべての曜日</option>` +
+        Array.from(daySet).sort((a, b) => (DAY_ORDER[a] || 99) - (DAY_ORDER[b] || 99)).map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+      daySel.value = curDay;
+
+      const areaSel = document.getElementById('filter-area');
+      const curArea = areaSel.value;
+      areaSel.innerHTML = `<option value="">すべての地区</option>` +
+        Array.from(areaSet).sort().map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+      areaSel.value = curArea;
+
+      // 曜日クイックバッジ
+      const statDays = document.getElementById('stat-days');
+      statDays.innerHTML = Object.keys(dayCounts).sort((a, b) => (DAY_ORDER[a] || 99) - (DAY_ORDER[b] || 99)).map(d => {
+        const active = curDay === d;
+        return `<button type="button" data-quick-day="${escapeHtml(d)}" class="px-1.5 py-0.5 rounded text-[10px] font-semibold border transition ${active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">${escapeHtml(d)} ${dayCounts[d]}</button>`;
+      }).join('');
+
+      // チェック区分クイックフィルタ（複数選択＆特定色除外トグル）
+      const bar = document.getElementById('color-filter-bar');
+      const allKeys = ['1', '2', '3', '5', '6', '7', '0'];
+      const selectedCount = allKeys.filter(k => state.colorFilterSet.has(k)).length;
+      const isAllSelected = selectedCount === allKeys.length;
+      const isHideAbsentOnly = selectedCount === allKeys.length - 1 && !state.colorFilterSet.has('7');
+
+      const quickButtonsHTML = `
+        <button type="button" data-color-preset="all" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border transition ${isAllSelected ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
+          全表示 <span class="text-[10px] opacity-80">${allGroups.length}</span>
+        </button>
+        <button type="button" data-color-preset="hide7" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border transition ${isHideAbsentOnly ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}" title="7:不参加だけを除外して表示">
+          不参加を除外
+        </button>
+      `;
+
+      const chipButtonsHTML = allKeys.map(key => {
+        const info = COLOR_LABELS[key];
+        const isOn = state.colorFilterSet.has(key);
+        const cls = isOn
+          ? 'border-slate-300 bg-white text-slate-800 shadow-sm hover:bg-slate-50'
+          : 'border-dashed border-slate-200 bg-slate-100 text-slate-400 line-through opacity-60 hover:opacity-80';
+        return `<button type="button" data-color-chip="${key}" title="${isOn ? 'クリックで非表示' : 'クリックで表示'}" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition ${cls}"><span class="w-2.5 h-2.5 rounded-full ${isOn ? info.dot : 'bg-slate-300'}"></span><span>${key}:${info.label}</span><span class="text-[10px] font-semibold opacity-75">${colorCounts[key]}</span></button>`;
+      }).join('');
+
+      bar.innerHTML = quickButtonsHTML + chipButtonsHTML;
+
+      // フィルタリング
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const ownerF = ownerSel.value;
+      const dayF = daySel.value;
+      const areaF = areaSel.value;
+      const statusF = document.getElementById('filter-status').value;
+      const sortKey = document.getElementById('sort-select').value;
+      const colorSet = state.colorFilterSet;
+
+      const filtered = allGroups.filter(g => {
+        if (ownerF && !g.entries.some(e => e.owner.id === ownerF)) return false;
+        if (dayF && g.day !== dayF) return false;
+        if (areaF && g.area !== areaF) return false;
+
+        // 複数色フィルタ
+        if (colorSet.size === 0) return false;
+        const hasSelectedColor = g.entries.some(e => {
+          const c = getCol(e.record.raw, 2).trim();
+          return colorSet.has(COLOR_LABELS[c] ? c : '0');
+        });
+        if (!hasSelectedColor) return false;
+
+        if (statusF === 'shared' && !g.isShared) return false;
+        if (statusF === 'nonstandard' && !g.hasNonStandardFriend) return false;
+        if (statusF === 'unbought' && g.totalBought >= g.totalRequired) return false;
+        if (statusF === 'bought' && (g.totalRequired === 0 || g.totalBought < g.totalRequired)) return false;
+
+        if (q) {
+          const hay = [
+            g.day, g.area, g.block, g.space, g.name, g.kana, g.author, g.book,
+            ...g.mergedItems.map(m => m.genre + ' ' + m.note),
+            ...g.entries.map(e => (e.record.nonStandardLines || []).join(' '))
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      // ソート
+      filtered.sort((a, b) => {
+        if (sortKey === 'name') return a.name.localeCompare(b.name, 'ja');
+        if (sortKey === 'priceDesc') return b.totalPrice - a.totalPrice;
+        if (sortKey === 'color') {
+          const ac = Math.min(...a.entries.map(e => Number(getCol(e.record.raw, 2)) || 99));
+          const bc = Math.min(...b.entries.map(e => Number(getCol(e.record.raw, 2)) || 99));
+          if (ac !== bc) return ac - bc;
+        }
+        // 配置順
+        const ad = DAY_ORDER[a.day] || 99;
+        const bd = DAY_ORDER[b.day] || 99;
+        if (ad !== bd) return ad - bd;
+        if (a.area !== b.area) return a.area.localeCompare(b.area, 'ja');
+        if (a.block !== b.block) return a.block.localeCompare(b.block, 'ja');
+        return a.space.localeCompare(b.space, 'ja', { numeric: true });
+      });
+
+      // ダッシュボード集計（表示対象）
+      let totalItems = 0, boughtItems = 0, budgetTotal = 0, budgetPaid = 0, sharedCount = 0;
+      for (const g of filtered) {
+        if (g.isShared) sharedCount++;
+        for (const m of g.mergedItems) {
+          if (m.isAbsent) continue;
+          totalItems += m.required;
+          boughtItems += m.bought;
+          budgetTotal += m.price * m.required;
+          budgetPaid += m.price * m.bought;
+        }
+      }
+      const remainItems = Math.max(0, totalItems - boughtItems);
+      const remainBudget = Math.max(0, budgetTotal - budgetPaid);
+      const pct = totalItems > 0 ? Math.round((boughtItems / totalItems) * 100) : 0;
+
+      document.getElementById('owner-count-badge').textContent = state.owners.length;
+      document.getElementById('stat-circles').textContent = filtered.length;
+      document.getElementById('stat-shared').textContent = `共通 ${sharedCount}`;
+      document.getElementById('stat-bought-items').textContent = boughtItems;
+      document.getElementById('stat-total-items').textContent = totalItems;
+      document.getElementById('stat-progress-bar').style.width = `${pct}%`;
+      document.getElementById('stat-budget-total').textContent = `¥${budgetTotal.toLocaleString()}`;
+      document.getElementById('stat-budget-paid').textContent = `¥${budgetPaid.toLocaleString()}`;
+      document.getElementById('stat-budget-remain').textContent = `¥${remainBudget.toLocaleString()}`;
+      document.getElementById('stat-remain-items').textContent = remainItems;
+      document.getElementById('filtered-count').textContent = `${filtered.length} 件表示`;
+
+      // ビュー切替ボタン状態
+      const cardBtn = document.getElementById('view-card-btn');
+      const tableBtn = document.getElementById('view-table-btn');
+      if (state.viewMode === 'card') {
+        cardBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-white text-indigo-700 shadow-sm';
+        tableBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900';
+      } else {
+        tableBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-white text-indigo-700 shadow-sm';
+        cardBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900';
+      }
+
+      const contentArea = document.getElementById('content-area');
+      const emptyState = document.getElementById('empty-state');
+
+      if (filtered.length === 0) {
+        contentArea.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      if (state.viewMode === 'card') {
+        contentArea.innerHTML = renderCardView(filtered);
+      } else {
+        contentArea.innerHTML = renderTableView(filtered);
+      }
+    }
+
+    function renderCardView(groups) {
+      const cards = groups.map(g => {
+        const primaryColor = getCol(g.entries[0].record.raw, 2).trim();
+        const cInfo = COLOR_LABELS[primaryColor] || COLOR_LABELS['0'];
+        const isDone = g.totalRequired > 0 && g.totalBought >= g.totalRequired;
+
+        const ownersHTML = g.entries.map(e => {
+          const hasNs = !e.isAdmin && e.record.nonStandardLines && e.record.nonStandardLines.length > 0;
+          if (hasNs) {
+            const nsTitle = escapeHtml(e.record.nonStandardLines.join(' / '));
+            return `<span title="別表記メモ: ${nsTitle}" class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium border bg-amber-50 text-amber-800 border-amber-300">⚠ ${escapeHtml(e.owner.name)}</span>`;
+          }
+          return `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium border ${e.owner.badgeClass}">${escapeHtml(e.owner.name)}</span>`;
+        }).join('');
+
+        const mergedItemsHTML = g.mergedItems.map(m => {
+          const mDone = m.bought >= m.required;
+          const breakdown = Object.entries(m.ownerCounts).map(([n, c]) => `${n}:${c}`).join(' / ');
+          const priceLabel = m.price > 0 ? `¥${m.price.toLocaleString()}` : (m.note || '未定');
+          return `
+            <div class="p-1.5 rounded-lg border ${m.isAbsent ? 'bg-slate-100 border-slate-200 opacity-60 line-through' : (mDone ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200')} space-y-1">
+              <div class="flex items-start justify-between gap-1">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-semibold text-slate-800 truncate">${escapeHtml(m.genre)}</div>
+                  <div class="flex flex-wrap items-center gap-1 mt-0.5">
+                    <span class="text-[11px] font-bold ${mDone ? 'text-emerald-700' : 'text-slate-700'}">${escapeHtml(priceLabel)}</span>
+                    ${m.required > 1 ? `<span class="text-[10px] font-bold bg-indigo-100 text-indigo-700 px-1 rounded">×${m.required}</span>` : ''}
+                    <span class="text-[9px] text-slate-500">${escapeHtml(breakdown)}</span>
+                  </div>
+                </div>
+              </div>
+              ${!m.isAbsent ? `
+                <div class="flex items-center gap-1 pt-0.5">
+                  <button type="button" data-counter-action="dec" data-group-key="${escapeHtml(g.key)}" data-item-key="${escapeHtml(m.key)}" class="w-8 h-8 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold text-sm flex items-center justify-center active:bg-slate-100">−</button>
+                  <div class="flex-1 text-center text-xs font-bold ${mDone ? 'text-emerald-700' : 'text-slate-800'}">${m.bought}/${m.required}</div>
+                  <button type="button" data-counter-action="inc" data-group-key="${escapeHtml(g.key)}" data-item-key="${escapeHtml(m.key)}" class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm flex items-center justify-center active:bg-indigo-700">＋</button>
+                  <button type="button" data-counter-action="all" data-group-key="${escapeHtml(g.key)}" data-item-key="${escapeHtml(m.key)}" class="px-1.5 h-8 rounded-lg text-[10px] font-semibold border ${mDone ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300'}">${mDone ? '済' : '全'}</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="bg-white rounded-xl border ${isDone ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'} shadow-sm p-2.5 flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-1">
+              <div class="flex flex-wrap items-center gap-1 min-w-0">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-white">${escapeHtml(g.day)} ${escapeHtml(g.area)}${escapeHtml(g.block)}-${escapeHtml(g.space)}</span>
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium border ${cInfo.badge}"><span class="w-1.5 h-1.5 rounded-full ${cInfo.dot}"></span>${escapeHtml(cInfo.label)}</span>
+              </div>
+              <button type="button" data-edit-group="${escapeHtml(g.key)}" class="p-1 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg shrink-0" title="編集">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+              </button>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-tight truncate">${escapeHtml(g.name)}</h3>
+              <div class="text-[10px] text-slate-500 truncate">${escapeHtml(g.author || '')}</div>
+              <div class="flex flex-wrap gap-1 mt-1">${ownersHTML}</div>
+            </div>
+            <div class="space-y-1.5 flex-1">${mergedItemsHTML || '<div class="text-[10px] text-slate-400 py-1">品目メモなし</div>'}</div>
+          </article>
+        `;
+      }).join('');
+
+      return `<div class="grid grid-cols-2 gap-2 sm:gap-3">${cards}</div>`;
+    }
+
+    function renderTableView(groups) {
+      const rows = groups.map(g => {
+        const primaryColor = getCol(g.entries[0].record.raw, 2).trim();
+        const cInfo = COLOR_LABELS[primaryColor] || COLOR_LABELS['0'];
+
+        const ownersHTML = g.entries.map(e => {
+          const hasNs = !e.isAdmin && e.record.nonStandardLines && e.record.nonStandardLines.length > 0;
+          if (hasNs) {
+            return `<span title="別表記: ${escapeHtml(e.record.nonStandardLines.join(' / '))}" class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium border bg-amber-50 text-amber-800 border-amber-300">⚠ ${escapeHtml(e.owner.name)}</span>`;
+          }
+          return `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium border ${e.owner.badgeClass}">${escapeHtml(e.owner.name)}</span>`;
+        }).join(' ');
+
+        const itemsHTML = g.mergedItems.map(m => {
+          const mDone = m.bought >= m.required;
+          const priceLabel = m.price > 0 ? `¥${m.price.toLocaleString()}` : (m.note || '未定');
+          return `
+            <div class="flex items-center justify-between gap-2 py-0.5 ${m.isAbsent ? 'opacity-50 line-through' : ''}">
+              <div class="text-xs truncate">
+                <span class="font-medium">${escapeHtml(m.genre)}</span>
+                <span class="text-slate-600 ml-1">${escapeHtml(priceLabel)}</span>
+                ${m.required > 1 ? `<span class="text-[10px] font-bold text-indigo-700 ml-1">×${m.required}</span>` : ''}
+              </div>
+              ${!m.isAbsent ? `
+                <div class="inline-flex items-center gap-1 shrink-0">
+                  <button type="button" data-counter-action="dec" data-group-key="${escapeHtml(g.key)}" data-item-key="${escapeHtml(m.key)}" class="w-6 h-6 rounded border border-slate-300 bg-white text-xs font-bold">−</button>
+                  <span class="text-xs font-semibold w-8 text-center ${mDone ? 'text-emerald-700' : ''}">${m.bought}/${m.required}</span>
+                  <button type="button" data-counter-action="inc" data-group-key="${escapeHtml(g.key)}" data-item-key="${escapeHtml(m.key)}" class="w-6 h-6 rounded bg-indigo-600 text-white text-xs font-bold">＋</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <tr class="hover:bg-slate-50 border-b border-slate-100">
+            <td class="px-3 py-2 whitespace-nowrap text-xs font-bold text-slate-800">${escapeHtml(g.day)} ${escapeHtml(g.area)}${escapeHtml(g.block)}-${escapeHtml(g.space)}</td>
+            <td class="px-3 py-2 whitespace-nowrap"><span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium border ${cInfo.badge}"><span class="w-1.5 h-1.5 rounded-full ${cInfo.dot}"></span>${escapeHtml(cInfo.label)}</span></td>
+            <td class="px-3 py-2 text-xs">
+              <div class="font-bold text-slate-900">${escapeHtml(g.name)}</div>
+              <div class="text-[11px] text-slate-500">${escapeHtml(g.author || '')}</div>
+            </td>
+            <td class="px-3 py-2 whitespace-nowrap text-xs space-x-1">${ownersHTML}</td>
+            <td class="px-3 py-2 min-w-[220px]">${itemsHTML || '<span class="text-xs text-slate-400">メモなし</span>'}</td>
+            <td class="px-3 py-2 whitespace-nowrap text-right">
+              <button type="button" data-edit-group="${escapeHtml(g.key)}" class="px-2 py-1 text-xs font-medium text-indigo-600 hover:bg-indigo-50 rounded-lg border border-indigo-200">編集</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-600">
+              <tr>
+                <th class="px-3 py-2">配置</th>
+                <th class="px-3 py-2">区分</th>
+                <th class="px-3 py-2">サークル</th>
+                <th class="px-3 py-2">所有者</th>
+                <th class="px-3 py-2">品目・購入状況</th>
+                <th class="px-3 py-2 text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 編集モーダル（自分と同じ内容にコピー＆友人の購入を追加）
+    // =========================================================
+    function openEditModal(groupKey) {
+      const groups = buildGroups();
+      const g = groups.find(x => x.key === groupKey);
+      if (!g) return;
+
+      state.editingGroupKey = groupKey;
+      state.editingDrafts = g.entries.map(e => ({
+        ownerId: e.owner.id,
+        ownerName: e.owner.name,
+        ownerBadge: e.owner.badgeClass,
+        isAdmin: e.isAdmin,
+        recordId: e.record.id,
+        isNew: false,
+        color: getCol(e.record.raw, 2).trim() || '0',
+        baseRaw: e.record.raw.slice(),
+        items: e.record.items.map(i => ({ ...i })),
+        nonStandardLines: (e.record.nonStandardLines || []).slice(),
+      }));
+
+      document.getElementById('edit-modal-space').textContent = `${g.day} ${g.area}${g.block}-${g.space}`;
+      document.getElementById('edit-modal-title').textContent = g.name;
+      renderEditModalBody();
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function renderEditModalBody() {
+      const body = document.getElementById('edit-modal-body');
+      const adminDraft = state.editingDrafts.find(d => d.isAdmin);
+
+      body.innerHTML = state.editingDrafts.map((d, dIdx) => {
+        const itemsRows = d.items.map((it, iIdx) => `
+          <div class="flex items-center gap-1.5">
+            <input type="text" data-draft-idx="${dIdx}" data-item-idx="${iIdx}" data-field="genre" value="${escapeHtml(it.genre)}" placeholder="品目名" class="flex-1 min-w-0 px-2 py-1 text-xs border border-slate-300 rounded-md">
+            <input type="number" data-draft-idx="${dIdx}" data-item-idx="${iIdx}" data-field="price" value="${it.price || ''}" placeholder="金額" class="w-20 px-2 py-1 text-xs border border-slate-300 rounded-md">
+            <label class="inline-flex items-center gap-1 text-[11px] text-slate-600 shrink-0">
+              <input type="checkbox" data-draft-idx="${dIdx}" data-item-idx="${iIdx}" data-field="bought" ${it.bought ? 'checked' : ''} class="rounded text-indigo-600">済
+            </label>
+            <button type="button" data-del-item="${dIdx}:${iIdx}" class="p-1 text-rose-500 hover:bg-rose-50 rounded">✕</button>
+          </div>
+        `).join('');
+
+        const colorOpts = Object.entries(COLOR_LABELS).map(([k, v]) =>
+          `<option value="${k}" ${d.color === k ? 'selected' : ''}>${k}: ${v.label}</option>`
+        ).join('');
+
+        const nsHTML = d.nonStandardLines.length > 0
+          ? `<div class="text-[11px] bg-amber-50 border border-amber-200 text-amber-800 px-2 py-1 rounded">別表記メモ: ${escapeHtml(d.nonStandardLines.join(' / '))}</div>`
+          : '';
+
+        const copyBtn = (!d.isAdmin && adminDraft)
+          ? `<button type="button" data-copy-from-admin="${dIdx}" class="px-2 py-1 text-[11px] font-medium bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-md">自分と同じ内容にする</button>`
+          : '';
+
+        return `
+          <div class="border border-slate-200 rounded-xl p-3 space-y-2 bg-slate-50/50">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-xs font-bold border ${d.ownerBadge}">${escapeHtml(d.ownerName)}${d.isAdmin ? ' (管理者)' : ''}</span>
+                <select data-draft-color="${dIdx}" class="px-2 py-0.5 text-xs border border-slate-300 rounded-md bg-white">${colorOpts}</select>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${copyBtn}
+                <button type="button" data-add-item="${dIdx}" class="px-2 py-1 text-[11px] font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-md">+ 品目追加</button>
+              </div>
+            </div>
+            ${nsHTML}
+            <div class="space-y-1.5">${itemsRows || '<div class="text-xs text-slate-400">品目が登録されていません</div>'}</div>
+          </div>
+        `;
+      }).join('');
+
+      // 未登録の友人を追加するセレクトボックス
+      const addArea = document.getElementById('edit-add-friend-area');
+      const existingOwnerIds = new Set(state.editingDrafts.map(d => d.ownerId));
+      const availableOwners = state.owners.filter(o => !existingOwnerIds.has(o.id));
+      if (availableOwners.length > 0) {
+        addArea.innerHTML = `
+          <select id="edit-add-friend-select" class="px-2 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
+            ${availableOwners.map(o => `<option value="${o.id}">${escapeHtml(o.name)}</option>`).join('')}
+          </select>
+          <button id="edit-add-friend-btn" type="button" class="px-2.5 py-1.5 text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg">+ 友人の購入を追加</button>
+        `;
+      } else {
+        addArea.innerHTML = '';
+      }
+    }
+
+    function saveEditModal() {
+      for (const d of state.editingDrafts) {
+        const owner = state.owners.find(o => o.id === d.ownerId);
+        if (!owner) continue;
+
+        const cleanItems = d.items.filter(it => (it.genre && it.genre.trim()) || (it.price && it.price > 0));
+        const newMemo = itemsToMemoString(cleanItems, d.nonStandardLines);
+
+        if (d.isNew) {
+          const newRaw = ensureMinColumns(d.baseRaw, 26);
+          newRaw[2] = d.color;
+          newRaw[17] = newMemo;
+          owner.records.push({
+            id: uid(),
+            raw: newRaw,
+            items: cleanItems,
+            nonStandardLines: d.nonStandardLines
+          });
+        } else {
+          const rec = owner.records.find(r => r.id === d.recordId);
+          if (!rec) continue;
+          rec.raw[2] = d.color;
+          rec.raw[17] = newMemo;
+          rec.items = cleanItems;
+          rec.nonStandardLines = d.nonStandardLines;
+        }
+      }
+
+      document.getElementById('edit-modal').classList.add('hidden');
+      saveState();
+      renderAll();
+      showToast('変更を保存しました');
+    }
+
+    // =========================================================
+    // イベント登録
+    // =========================================================
+    function bindEvents() {
+      // モーダル開閉
+      document.getElementById('open-sync-btn').addEventListener('click', () => {
+        document.getElementById('sync-url-input').value = state.syncUrl || '';
+        document.getElementById('sync-auto-toggle').checked = state.syncAuto;
+        updateSyncInfoText();
+        document.getElementById('sync-modal').classList.remove('hidden');
+      });
+
+      document.getElementById('sync-save-btn').addEventListener('click', () => {
+        state.syncUrl = document.getElementById('sync-url-input').value.trim();
+        state.syncAuto = document.getElementById('sync-auto-toggle').checked;
+        saveState(true);
+        restartAutoSyncTimer();
+        document.getElementById('sync-modal').classList.add('hidden');
+        showToast('同期設定を保存しました');
+      });
+
+      document.getElementById('sync-pull-btn').addEventListener('click', () => {
+        state.syncUrl = document.getElementById('sync-url-input').value.trim();
+        pullFromCloud(false);
+      });
+
+      document.getElementById('sync-push-btn').addEventListener('click', () => {
+        state.syncUrl = document.getElementById('sync-url-input').value.trim();
+        pushToCloud(false);
+      });
+
+      document.getElementById('open-stats-btn').addEventListener('click', () => {
+        document.getElementById('stats-modal').classList.remove('hidden');
+      });
+
+      document.getElementById('open-import-btn').addEventListener('click', () => {
+        document.getElementById('import-modal').classList.remove('hidden');
+      });
+
+      document.getElementById('open-export-btn').addEventListener('click', () => {
+        const sel = document.getElementById('export-owner-select');
+        sel.innerHTML = state.owners.map(o => `<option value="${o.id}">${escapeHtml(o.name)} (${escapeHtml(o.fileName)})</option>`).join('');
+        document.getElementById('export-modal').classList.remove('hidden');
+      });
+
+      document.getElementById('open-owners-btn').addEventListener('click', () => {
+        renderOwnersList();
+        document.getElementById('owners-modal').classList.remove('hidden');
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById(btn.getAttribute('data-close-modal')).classList.add('hidden');
+        });
+      });
+
+      // CSV読み込み確定
+      document.getElementById('confirm-import-btn').addEventListener('click', () => {
+        const fileInput = document.getElementById('import-file-input');
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) {
+          showToast('CSVファイルを選択してください');
+          return;
+        }
+        const ownerName = document.getElementById('import-owner-name').value.trim() || `所有者${state.owners.length + 1}`;
+        const encoding = document.getElementById('import-encoding').value;
+
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const rows = parseCSV(ev.target.result);
+            if (rows.length < 2) {
+              showToast('有効なサークル行が見つかりませんでした');
+              return;
+            }
+            const header = rows[0];
+            const isAdmin = ownerName === '自分' || state.owners.length === 0;
+            const records = rows.slice(1)
+              .filter(r => r.some(cell => cell.trim() !== ''))
+              .map(r => {
+                const raw = ensureMinColumns(r, 26);
+                const parsed = parseMemoToItems(getCol(raw, 17), isAdmin);
+                return { id: uid(), raw, items: parsed.items, nonStandardLines: parsed.nonStandardLines };
+              });
+
+            state.owners.push({
+              id: uid(),
+              name: ownerName,
+              badgeClass: OWNER_PALETTE[state.owners.length % OWNER_PALETTE.length],
+              visible: true,
+              header,
+              fileName: file.name,
+              records
+            });
+
+            fileInput.value = '';
+            document.getElementById('import-owner-name').value = '';
+            document.getElementById('import-modal').classList.add('hidden');
+            saveState();
+            renderAll();
+            showToast(`${ownerName} のCSV（${records.length}件）を読み込みました`);
+          } catch (err) {
+            console.error(err);
+            showToast('CSVの解析に失敗しました');
+          }
+        };
+        reader.readAsText(file, encoding);
+      });
+
+      // CSVエクスポート確定
+      document.getElementById('confirm-export-btn').addEventListener('click', () => {
+        const ownerId = document.getElementById('export-owner-select').value;
+        const owner = state.owners.find(o => o.id === ownerId);
+        if (!owner) return;
+        const enc = document.getElementById('export-encoding').value;
+
+        const lines = [serializeCSVRow(owner.header)];
+        for (const rec of owner.records) {
+          lines.push(serializeCSVRow(ensureMinColumns(rec.raw, 26)));
+        }
+        const content = (enc === 'UTF-8-BOM' ? '\uFEFF' : '') + lines.join('\r\n');
+        const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `edited_${owner.fileName || 'catalog.csv'}`;
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById('export-modal').classList.add('hidden');
+        showToast('CSVを出力しました');
+      });
+
+      // 所有者リスト操作
+      document.getElementById('owners-list').addEventListener('click', e => {
+        const delBtn = e.target.closest('[data-delete-owner]');
+        if (delBtn) {
+          const id = delBtn.getAttribute('data-delete-owner');
+          state.owners = state.owners.filter(o => o.id !== id);
+          saveState();
+          renderOwnersList();
+          renderAll();
+          return;
+        }
+      });
+
+      document.getElementById('owners-list').addEventListener('change', e => {
+        const chk = e.target.closest('[data-toggle-owner]');
+        if (chk) {
+          const o = state.owners.find(x => x.id === chk.getAttribute('data-toggle-owner'));
+          if (o) {
+            o.visible = chk.checked;
+            saveState();
+            renderAll();
+          }
+        }
+      });
+
+      document.getElementById('reset-sample-btn').addEventListener('click', () => {
+        loadSampleData();
+        renderOwnersList();
+        renderAll();
+        showToast('サンプルデータに戻しました');
+      });
+
+      // 検索・フィルタ
+      ['search-input', 'filter-owner', 'filter-day', 'filter-area', 'filter-status', 'sort-select'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderAll);
+        document.getElementById(id).addEventListener('change', renderAll);
+      });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        document.getElementById('search-input').value = '';
+        document.getElementById('filter-owner').value = '';
+        document.getElementById('filter-day').value = '';
+        document.getElementById('filter-area').value = '';
+        document.getElementById('filter-status').value = '';
+        document.getElementById('sort-select').value = 'space';
+        state.colorFilterSet = new Set(['1', '2', '3', '5', '6', '7', '0']);
+        renderAll();
+      });
+
+      // 曜日クイックフィルタ
+      document.getElementById('stat-days').addEventListener('click', e => {
+        const btn = e.target.closest('[data-quick-day]');
+        if (!btn) return;
+        const d = btn.getAttribute('data-quick-day');
+        const sel = document.getElementById('filter-day');
+        sel.value = (sel.value === d) ? '' : d;
+        renderAll();
+        document.getElementById('stats-modal').classList.add('hidden');
+      });
+
+      // 色区分クイックフィルタ（複数選択・除外トグル）
+      document.getElementById('color-filter-bar').addEventListener('click', e => {
+        const presetBtn = e.target.closest('[data-color-preset]');
+        if (presetBtn) {
+          const preset = presetBtn.getAttribute('data-color-preset');
+          if (preset === 'all') {
+            state.colorFilterSet = new Set(['1', '2', '3', '5', '6', '7', '0']);
+          } else if (preset === 'hide7') {
+            state.colorFilterSet = new Set(['1', '2', '3', '5', '6', '0']);
+          }
+          saveState();
+          renderAll();
+          return;
+        }
+        const chipBtn = e.target.closest('[data-color-chip]');
+        if (!chipBtn) return;
+        const key = chipBtn.getAttribute('data-color-chip');
+        if (state.colorFilterSet.has(key)) {
+          state.colorFilterSet.delete(key);
+        } else {
+          state.colorFilterSet.add(key);
+        }
+        saveState();
+        renderAll();
+      });
+
+      // ビュー切替
+      document.getElementById('view-card-btn').addEventListener('click', () => {
+        state.viewMode = 'card';
+        saveState();
+        renderAll();
+      });
+      document.getElementById('view-table-btn').addEventListener('click', () => {
+        state.viewMode = 'table';
+        saveState();
+        renderAll();
+      });
+
+      // コンテンツエリア（編集ボタン・購入カウンター）
+      document.getElementById('content-area').addEventListener('click', e => {
+        const editBtn = e.target.closest('[data-edit-group]');
+        if (editBtn) {
+          openEditModal(editBtn.getAttribute('data-edit-group'));
+          return;
+        }
+        const cntBtn = e.target.closest('[data-counter-action]');
+        if (cntBtn) {
+          applyMergedCounterAction(
+            cntBtn.getAttribute('data-group-key'),
+            cntBtn.getAttribute('data-item-key'),
+            cntBtn.getAttribute('data-counter-action')
+          );
+          return;
+        }
+      });
+
+      // 編集モーダル内操作
+      document.getElementById('edit-modal-body').addEventListener('click', e => {
+        const addBtn = e.target.closest('[data-add-item]');
+        if (addBtn) {
+          const dIdx = Number(addBtn.getAttribute('data-add-item'));
+          state.editingDrafts[dIdx].items.push({ id: uid(), genre: '新刊', price: 0, note: '', bought: false });
+          renderEditModalBody();
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-item]');
+        if (delBtn) {
+          const [dIdx, iIdx] = delBtn.getAttribute('data-del-item').split(':').map(Number);
+          state.editingDrafts[dIdx].items.splice(iIdx, 1);
+          renderEditModalBody();
+          return;
+        }
+        const copyBtn = e.target.closest('[data-copy-from-admin]');
+        if (copyBtn) {
+          const dIdx = Number(copyBtn.getAttribute('data-copy-from-admin'));
+          const adminDraft = state.editingDrafts.find(d => d.isAdmin);
+          if (adminDraft) {
+            state.editingDrafts[dIdx].items = adminDraft.items.map(it => ({
+              id: uid(), genre: it.genre, price: it.price, note: it.note, isAbsent: it.isAbsent, bought: false
+            }));
+            state.editingDrafts[dIdx].nonStandardLines = [];
+            renderEditModalBody();
+            showToast('管理者の内容をコピーしました');
+          }
+          return;
+        }
+      });
+
+      document.getElementById('edit-modal-body').addEventListener('input', e => {
+        const el = e.target;
+        const dIdx = el.getAttribute('data-draft-idx');
+        const iIdx = el.getAttribute('data-item-idx');
+        const field = el.getAttribute('data-field');
+        if (dIdx !== null && iIdx !== null && field) {
+          const item = state.editingDrafts[Number(dIdx)].items[Number(iIdx)];
+          if (field === 'genre') item.genre = el.value;
+          else if (field === 'price') item.price = Number(el.value) || 0;
+        }
+      });
+
+      document.getElementById('edit-modal-body').addEventListener('change', e => {
+        const el = e.target;
+        if (el.hasAttribute('data-draft-color')) {
+          state.editingDrafts[Number(el.getAttribute('data-draft-color'))].color = el.value;
+          return;
+        }
+        const dIdx = el.getAttribute('data-draft-idx');
+        const iIdx = el.getAttribute('data-item-idx');
+        const field = el.getAttribute('data-field');
+        if (dIdx !== null && iIdx !== null && field === 'bought') {
+          state.editingDrafts[Number(dIdx)].items[Number(iIdx)].bought = el.checked;
+        }
+      });
+
+      document.getElementById('edit-add-friend-area').addEventListener('click', e => {
+        if (!e.target.closest('#edit-add-friend-btn')) return;
+        const sel = document.getElementById('edit-add-friend-select');
+        if (!sel) return;
+        const owner = state.owners.find(o => o.id === sel.value);
+        if (!owner) return;
+        const base = state.editingDrafts[0];
+        state.editingDrafts.push({
+          ownerId: owner.id,
+          ownerName: owner.name,
+          ownerBadge: owner.badgeClass,
+          isAdmin: isOwnerAdmin(owner),
+          recordId: uid(),
+          isNew: true,
+          color: base ? base.color : '1',
+          baseRaw: base ? base.baseRaw.slice() : ensureMinColumns([], 26),
+          items: base ? base.items.map(it => ({ ...it, id: uid(), bought: false })) : [],
+          nonStandardLines: [],
+        });
+        renderEditModalBody();
+      });
+
+      document.getElementById('save-edit-btn').addEventListener('click', saveEditModal);
+    }
+
+    function renderOwnersList() {
+      const box = document.getElementById('owners-list');
+      box.innerHTML = state.owners.map(o => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50">
+          <label class="flex items-center gap-2 min-w-0 cursor-pointer">
+            <input type="checkbox" data-toggle-owner="${o.id}" ${o.visible ? 'checked' : ''} class="rounded text-indigo-600">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded text-[11px] font-bold border ${o.badgeClass}">${escapeHtml(o.name)}</span>
+                <span class="text-xs text-slate-500">${o.records.length}件</span>
+              </div>
+              <div class="text-[10px] text-slate-400 truncate">${escapeHtml(o.fileName)}</div>
+            </div>
+          </label>
+          <button type="button" data-delete-owner="${o.id}" class="px-2 py-1 text-xs text-rose-600 hover:bg-rose-50 rounded-lg shrink-0">削除</button>
+        </div>
+      `).join('');
+    }
+
+    // 初期化
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!loadState()) {
+        loadSampleData();
+      }
+      bindEvents();
+      renderAll();
+      restartAutoSyncTimer();
+    });
+  </script>
+</body>
+</html>
